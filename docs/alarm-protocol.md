@@ -53,7 +53,7 @@ Every client → TV message:
 | `alarm.get {v}` | — | `alarm.list` to the sender |
 | `alarm.put {v, alarms:[…]}` | validates, replaces the whole list, saves, re-arms | `alarm.list` to **all** clients (so other open clients update), or `alarm.error` to the sender |
 | `alarm.fire {v, id, test?}` | starts that alarm now (see dedupe). TV 2.3.1+: `test: true` — a check ring (not recorded, no dedupe, a one-time alarm stays on); in standby → `alarm.error tv_off`, nothing rings. **Send `test` only if `alarm.list.tv.app` ≥ 2.3.1**: an older TV ignores it and rings the real alarm. A one-time alarm (`days: []`) switches itself off | `alarm.state` to all (+ `alarm.list` to all if a one-time alarm was switched off). Unknown id, already ringing or within the 10-min dedupe → only `alarm.state` (nothing new rings) |
-| `alarm.stop {v}` | stops the ringing alarm | `alarm.state` to all |
+| `alarm.stop {v}` | stops the ringing alarm (TV 2.3.2+: also cancels a `waiting` one) | `alarm.state` to all |
 | `alarm.tracks {v, source}` | reads the songs of one source (for "pick songs" screens) | `alarm.tracks` to the sender, or `alarm.error` |
 
 The TV also sends `alarm.state` to all clients whenever ringing starts, is snoozed or stops, and `alarm.list` when
@@ -80,7 +80,7 @@ the list is changed with the remote.
 TV 2.3.1+: `testing` — a `test: true` ring is going on; `waiting` — the alarm is due but the TV is in standby (turned
 off with the remote, no sound): it starts ringing (full `ringMin`) as soon as the TV is turned on, if that happens within
 `ringMin` minutes of its time. A ringing alarm stops when the TV is turned off with the remote.
-`alarm.stop` does not cancel a `waiting` alarm (TV 2.3.1; planned for the next version).
+TV 2.3.2+: `alarm.stop`, switching the alarm off or removing it cancels a `waiting` alarm (`alarm.state` with `waiting: null`). TV 2.3.1 does not.
 
 ### `alarm.error`
 
