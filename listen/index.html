@@ -211,7 +211,7 @@
 
   var saved = null;
   try { saved = localStorage.getItem('sonora.lang'); } catch (e) {}
-  var lang = saved || ((navigator.language || '').toLowerCase().indexOf('uz') === 0 ? 'uz' : 'ru');
+  var lang = saved || 'ru';
   [].forEach.call(document.querySelectorAll('.lang button'), function (b) {
     b.addEventListener('click', function () { render(b.dataset.lang); });
   });

@@ -1,54 +1,46 @@
 {
-    "name":  "Sonora",
-    "identifier":  "io.github.afenix950.sonora",
-    "subtitle":  "Anvarxon Faxriddinov",
-    "description":  "Sonora — iPhone va iPad uchun musiqa pleyeri: oʻz fayllaringiz va Yandex Musiqa. Muallif: Anvarxon Faxriddinov · Claude AI yordamida yaratilgan.\n\nSonora — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.\n\nSonora is a music player for iPhone and iPad: your own files and Yandex Music. Author: Anvarxon Faxriddinov · Made with Claude AI.",
-    "iconURL":  "https://afenix950.github.io/Sonora/ios/icon.png",
-    "website":  "https://afenix950.github.io/Sonora/ios/",
-    "tintColor":  "#FA2D48",
-    "featuredApps":  [
-                         "uz.sonora.ios"
-                     ],
-    "apps":  [
-                 {
-                     "name":  "Sonora",
-                     "bundleIdentifier":  "uz.sonora.ios",
-                     "developerName":  "Anvarxon Faxriddinov",
-                     "subtitle":  "iPhone · iPad",
-                     "localizedDescription":  "Sonora — iPhone va iPad uchun musiqa pleyeri: oʻz fayllaringiz va Yandex Musiqa. Muallif: Anvarxon Faxriddinov · Claude AI yordamida yaratilgan.\n\nSonora — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.\n\nSonora is a music player for iPhone and iPad: your own files and Yandex Music. Author: Anvarxon Faxriddinov · Made with Claude AI.",
-                     "iconURL":  "https://afenix950.github.io/Sonora/ios/icon.png",
-                     "tintColor":  "#FA2D48",
-                     "category":  "entertainment",
-                     "screenshots":  [
-
-                                     ],
-                     "versions":  [
-                                      {
-                                          "version":  "2.5.0",
-                                          "buildVersion":  "9",
-                                          "date":  "2026-12-18T04:37:05Z",
-                                          "localizedDescription":  "Oʻzbekcha: Yangi «Budilnik (TV)» boʻlimi: Samsung televizordagi Sonora budilniklarini iPhone va iPadʼdan sozlang — vaqt, hafta kunlari, televizordagi musiqa (Yoqqanlar, pleylistlar, Mening toʻlqinim, USB), TV ovozi, asta oshirish, qancha chalishi va «Hozir sinash». Televizor Wi‑Fi tarmogʻida oʻzi topiladi yoki IP-manzil bilan ulanadi. TVʼda Sonora 2.3.0 yoki yangisi kerak.\n\nРусский: Новый раздел «Будильник (ТВ)»: будильники Sonora на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Sonora 2.3.0 или новее.\n\nEnglish: New “TV alarm” section: set the Sonora alarms on your Samsung TV from iPhone and iPad — time, weekdays, music on the TV (Liked songs, playlists, My Wave, USB), TV volume, fade-in, ring length and “Test now”. The TV is found on your Wi‑Fi automatically or by its IP address. Needs Sonora 2.3.0 or later on the TV.",
-                                          "downloadURL":  "https://github.com/afenix950/Sonora/releases/download/ios-v2.5.0/Sonora-iOS-2.5.0.ipa",
-                                          "size":  978157,
-                                          "minOSVersion":  "17.0"
-                                      }
-                                  ],
-                     "appPermissions":  {
-                                            "entitlements":  [
-
-                                                             ],
-                                            "privacy":  {
-
-                                                        }
-                                        },
-                     "version":  "2.5.0",
-                     "versionDate":  "2026-12-18",
-                     "versionDescription":  "Oʻzbekcha: Yangi «Budilnik (TV)» boʻlimi: Samsung televizordagi Sonora budilniklarini iPhone va iPadʼdan sozlang — vaqt, hafta kunlari, televizordagi musiqa (Yoqqanlar, pleylistlar, Mening toʻlqinim, USB), TV ovozi, asta oshirish, qancha chalishi va «Hozir sinash». Televizor Wi‑Fi tarmogʻida oʻzi topiladi yoki IP-manzil bilan ulanadi. TVʼda Sonora 2.3.0 yoki yangisi kerak.\n\nРусский: Новый раздел «Будильник (ТВ)»: будильники Sonora на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Sonora 2.3.0 или новее.\n\nEnglish: New “TV alarm” section: set the Sonora alarms on your Samsung TV from iPhone and iPad — time, weekdays, music on the TV (Liked songs, playlists, My Wave, USB), TV volume, fade-in, ring length and “Test now”. The TV is found on your Wi‑Fi automatically or by its IP address. Needs Sonora 2.3.0 or later on the TV.",
-                     "downloadURL":  "https://github.com/afenix950/Sonora/releases/download/ios-v2.5.0/Sonora-iOS-2.5.0.ipa",
-                     "size":  978157
-                 }
-             ],
-    "news":  [
-
-             ]
+  "name": "Sonora",
+  "identifier": "io.github.afenix950.sonora",
+  "subtitle": "Фахриддинов Анвархон",
+  "description": "Sonora — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.",
+  "iconURL": "https://afenix950.github.io/Sonora/ios/icon.png",
+  "website": "https://afenix950.github.io/Sonora/ios/",
+  "tintColor": "#FA2D48",
+  "featuredApps": [
+    "uz.sonora.ios"
+  ],
+  "apps": [
+    {
+      "name": "Sonora",
+      "bundleIdentifier": "uz.sonora.ios",
+      "developerName": "Фахриддинов Анвархон",
+      "subtitle": "iPhone · iPad",
+      "localizedDescription": "Sonora — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.",
+      "iconURL": "https://afenix950.github.io/Sonora/ios/icon.png",
+      "tintColor": "#FA2D48",
+      "category": "entertainment",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2.5.0",
+          "buildVersion": "9",
+          "date": "2026-12-18T04:37:05Z",
+          "localizedDescription": "Новый раздел «Будильник (ТВ)»: будильники Sonora на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Sonora 2.3.0 или новее.",
+          "downloadURL": "https://github.com/afenix950/Sonora/releases/download/ios-v2.5.0/Sonora-iOS-2.5.0.ipa",
+          "size": 978157,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "version": "2.5.0",
+      "versionDate": "2026-12-18",
+      "versionDescription": "Новый раздел «Будильник (ТВ)»: будильники Sonora на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Sonora 2.3.0 или новее.",
+      "downloadURL": "https://github.com/afenix950/Sonora/releases/download/ios-v2.5.0/Sonora-iOS-2.5.0.ipa",
+      "size": 978157
+    }
+  ],
+  "news": []
 }

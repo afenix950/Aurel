@@ -1,63 +1,63 @@
-# Sonora alarm protocol v1 (TV ⇄ phone / PC)
+# Протокол будильника Sonora v1 (ТВ ⇄ телефон / ПК)
 
-Status: **final for v1**, tested end to end on QE43Q7FAAUXUZ (2025, Tizen 10, MSF server 2.0.25) with Sonora TV 2.3.0
-and a PC client, 18.12.2026: `get`, `tracks`, `put`, `fire`, `stop`, list restore — all as described below.
-Owner: Sonora Tizen (TV side). Clients: Sonora PC, Sonora Android, Sonora iOS.
-No secrets in this document. Author: Anvarxon Faxriddinov (Фахриддинов Анвархон) · made with Claude AI.
+Статус: **v1, окончательный**. Проверен целиком на QE43Q7FAAUXUZ (2025, Tizen 10, MSF server 2.0.25) с Sonora TV 2.3.0
+и клиентом на ПК 18.12.2026: `get`, `tracks`, `put`, `fire`, `stop`, возврат списка — всё работает так, как описано ниже.
+Владелец: Sonora Tizen (сторона ТВ). Клиенты: Sonora PC, Sonora Android, Sonora iOS.
+Секретов в этом документе нет. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.
 
-The alarms live **on the TV** (localStorage). The TV is the source of truth; clients read and replace the list.
+Будильники хранятся **на телевизоре** (localStorage). Источник истины — ТВ; клиенты читают список и заменяют его.
 
-## 1. Transport: Samsung Multiscreen (MSF) app-to-app channel
+## 1. Транспорт: канал «приложение — приложение» Samsung Multiscreen (MSF)
 
-* The TV app `SnrTvApp01.Sonora` is the channel **host** of `uz.sonora.alarm` while it runs.
-* Client URL: `ws://<tv-ip>:8001/api/v2/channels/uz.sonora.alarm?name=<base64(device name)>`
-  (`wss://<tv-ip>:8002/...` works the same; the TV certificate is self-signed — pin it on first use).
-* No token, no on-screen prompt is needed for this channel (unlike `samsung.remote.control`).
+* Приложение ТВ `SnrTvApp01.Sonora`, пока запущено, — **хост** канала `uz.sonora.alarm`.
+* Адрес для клиента: `ws://<tv-ip>:8001/api/v2/channels/uz.sonora.alarm?name=<base64(имя устройства)>`
+  (`wss://<tv-ip>:8002/...` работает так же; сертификат ТВ самоподписанный — закрепите его при первом подключении).
+* Токен и подтверждение на экране для этого канала не нужны (в отличие от `samsung.remote.control`).
 
-> **Important (verified): send canonical-case handshake headers.** The TV answers `101` to any handshake,
-> but silently never joins a client whose headers are lower-case (`connection`, `upgrade`,
-> `sec-websocket-key`, `sec-websocket-version`). Such a client gets no `ms.channel.connect`, and every emit is
-> answered with `ms.error "can't find which Channel I'm in"`.
-> **Node's built-in `WebSocket` (undici, Node 22+/Electron main process) sends lower-case headers and does NOT work.**
-> Working clients: the `ws` npm package, Chromium/Electron renderer `WebSocket`, OkHttp (Android),
-> `URLSessionWebSocketTask` / Network.framework (iOS), .NET `ClientWebSocket`, Python `websockets`, or a raw
-> handshake with `Upgrade`, `Connection`, `Sec-WebSocket-Key`, `Sec-WebSocket-Version`. `permessage-deflate`
-> in the offer is harmless (the TV ignores it).
+> **Важно (проверено): заголовки рукопожатия — в каноническом регистре.** ТВ отвечает `101` на любое рукопожатие,
+> но молча не подключает клиента, у которого заголовки в нижнем регистре (`connection`, `upgrade`,
+> `sec-websocket-key`, `sec-websocket-version`). Такой клиент не получает `ms.channel.connect`, а на каждый emit
+> приходит `ms.error "can't find which Channel I'm in"`.
+> **Встроенный `WebSocket` в Node (undici, Node 22+ / главный процесс Electron) шлёт заголовки в нижнем регистре и НЕ работает.**
+> Рабочие клиенты: npm-пакет `ws`, `WebSocket` в Chromium / рендерере Electron, OkHttp (Android),
+> `URLSessionWebSocketTask` / Network.framework (iOS), `ClientWebSocket` в .NET, `websockets` в Python или ручное
+> рукопожатие с `Upgrade`, `Connection`, `Sec-WebSocket-Key`, `Sec-WebSocket-Version`. `permessage-deflate`
+> в предложении не мешает (ТВ его игнорирует).
 
-**Keep-alive:** the TV sends a WebSocket *ping* every ~5 s and drops a client that does not answer with *pong*
-(after ~30 s). Every normal WebSocket library answers pings by itself; a hand-written client must do it.
+**Поддержание связи:** ТВ шлёт WebSocket-*ping* примерно каждые 5 с и отключает клиента, который не отвечает *pong*
+(примерно через 30 с). Обычные библиотеки WebSocket отвечают сами; клиент, написанный вручную, должен делать это сам.
 
-### Joining
+### Подключение
 
-1. Open the socket. The TV sends `ms.channel.connect` with `data.clients[]` (each has `id`, `attributes.name`
-   (base64), `isHost`) and `data.id` (your client id), then `ms.channel.ready`.
-2. If no client has `isHost: true`, Sonora is not open on the TV: launch it (§4) and wait for
-   `ms.channel.clientConnect` with `isHost: true` (or reconnect) — up to 15 s.
-3. `ms.channel.clientDisconnect` with `isHost: true` — Sonora was closed.
+1. Откройте сокет. ТВ присылает `ms.channel.connect` с `data.clients[]` (у каждого `id`, `attributes.name`
+   (base64), `isHost`) и `data.id` (id вашего клиента), затем `ms.channel.ready`.
+2. Если ни у кого нет `isHost: true`, Sonora на ТВ не открыта: запустите её (§4) и ждите
+   `ms.channel.clientConnect` с `isHost: true` (или переподключайтесь) — до 15 с.
+3. `ms.channel.clientDisconnect` с `isHost: true` — Sonora закрыли.
 
-### Messages
+### Сообщения
 
-Every client → TV message:
+Каждое сообщение от клиента к ТВ:
 
 ```json
 {"method":"ms.channel.emit","params":{"event":"alarm.get","data":"{\"v\":1}","to":"host"}}
 ```
 
-`data` is always a **JSON string** with `v: 1`. The TV answers with the same shape; the frames clients receive look like
-`{"event":"alarm.list","data":"<JSON string>","from":"<host id>"}`. Parse `data` if it is a string (it always is from Sonora).
+`data` — всегда **строка JSON** с `v: 1`. ТВ отвечает в том же виде; клиент получает кадры
+`{"event":"alarm.list","data":"<строка JSON>","from":"<id хоста>"}`. Если `data` — строка, разберите её (от Sonora это всегда строка).
 
-## 2. Events
+## 2. События
 
-| Client sends | TV does | TV replies |
+| Клиент шлёт | Что делает ТВ | Что отвечает ТВ |
 | --- | --- | --- |
-| `alarm.get {v}` | — | `alarm.list` to the sender |
-| `alarm.put {v, alarms:[…]}` | validates, replaces the whole list, saves, re-arms | `alarm.list` to **all** clients (so other open clients update), or `alarm.error` to the sender |
-| `alarm.fire {v, id, test?}` | starts that alarm now (see dedupe). TV 2.3.1+: `test: true` — a check ring (not recorded, no dedupe, a one-time alarm stays on); in standby → `alarm.error tv_off`, nothing rings. **Send `test` only if `alarm.list.tv.app` ≥ 2.3.1**: an older TV ignores it and rings the real alarm. A one-time alarm (`days: []`) switches itself off | `alarm.state` to all (+ `alarm.list` to all if a one-time alarm was switched off). Unknown id, already ringing or within the 10-min dedupe → only `alarm.state` (nothing new rings) |
-| `alarm.stop {v}` | stops the ringing alarm (TV 2.3.2+: also cancels a `waiting` one) | `alarm.state` to all |
-| `alarm.tracks {v, source}` | reads the songs of one source (for "pick songs" screens) | `alarm.tracks` to the sender, or `alarm.error` |
+| `alarm.get {v}` | — | `alarm.list` отправителю |
+| `alarm.put {v, alarms:[…]}` | проверяет, заменяет весь список, сохраняет, заново взводит | `alarm.list` **всем** клиентам (чтобы обновились и другие) или `alarm.error` отправителю |
+| `alarm.fire {v, id, test?}` | сразу запускает этот будильник (см. «Без повторов»). ТВ 2.3.1+: `test: true` — проверочный звонок (не запоминается, защита от повторов не действует, разовый будильник остаётся включённым); в ожидании → `alarm.error tv_off`, ничего не звонит. **Шлите `test`, только если `alarm.list.tv.app` ≥ 2.3.1**: более старый ТВ его игнорирует и запускает настоящий будильник. Разовый будильник (`days: []`) выключается сам | `alarm.state` всем (и `alarm.list` всем, если выключился разовый). Неизвестный id, уже звонит или не прошло 10 минут → только `alarm.state` (нового звонка нет) |
+| `alarm.stop {v}` | останавливает звонок (ТВ 2.3.2+: также отменяет ожидающий, `waiting`) | `alarm.state` всем |
+| `alarm.tracks {v, source}` | читает песни одного источника (для экранов «Выбрать песни») | `alarm.tracks` отправителю или `alarm.error` |
 
-The TV also sends `alarm.state` to all clients whenever ringing starts, is snoozed or stops, and `alarm.list` when
-the list is changed with the remote.
+Кроме того, ТВ шлёт всем `alarm.state`, когда звонок начался, отложен или остановлен, и `alarm.list`, когда
+список изменили пультом.
 
 ### `alarm.list`
 
@@ -65,140 +65,140 @@ the list is changed with the remote.
 { "v": 1,
   "tv": { "name": "43", "model": "QE43Q7FAAUXUZ", "ip": "192.168.1.89", "app": "2.3.0" },
   "now": 1797566888170,
-  "alarms": [ …alarm objects… ],
-  "sources": [ …source objects… ],
+  "alarms": [ …будильники… ],
+  "sources": [ …источники… ],
   "caps": { "tvVolume": true, "systemAlarm": true } }
 ```
 
-`now` is the TV clock (ms) — show a warning if it differs from the phone by more than 2 minutes.
-`caps.tvVolume: false` — the TV cannot change its own volume; `volume`/`volumeStart` then mean Sonora's own level (see below).
+`now` — часы ТВ (мс); покажите предупреждение, если они расходятся с телефоном больше чем на 2 минуты.
+`caps.tvVolume: false` — ТВ не может менять свою громкость; тогда `volume`/`volumeStart` означают громкость самой Sonora (см. ниже).
 
 ### `alarm.state`
 
-`{ "v":1, "ringing": "<id>" | null, "snoozedUntil": <ms> | null, "snoozedId": "<id>" | null, "testing": "<id>" | null, "waiting": "<id>" | null }`
+`{ "v":1, "ringing": "<id>" | null, "snoozedUntil": <мс> | null, "snoozedId": "<id>" | null, "testing": "<id>" | null, "waiting": "<id>" | null }`
 
-TV 2.3.1+: `testing` — a `test: true` ring is going on; `waiting` — the alarm is due but the TV is in standby (turned
-off with the remote, no sound): it starts ringing (full `ringMin`) as soon as the TV is turned on, if that happens within
-`ringMin` minutes of its time. A ringing alarm stops when the TV is turned off with the remote.
-TV 2.3.2+: `alarm.stop`, switching the alarm off or removing it cancels a `waiting` alarm (`alarm.state` with `waiting: null`). TV 2.3.1 does not.
+ТВ 2.3.1+: `testing` — идёт проверочный звонок (`test: true`); `waiting` — время будильника пришло, но ТВ в режиме ожидания
+(выключен пультом, звука нет): он зазвонит (полные `ringMin`), как только ТВ включат, если это случится в пределах
+`ringMin` минут от его времени. Если ТВ выключить пультом во время звонка, звонок прекращается.
+ТВ 2.3.2+: `alarm.stop`, выключение или удаление будильника отменяет ожидающий (`alarm.state` с `waiting: null`). ТВ 2.3.1 этого не делает.
 
 ### `alarm.error`
 
 `{ "v":1, "code": "bad_request" | "too_many" | "storage_full" | "unavailable" | "tv_off", "message": "…" }`
 
-`unavailable` — only for `alarm.tracks`: the source could not be read now (no network, Yandex not signed in, no USB
-drive, 25 s timeout). A failed `alarm.put` leaves the list on the TV unchanged.
+`unavailable` — только для `alarm.tracks`: источник сейчас не прочитать (нет сети, не выполнен вход в Яндекс, нет
+флешки, истекли 25 с). При неудачном `alarm.put` список на ТВ не меняется.
 
 ### `alarm.tracks`
 
-Request: `{ "v":1, "source": { "type": "playlist", "id": "123456:1003" } }` — any source from `alarm.list.sources`
-except `sound` and `tracks`. Answer (to the sender only, up to 500 songs):
+Запрос: `{ "v":1, "source": { "type": "playlist", "id": "123456:1003" } }` — любой источник из `alarm.list.sources`,
+кроме `sound` и `tracks`. Ответ (только отправителю, до 500 песен):
 
 ```json
 { "v": 1, "source": { "type": "playlist", "id": "123456:1003" },
   "tracks": [ { "id": "ym:50964720", "title": "Shape Of You", "artist": "J.Fla", "duration": 173 } ] }
 ```
 
-`duration` is in seconds. Use the `id`, `title`, `artist` of the picked songs as `items` of a `tracks` source (below).
+`duration` — в секундах. `id`, `title`, `artist` выбранных песен идут в `items` источника `tracks` (ниже).
 
-## 3. Objects
+## 3. Объекты
 
-### Alarm
+### Будильник
 
 ```json
-{ "id": "a1b2c3", "enabled": true, "label": "Work",
+{ "id": "a1b2c3", "enabled": true, "label": "Работа",
   "time": "07:00", "days": [1,2,3,4,5],
-  "source": { "type": "playlist", "id": "123456:1003", "title": "Morning" },
+  "source": { "type": "playlist", "id": "123456:1003", "title": "Утро" },
   "shuffle": true,
   "volume": 25, "volumeStart": 5, "rampMin": 3,
   "ringMin": 30, "snoozeMin": 10,
   "updatedAt": 1797566888170 }
 ```
 
-| Field | Range | Meaning |
+| Поле | Диапазон | Значение |
 | --- | --- | --- |
-| `id` | 1–40 chars `[A-Za-z0-9_-]` | new alarm: client makes one (`"p" + Date.now().toString(36)`) |
-| `enabled` | bool | |
-| `label` | ≤ 40 chars | optional |
-| `time` | `"HH:MM"` 24 h | TV local time |
-| `days` | ISO weekdays 1..7 (Mon = 1, Sun = 7); `[]` = once | "once" switches itself off after ringing |
-| `source` | see below | music |
-| `shuffle` | bool | only for this alarm; does not change the player setting |
-| `volume` | 0–100 | peak **TV volume**; `0` = do not touch the TV volume |
-| `volumeStart` | 0–100, ≤ `volume` | TV volume at the start of the ramp. With `volume: 0` it is the start in % of Sonora's own level |
-| `rampMin` | 0–15 | minutes from `volumeStart` to `volume`; 0 = at once |
-| `ringMin` | 1–120 | rings this long without an answer, then stops by itself |
-| `snoozeMin` | 5–30 | OK on the ringing screen |
-| `updatedAt` | ms | informational |
+| `id` | 1–40 символов `[A-Za-z0-9_-]` | для нового будильника создаёт клиент (`"p" + Date.now().toString(36)`) |
+| `enabled` | bool | включён ли |
+| `label` | ≤ 40 символов | необязательно |
+| `time` | `"HH:MM"`, 24 ч | местное время ТВ |
+| `days` | дни недели ISO 1..7 (пн = 1, вс = 7); `[]` = один раз | разовый выключается сам после звонка |
+| `source` | см. ниже | музыка |
+| `shuffle` | bool | только для этого будильника; настройку плеера не меняет |
+| `volume` | 0–100 | максимальная **громкость ТВ**; `0` = громкость ТВ не трогать |
+| `volumeStart` | 0–100, ≤ `volume` | громкость ТВ в начале нарастания. При `volume: 0` — начальный уровень самой Sonora в % |
+| `rampMin` | 0–15 | минуты от `volumeStart` до `volume`; 0 = сразу |
+| `ringMin` | 1–120 | сколько звонит без ответа, затем останавливается сам |
+| `snoozeMin` | 5–30 | на сколько откладывает OK на экране звонка |
+| `updatedAt` | мс | для сведения |
 
-The TV clamps out-of-range numbers instead of rejecting them. Unknown fields are dropped.
-More than 30 alarms → `alarm.error too_many`.
+Числа вне диапазона ТВ не отклоняет, а приводит к границе. Неизвестные поля отбрасываются.
+Больше 30 будильников → `alarm.error too_many`.
 
-### Source (both in `alarm.source` and in `alarm.list.sources`)
+### Источник (и в `alarm.source`, и в `alarm.list.sources`)
 
-| `type` | `id` | Meaning |
+| `type` | `id` | Значение |
 | --- | --- | --- |
-| `favorites` | — | Yandex "Мне нравится" |
-| `playlist` | `"<uid>:<kind>"` | a Yandex playlist (own or "made for you") |
-| `wave` | — | "Моя волна" |
-| `chart` | — | Yandex chart |
-| `usb` | folder path, or absent = all music on the USB drive | backup |
-| `sound` | — | built-in chime (always works, no network) |
-| `tracks` | — | **songs picked one by one** (from one or several sources): `items: [{id, title, artist}]`, 1–100 songs |
+| `favorites` | — | «Мне нравится» в Яндексе |
+| `playlist` | `"<uid>:<kind>"` | плейлист Яндекса (свой или «Собрано для вас») |
+| `wave` | — | «Моя волна» |
+| `chart` | — | чарт Яндекса |
+| `usb` | путь к папке; без него — вся музыка на флешке | запасной |
+| `sound` | — | встроенный сигнал (работает всегда, без сети) |
+| `tracks` | — | **песни, выбранные по одной** (из одного или нескольких источников): `items: [{id, title, artist}]`, 1–100 песен |
 
-A `tracks` source looks like `{ "type": "tracks", "title": "Выбранные песни: 2", "items": [ {"id":"ym:50964720",
-"title":"Shape Of You","artist":"J.Fla"}, … ] }`. Song ids: `ym:<number>` (Yandex) or a USB file id — take them from
-`alarm.tracks`. Items the TV cannot resolve are dropped; a `tracks` source with no songs left makes the alarm invalid
-(`bad_request`). `title` is made by the TV (one song → "title — artist").
-`tracks` never appears in `alarm.list.sources` (it is built from them).
+Источник `tracks` выглядит так: `{ "type": "tracks", "title": "Выбранные песни: 2", "items": [ {"id":"ym:50964720",
+"title":"Shape Of You","artist":"J.Fla"}, … ] }`. Id песен: `ym:<число>` (Яндекс) или id файла с флешки — берите их из
+`alarm.tracks`. Песни, которые ТВ не нашёл, отбрасываются; если в `tracks` не осталось ни одной, будильник считается
+неверным (`bad_request`). `title` составляет ТВ (одна песня → «название — исполнитель»).
+В `alarm.list.sources` источника `tracks` не бывает (он собирается из них).
 
-`alarm.list.sources[]` items also have `title`, optional `count` (tracks) and `group`
-(`"mine"` | `"made"` | `"other"` | `"usb"` | `"builtin"`) — show them in this order; the chime and USB are backups.
-A client must only offer sources from this list (= "music from inside Sonora").
+У элементов `alarm.list.sources[]` есть также `title`, необязательный `count` (число песен) и `group`
+(`"mine"` | `"made"` | `"other"` | `"usb"` | `"builtin"`) — показывайте в этом порядке; сигнал и флешка — запасные.
+Клиент должен предлагать только источники из этого списка (то есть «музыку изнутри Sonora»).
 
-## 4. Launching and waking the TV
+## 4. Запуск приложения и включение ТВ
 
-* **Sonora closed, TV on:** `POST http://<tv-ip>:8001/api/v2/applications/SnrTvApp01.Sonora` (body `{}`),
-  answer `200 true`; then join the channel (retry up to 15 s). `GET` the same URL → `{"running":…, "visible":…}`.
-  A body sent with the POST is **not** delivered to the app (tested) — use `alarm.fire` after joining.
-* **TV turned off with the remote (tested 18.12.2026, QE43Q7FA, Sonora TV 2.3.0):** the TV goes to *network
-  standby*. `GET /api/v2/` still answers, with `device.PowerState: "standby"`; Sonora keeps running in the background
-  (`running: true, visible: false`) and answers on the channel — **but no sound comes out** and the screen stays off.
-  * Wake-on-LAN (broadcast `<subnet>.255` and `255.255.255.255`, and unicast to the TV IP; ports 9 and 7; 3 times,
-    1 s apart; MAC = `device.wifiMac`) did **not** turn it on from this state, nor did
-    `POST …/applications/SnrTvApp01.Sonora` (answers `true`, TV stays in standby). `tizen.power` does not exist on the TV.
-  * Should work, **not tested by us**: `KEY_POWER` over the TV's remote-control channel
+* **Sonora закрыта, ТВ включён:** `POST http://<tv-ip>:8001/api/v2/applications/SnrTvApp01.Sonora` (тело `{}`),
+  ответ `200 true`; затем подключайтесь к каналу (повторы до 15 с). `GET` по тому же адресу → `{"running":…, "visible":…}`.
+  Тело POST до приложения **не** доходит (проверено) — после подключения шлите `alarm.fire`.
+* **ТВ выключен пультом (проверено 18.12.2026, QE43Q7FA, Sonora TV 2.3.0):** ТВ переходит в *сетевое
+  ожидание*. `GET /api/v2/` отвечает, `device.PowerState: "standby"`; Sonora продолжает работать в фоне
+  (`running: true, visible: false`) и отвечает в канале — **но звука нет**, и экран остаётся выключенным.
+  * Wake-on-LAN (broadcast `<подсеть>.255` и `255.255.255.255`, unicast на IP ТВ; порты 9 и 7; 3 раза
+    через 1 с; MAC = `device.wifiMac`) из этого состояния ТВ **не** включил, как и
+    `POST …/applications/SnrTvApp01.Sonora` (отвечает `true`, ТВ остаётся в ожидании). `tizen.power` на ТВ нет.
+  * Должно работать, но **мы не проверяли**: `KEY_POWER` через канал пульта
     (`wss://<tv-ip>:8002/api/v2/channels/samsung.remote.control?name=<base64>`, `ms.remote.control` / `Click`).
-    The TV asks the person once to allow the client and gives it a token that the client keeps and sends next time.
-  * So, in a client: `PowerState: "standby"` → `KEY_POWER` (remote channel); `:8001` does not answer at all (deep
-    standby) → WoL (needs **«Power On with Mobile» / «Включение с мобильного устройства» = On**, Settings → All
-    Settings → Connection → Network → Expert Settings), wait up to 25 s; then, once `PowerState` is `"on"`: launch
-    Sonora if it is not visible, join, `alarm.fire`.
-  * Do not `alarm.fire` while `PowerState` is `"standby"`. TV 2.3.0 rings silently then; TV 2.3.1+ keeps the alarm
-    `waiting` and rings when the TV is turned on.
-* **Auto-ring rule:** Sonora started within 15 min after an alarm's time rings it by itself (no `alarm.fire` needed).
-* **«Test now» buttons:** send `alarm.fire {test: true}` (TV 2.3.1+). Without it `alarm.fire` rings the **real** alarm
-  (it counts for the dedupe, a one-time alarm switches off, it rings up to `ringMin` minutes). A client must never fire by itself an alarm whose time passed more than
-  15 minutes ago.
-* **Dedupe:** the TV rings each alarm id at most once per 10 minutes, whatever the trigger
-  (its own timer, `alarm.fire`, the 15-min rule).
-* **Editing does not re-arm:** a `put` that keeps an alarm's `time`, `days` and `enabled` keeps its `updatedAt`
-  and its schedule (so an alarm about to ring is not skipped); changing any of them re-arms it.
-* **Volume:** with `caps.tvVolume` the TV volume goes `volumeStart → volume` over `rampMin`; with `volume: 0` the TV
-  volume is not touched and Sonora's own level goes from `volumeStart` % to 100 %. After the alarm the TV volume
-  stays at `volume` (the person can turn it down with the remote); Sonora's own level returns to 100 %.
+    ТВ один раз спрашивает человека, разрешить ли клиента, и выдаёт токен; клиент хранит его и шлёт в следующий раз.
+  * Поэтому в клиенте: `PowerState: "standby"` → `KEY_POWER` (канал пульта); `:8001` совсем не отвечает (глубокое
+    ожидание) → WoL (нужно **«Включение с мобильного устройства» / «Power On with Mobile» = Вкл**: Настройки → Все
+    настройки → Подключение → Сеть → Экспертные настройки), ждать до 25 с; когда `PowerState` станет `"on"` — запустить
+    Sonora, если её не видно, подключиться, `alarm.fire`.
+  * Не шлите `alarm.fire`, пока `PowerState` равен `"standby"`. ТВ 2.3.0 в этом случае звонит беззвучно; ТВ 2.3.1+ держит
+    будильник в `waiting` и звонит, когда ТВ включат.
+* **Правило автозвонка:** если Sonora запустилась в течение 15 минут после времени будильника, она звонит сама (`alarm.fire` не нужен).
+* **Кнопки «Проверить сейчас»:** шлите `alarm.fire {test: true}` (ТВ 2.3.1+). Без `test` звонит **настоящий** будильник
+  (учитывается в защите от повторов, разовый выключается, звонит до `ringMin` минут). Клиент никогда не должен сам запускать
+  будильник, время которого прошло больше 15 минут назад.
+* **Без повторов:** каждый id звонит не чаще раза в 10 минут, чем бы он ни был вызван
+  (свой таймер, `alarm.fire`, правило 15 минут).
+* **Правка не взводит заново:** `put`, сохраняющий `time`, `days` и `enabled`, сохраняет и `updatedAt`, и
+  расписание (будильник, который вот-вот зазвонит, не пропадёт); изменение любого из них взводит заново.
+* **Громкость:** при `caps.tvVolume` громкость ТВ идёт `volumeStart → volume` за `rampMin`; при `volume: 0` громкость ТВ
+  не меняется, а уровень самой Sonora растёт от `volumeStart` % до 100 %. После звонка громкость ТВ
+  остаётся равной `volume` (её можно убавить пультом); уровень Sonora возвращается к 100 %.
 
-## 5. Discovery (clients)
+## 5. Поиск ТВ (для клиентов)
 
-SSDP `M-SEARCH` for `urn:samsung.com:device:RemoteControlReceiver:1` (or DIAL), then
-`GET http://<ip>:8001/api/v2/` → `device.name`, `device.modelName`, `device.wifiMac`, `id`. Remember the TV by `id`.
-Phone and TV must be on the same Wi-Fi network.
+SSDP `M-SEARCH` для `urn:samsung.com:device:RemoteControlReceiver:1` (или DIAL), затем
+`GET http://<ip>:8001/api/v2/` → `device.name`, `device.modelName`, `device.wifiMac`, `id`. Запоминайте ТВ по `id`.
+Телефон и ТВ должны быть в одной сети Wi-Fi.
 
-## 6. Who can wake the TV
+## 6. Кто может разбудить ТВ
 
-* the TV itself, if Sonora is open and the TV is **not** turned off with the remote (night mode — screen black,
-  Sonora runs and has sound). Tested: turned off with the remote, Sonora runs but is silent;
-* Sonora PC, if it is running (`KEY_POWER` or WoL → launch → `alarm.fire`, see §4 — the wake step is not verified yet);
-* Sonora Android (exact alarm → the same wake steps);
-* a SmartThings routine (optional, for people who already use SmartThings);
-* iPhone can edit alarms but cannot run code at a set time.
+* сам ТВ, если Sonora открыта и ТВ **не** выключен пультом (ночной режим — экран чёрный, Sonora работает и
+  звучит). Проверено: если выключить пультом, Sonora работает, но молчит;
+* Sonora PC, если она запущена (`KEY_POWER` или WoL → запуск → `alarm.fire`, см. §4 — само включение ещё не проверено);
+* Sonora Android (точный будильник → те же шаги);
+* сценарий SmartThings (необязательно, для тех, кто им уже пользуется);
+* iPhone может менять будильники, но не может запускать код в заданное время.

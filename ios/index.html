@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#07070c">
 <meta name="color-scheme" content="dark">
 <title>Sonora — iPhone и iPad</title>
-<meta name="description" content="Sonora для iPhone и iPad: установка с бесплатным Apple ID через Sideloadly или AltStore. Oʻzbekcha · Русский · English.">
+<meta name="description" content="Sonora для iPhone и iPad: установка с бесплатным Apple ID через Sideloadly или AltStore.">
 <meta property="og:title" content="Sonora — iPhone и iPad">
-<meta name="author" content="Фахриддинов Анвархон (Anvarxon Faxriddinov)">
+<meta name="author" content="Фахриддинов Анвархон">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
   /* Страница установки Sonora для iPhone и iPad (uz / ru / en). Версия — из ../updates/ios/latest.json.
-     Автор: Фахриддинов Анвархон (Anvarxon Faxriddinov) · Сделано с помощью Claude AI */
+     Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI */
   :root {
     --bg: #07070c;
     --line: rgba(255, 255, 255, .08);
@@ -154,7 +154,7 @@
   <header class="nav">
     <a class="brand" href="../" aria-label="Sonora"><span class="mark"></span>SONORA</a>
     <div class="nav-right">
-      <div class="langs" role="group" aria-label="Language">
+      <div class="langs" role="group" aria-label="Язык">
         <button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
       </div>
       <a class="pill" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-i="all"></span></a>
@@ -231,7 +231,7 @@
   </main>
 
   <footer>
-    <div class="credit"><span data-i="credit"></span><small>© 2026 Фахриддинов Анвархон (Anvarxon Faxriddinov)</small></div>
+    <div class="credit"><span data-i="credit"></span><small>© 2026 Фахриддинов Анвархон</small></div>
     <a class="pill" href="../" data-i="all2"></a>
   </footer>
 </div>
@@ -365,8 +365,6 @@
     var q = new URLSearchParams(location.search).get('lang');
     if (T[q]) return q;
     try { var s = localStorage.getItem('sonora-lang'); if (T[s]) return s; } catch (e) {}
-    var list = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < list.length; i++) { var c = String(list[i]).slice(0, 2).toLowerCase(); if (T[c]) return c; }
     return 'ru';
   }
   function https(u) { return typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u) ? u : ''; }

@@ -34,18 +34,8 @@
 - [docs/ADD-PLATFORM.md](docs/ADD-PLATFORM.md) — как подключить платформу;
 - [updates/HISTORY.md](updates/HISTORY.md) — история релизов.
 
-## O'zbekcha
-
-Bu — Sonora pleyerining barcha platformalari uchun yagona yuklab olish va yangilanish markazi.
-
-- Bu yerda faqat tayyor fayllar, yangilanish manifestlari, veb-sahifalar va hujjatlar saqlanadi.
-- Dastur kodi esa har bir platforma uchun alohida yopiq repozitoriyda turadi.
-- O'rnatilgan ilovalar shu yerdan o'zini o'zi yangilaydi.
-
-**Yuklab olish:** https://afenix950.github.io/Sonora/
-
 ---
 
-**Автор:** Фахриддинов Анвархон (Anvarxon Faxriddinov) · Сделано с помощью Claude AI
+**Автор:** Фахриддинов Анвархон · Сделано с помощью Claude AI
 
 © 2026 Фахриддинов Анвархон. Все права защищены — см. [NOTICE](NOTICE).

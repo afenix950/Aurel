@@ -90,7 +90,7 @@ SSH-переменные (`GIT_SSH_COMMAND`) при этом задаются т
 
 ### Что важно для `pc` (Tauri)
 
-- **`latest.json` для Tauri собирает PC-CI** и кладёт в ту же ветку. Хаб записывает его на `main` как есть.
+- **`latest.json` для Tauri собирает PC-CI** и кладёт в ту же ветку. Хаб записывает его на `main`, оставив в `notes` русский текст.
 - **`url` в `latest.json` должен вести в релиз хаба:**
   `https://github.com/afenix950/Sonora/releases/download/pc-v<version>/<файл>`.
   Файл с этим именем должен быть в той же ветке, иначе workflow остановится с ошибкой.
@@ -154,4 +154,4 @@ gh workflow run publish.yml --repo afenix950/Sonora -f platform=tizen
 
 ---
 
-Автор: Фахриддинов Анвархон (Anvarxon Faxriddinov) · Сделано с помощью Claude AI
+Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI

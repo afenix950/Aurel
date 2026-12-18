@@ -9,11 +9,11 @@
 <meta name="description" content="Музыкальный плеер Sonora для Windows, Samsung TV, Android TV, Android, iOS и автомобиля. Приложение обновляется само.">
 <meta property="og:title" content="Sonora — скачать">
 <meta property="og:description" content="Музыкальный плеер для компьютера, телевизора, телефона и машины.">
-<meta name="author" content="Фахриддинов Анвархон (Anvarxon Faxriddinov)">
+<meta name="author" content="Фахриддинов Анвархон">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='5' fill='white'/%3E%3C/svg%3E">
 <style>
   /* Страница загрузок Sonora. Версии берутся из updates/<platform>/latest.json этого же сайта.
-     Автор: Фахриддинов Анвархон (Anvarxon Faxriddinov) · Сделано с помощью Claude AI */
+     Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI */
   :root {
     --bg: #07070c;
     --line: rgba(255, 255, 255, .08);
@@ -228,7 +228,7 @@
 
   <footer>
     <div class="credit">
-      Автор: Фахриддинов Анвархон (Anvarxon Faxriddinov) · Сделано с помощью Claude AI
+      Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI
       <small>© 2026 Фахриддинов Анвархон. Все права защищены.</small>
     </div>
     <div class="foot-links">
@@ -323,7 +323,8 @@
     c.card.classList.add('is-ready');
     c.chip.className = 'chip ready';
     c.chip.textContent = 'v' + version;
-    var note = typeof m.notes === 'string' ? m.notes.trim() : '';
+    var note = (m.notes_i18n && m.notes_i18n.ru) || m.notes;
+    note = typeof note === 'string' ? note.trim() : '';
     if (note) { c.notes.textContent = note; c.notes.hidden = false; }
     var date = fmtDate(m.pub_date), size = fmtSize(m.size), name = fileName(m, url);
     c.meta.textContent = '';
