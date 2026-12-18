@@ -5,3 +5,4 @@
 - 2026-12-18 01:49 UTC · **pc** 2.3.1 · [pc-v2.3.1](https://github.com/afenix950/Sonora/releases/tag/pc-v2.3.1)
 - 2026-12-18 02:20 UTC · **pc** 2.4.0 · [pc-v2.4.0](https://github.com/afenix950/Sonora/releases/tag/pc-v2.4.0)
 - 2026-12-18 02:46 UTC · **ios** 2.4.0 · [ios-v2.4.0](https://github.com/afenix950/Sonora/releases/tag/ios-v2.4.0)
+- 2026-12-18 02:50 UTC · **android** 2.1.0 · [android-v2.1.0](https://github.com/afenix950/Sonora/releases/tag/android-v2.1.0)
