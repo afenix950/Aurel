@@ -1,0 +1,54 @@
+{
+    "name":  "Sonora",
+    "identifier":  "io.github.afenix950.sonora",
+    "subtitle":  "Anvarxon Faxriddinov",
+    "description":  "Sonora — iPhone va iPad uchun musiqa pleyeri: oʻz fayllaringiz va Yandex Musiqa. Muallif: Anvarxon Faxriddinov · Claude AI yordamida yaratilgan.\n\nSonora — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.\n\nSonora is a music player for iPhone and iPad: your own files and Yandex Music. Author: Anvarxon Faxriddinov · Made with Claude AI.",
+    "iconURL":  "https://afenix950.github.io/Sonora/ios/icon.png",
+    "website":  "https://afenix950.github.io/Sonora/ios/",
+    "tintColor":  "#FA2D48",
+    "featuredApps":  [
+                         "uz.sonora.ios"
+                     ],
+    "apps":  [
+                 {
+                     "name":  "Sonora",
+                     "bundleIdentifier":  "uz.sonora.ios",
+                     "developerName":  "Anvarxon Faxriddinov",
+                     "subtitle":  "iPhone · iPad",
+                     "localizedDescription":  "Sonora — iPhone va iPad uchun musiqa pleyeri: oʻz fayllaringiz va Yandex Musiqa. Muallif: Anvarxon Faxriddinov · Claude AI yordamida yaratilgan.\n\nSonora — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.\n\nSonora is a music player for iPhone and iPad: your own files and Yandex Music. Author: Anvarxon Faxriddinov · Made with Claude AI.",
+                     "iconURL":  "https://afenix950.github.io/Sonora/ios/icon.png",
+                     "tintColor":  "#FA2D48",
+                     "category":  "entertainment",
+                     "screenshots":  [
+
+                                     ],
+                     "versions":  [
+                                      {
+                                          "version":  "2.4.0",
+                                          "buildVersion":  "2",
+                                          "date":  "2026-12-18T02:46:54Z",
+                                          "localizedDescription":  "Oʻzbekcha: Interfeys oʻzbek, rus va ingliz tillarida — tilni Sozlamalarda tanlash mumkin. iPad qoʻllab-quvvatlanadi: yon panel va yotiq holatdagi pleyer. Ilova yangilanishlarni oʻzi tekshiradi (har 6 soatda).\n\nРусский: Интерфейс на узбекском, русском и английском — язык выбирается в Настройках. Поддержка iPad: боковая панель и плеер в альбомной ориентации. Приложение само проверяет обновления (каждые 6 часов).\n\nEnglish: Interface in Uzbek, Russian and English — pick the language in Settings. iPad support: sidebar and a landscape player. The app checks for updates on its own (every 6 hours).",
+                                          "downloadURL":  "https://github.com/afenix950/Sonora/releases/download/ios-v2.4.0/Sonora-iOS-2.4.0.ipa",
+                                          "size":  685129,
+                                          "minOSVersion":  "17.0"
+                                      }
+                                  ],
+                     "appPermissions":  {
+                                            "entitlements":  [
+
+                                                             ],
+                                            "privacy":  {
+
+                                                        }
+                                        },
+                     "version":  "2.4.0",
+                     "versionDate":  "2026-12-18",
+                     "versionDescription":  "Oʻzbekcha: Interfeys oʻzbek, rus va ingliz tillarida — tilni Sozlamalarda tanlash mumkin. iPad qoʻllab-quvvatlanadi: yon panel va yotiq holatdagi pleyer. Ilova yangilanishlarni oʻzi tekshiradi (har 6 soatda).\n\nРусский: Интерфейс на узбекском, русском и английском — язык выбирается в Настройках. Поддержка iPad: боковая панель и плеер в альбомной ориентации. Приложение само проверяет обновления (каждые 6 часов).\n\nEnglish: Interface in Uzbek, Russian and English — pick the language in Settings. iPad support: sidebar and a landscape player. The app checks for updates on its own (every 6 hours).",
+                     "downloadURL":  "https://github.com/afenix950/Sonora/releases/download/ios-v2.4.0/Sonora-iOS-2.4.0.ipa",
+                     "size":  685129
+                 }
+             ],
+    "news":  [
+
+             ]
+}
