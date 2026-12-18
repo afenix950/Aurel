@@ -141,13 +141,21 @@ jobs:
             else
               file="${payload[0]}"
             fi
+            # Необязательные поля (Android): versionCode и minSdk — целые > 0,
+            # notes_i18n — {"uz": "…", "ru": "…", "en": "…"}. Переносятся в манифест как есть.
+            jq -e '(.versionCode == null or (.versionCode | type == "number" and . == floor and . > 0))
+                   and (.minSdk == null or (.minSdk | type == "number" and . == floor and . > 0))
+                   and (.notes_i18n == null or (.notes_i18n | type == "object" and all(.[]; type == "string")))' \
+              "$RUNNER_TEMP/release.json" >/dev/null \
+              || fail "release.json: versionCode и minSdk — целые числа > 0, notes_i18n — объект строк"
             sha=$(sha256sum -- "$file" | cut -d' ' -f1)
             size=$(stat -c %s -- "$file")
             jq -n --slurpfile r "$RUNNER_TEMP/release.json" \
               --arg version "$version" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
               --arg url "$prefix$tag/$file" --arg sha "$sha" --argjson size "$size" --arg file "$file" \
               '{version: $version, notes: ($r[0].notes // "" | tostring), pub_date: $date,
-                url: $url, sha256: $sha, size: $size, file: $file}' > "$RUNNER_TEMP/latest.json"
+                url: $url, sha256: $sha, size: $size, file: $file}
+               + ($r[0] | {versionCode, minSdk, notes_i18n} | with_entries(select(.value != null)))' > "$RUNNER_TEMP/latest.json"
             source=generated
           fi
 
