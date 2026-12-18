@@ -7,3 +7,4 @@
 - 2026-12-18 02:46 UTC · **ios** 2.4.0 · [ios-v2.4.0](https://github.com/afenix950/Sonora/releases/tag/ios-v2.4.0)
 - 2026-12-18 02:50 UTC · **android** 2.1.0 · [android-v2.1.0](https://github.com/afenix950/Sonora/releases/tag/android-v2.1.0)
 - 2026-12-18 02:50 UTC · **car** 2.1.0 · [car-v2.1.0](https://github.com/afenix950/Sonora/releases/tag/car-v2.1.0)
+- 2026-12-18 02:51 UTC · **android-tv** 2.1.0 · [android-tv-v2.1.0](https://github.com/afenix950/Sonora/releases/tag/android-tv-v2.1.0)
