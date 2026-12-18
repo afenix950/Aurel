@@ -2,3 +2,4 @@
 
 Строки добавляет workflow [`publish.yml`](../.github/workflows/publish.yml): одна строка на каждый новый релиз (время в UTC).
 
+- 2026-12-18 01:49 UTC · **pc** 2.3.1 · [pc-v2.3.1](https://github.com/zyrvane/Aurel/releases/tag/pc-v2.3.1)
