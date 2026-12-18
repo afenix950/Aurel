@@ -3,3 +3,4 @@
 Строки добавляет workflow [`publish.yml`](../.github/workflows/publish.yml): одна строка на каждый новый релиз (время в UTC).
 
 - 2026-12-18 01:49 UTC · **pc** 2.3.1 · [pc-v2.3.1](https://github.com/afenix950/Sonora/releases/tag/pc-v2.3.1)
+- 2026-12-18 02:20 UTC · **pc** 2.4.0 · [pc-v2.4.0](https://github.com/afenix950/Sonora/releases/tag/pc-v2.4.0)
