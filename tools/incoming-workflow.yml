@@ -1,0 +1,21 @@
+# Sonora hub · стаб-триггер для веток incoming/<platform>.
+# Кладётся в каждый коммит incoming/<platform> как .github/workflows/publish.yml — без изменений.
+# Источник: https://raw.githubusercontent.com/afenix950/Sonora/main/tools/incoming-workflow.yml
+#
+# Зачем: GitHub запускает push-workflow из того коммита, который запушен, а incoming/* — сиротская
+# ветка без истории main. Поэтому коммит несёт этот маленький файл, а вся логика живёт на main
+# (.github/workflows/publish.yml) и подтягивается через workflow_call.
+name: Publish
+run-name: "Publish ${{ github.ref_name }}"
+
+on:
+  push:
+    branches: ['incoming/**']
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    uses: afenix950/Sonora/.github/workflows/publish.yml@main
