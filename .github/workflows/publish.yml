@@ -1,0 +1,240 @@
+# Aurel hub — публикация релиза платформы из ветки incoming/<platform>.
+# Контракт: docs/ARCHITECTURE.md
+# Автор: zyrvane · Сделано с помощью Claude AI
+#
+# Как запускается:
+#   • push в incoming/<platform>. GitHub берёт workflow из запушенного коммита, поэтому в
+#     каждом коммите incoming/* лежит стаб .github/workflows/publish.yml (tools/incoming-workflow.yml),
+#     который вызывает этот файл с main через workflow_call;
+#   • вручную: Actions → Publish → Run workflow → platform (повторная публикация из incoming/<platform>).
+# Повторный запуск безопасен: релиз обновляется, файлы перезаливаются (--clobber),
+# манифест и HISTORY.md меняются только если что-то действительно изменилось.
+
+name: Publish
+run-name: "Publish ${{ github.event_name == 'workflow_dispatch' && format('incoming/{0}', inputs.platform) || github.ref_name }}"
+
+on:
+  push:
+    branches: ['incoming/**']
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Платформа (pc, tizen, android-tv, android, ios, car): опубликовать заново из incoming/<platform>"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Одна публикация на платформу за раз; разные платформы идут параллельно
+    # (гонку за main решает цикл повторов в последнем шаге).
+    concurrency:
+      group: hub-publish-${{ github.event_name == 'workflow_dispatch' && format('incoming/{0}', inputs.platform) || github.ref_name }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Resolve source branch
+        id: src
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_PLATFORM: ${{ inputs.platform }}
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            branch="incoming/$IN_PLATFORM"; ref="refs/heads/$branch"
+          else
+            branch="$REF_NAME"; ref="$SHA"
+          fi
+          platform="${branch#incoming/}"
+          if [ "$platform" = "$branch" ] || ! printf '%s' "$platform" | grep -Eq '^[a-z0-9]([a-z0-9-]*[a-z0-9])?$'; then
+            echo "::error::Ветка должна называться incoming/<platform> (a-z, 0-9, -): '$branch'"; exit 1
+          fi
+          { echo "branch=$branch"; echo "ref=$ref"; echo "platform=$platform"; } >> "$GITHUB_OUTPUT"
+          echo "Источник: $branch ($ref)"
+
+      - name: Checkout incoming/${{ steps.src.outputs.platform }}
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.src.outputs.ref }}
+          path: incoming
+          persist-credentials: false
+
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: hub
+
+      - name: Validate release.json and files
+        id: meta
+        working-directory: incoming
+        env:
+          PLATFORM: ${{ steps.src.outputs.platform }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$*"; exit 1; }
+
+          # ── release.json ──
+          [ -f release.json ] || fail "В корне incoming/$PLATFORM нет release.json"
+          sed '1s/^\xEF\xBB\xBF//' release.json > "$RUNNER_TEMP/release.json"
+          jq -e 'type == "object"' "$RUNNER_TEMP/release.json" >/dev/null 2>&1 || fail "release.json — не JSON-объект"
+          rel_platform=$(jq -r '.platform // "" | tostring' "$RUNNER_TEMP/release.json")
+          version=$(jq -r '.version // "" | tostring' "$RUNNER_TEMP/release.json")
+          version="${version#v}"
+          main_file=$(jq -r '.file // "" | tostring' "$RUNNER_TEMP/release.json")
+          jq -r '.notes // "" | tostring' "$RUNNER_TEMP/release.json" > "$RUNNER_TEMP/notes.txt"
+
+          [ "$rel_platform" = "$PLATFORM" ] || fail "release.json.platform = '$rel_platform', а ветка incoming/$PLATFORM"
+          semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+          printf '%s' "$version" | grep -Eq "$semver" || fail "version = '$version' — не semver (X.Y.Z или X.Y.Z-beta.1, без +build)"
+          tag="$PLATFORM-v$version"
+          prefix="https://github.com/$REPO/releases/download/"
+
+          # ── файлы релиза: всё в корне, кроме release.json и скрытых ──
+          mapfile -t assets < <(find . -maxdepth 1 -type f ! -name release.json ! -name '.*' -printf '%f\n' | LC_ALL=C sort)
+          [ "${#assets[@]}" -gt 0 ] || fail "В incoming/$PLATFORM нет файлов для релиза"
+          for f in "${assets[@]}"; do
+            printf '%s' "$f" | grep -Eq '^[A-Za-z0-9._-]+$' \
+              || fail "Имя файла '$f': допустимы только латиница, цифры, '.', '_' и '-' (иначе GitHub переименует файл и ссылка сломается)"
+          done
+          has() { local x; for x in "${assets[@]}"; do [ "$x" = "$1" ] && return 0; done; return 1; }
+          payload=(); for f in "${assets[@]}"; do [ "$f" = latest.json ] || payload+=("$f"); done
+          [ "${#payload[@]}" -gt 0 ] || fail "Кроме latest.json нет ни одного файла"
+          printf '%s\n' "${assets[@]}" > "$RUNNER_TEMP/assets.txt"
+
+          # ── манифест ──
+          if [ -f latest.json ]; then
+            # Готовый манифест (pc: формат Tauri) — пишем как есть, только проверяем.
+            sed '1s/^\xEF\xBB\xBF//' latest.json > "$RUNNER_TEMP/latest.json"
+            jq -e 'type == "object"' "$RUNNER_TEMP/latest.json" >/dev/null 2>&1 || fail "latest.json — не JSON-объект"
+            mv=$(jq -r '.version // "" | tostring' "$RUNNER_TEMP/latest.json"); mv="${mv#v}"
+            [ -z "$mv" ] || [ "$mv" = "$version" ] || fail "latest.json.version = '$mv', а release.json.version = '$version'"
+            lprefix=$(printf '%s' "$prefix" | tr 'A-Z' 'a-z')
+            while IFS= read -r url; do
+              [ -n "$url" ] || continue
+              lower=$(printf '%s' "$url" | tr 'A-Z' 'a-z')
+              case "$lower" in
+                "$lprefix"*)
+                  rest="${url:${#prefix}}"
+                  [ "${rest%%/*}" = "$tag" ] || fail "latest.json ссылается на другой релиз: $url (нужен $tag)"
+                  has "${rest#*/}" || fail "latest.json ссылается на файл, которого нет в ветке: $url" ;;
+                *) echo "::warning::Ссылка в latest.json ведёт не в хаб: $url" ;;
+              esac
+            done < <(jq -r '[.url?, ((.platforms? // {}) | .[]? | .url?)] | .[] | select(type == "string")' "$RUNNER_TEMP/latest.json")
+            source=provided
+          else
+            # Генерируем {version, notes, pub_date, url, sha256, size, file} по первому файлу
+            # (или по release.json.file, если он задан).
+            if [ -n "$main_file" ]; then
+              has "$main_file" || fail "release.json.file = '$main_file', но такого файла нет в ветке"
+              file="$main_file"
+            else
+              file="${payload[0]}"
+            fi
+            sha=$(sha256sum -- "$file" | cut -d' ' -f1)
+            size=$(stat -c %s -- "$file")
+            jq -n --slurpfile r "$RUNNER_TEMP/release.json" \
+              --arg version "$version" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+              --arg url "$prefix$tag/$file" --arg sha "$sha" --argjson size "$size" --arg file "$file" \
+              '{version: $version, notes: ($r[0].notes // "" | tostring), pub_date: $date,
+                url: $url, sha256: $sha, size: $size, file: $file}' > "$RUNNER_TEMP/latest.json"
+            source=generated
+          fi
+
+          case "$PLATFORM" in
+            pc) name="PC" ;; tizen) name="Samsung TV" ;; android-tv) name="Android TV" ;;
+            android) name="Android" ;; ios) name="iOS" ;; car) name="Car" ;; *) name="$PLATFORM" ;;
+          esac
+          case "$version" in *-*) pre=true ;; *) pre=false ;; esac
+          if [ "$PLATFORM" = pc ] && [ "$pre" = false ]; then latest=true; else latest=false; fi
+
+          {
+            echo "tag=$tag"; echo "version=$version"; echo "title=Aurel $name $version"
+            echo "prerelease=$pre"; echo "latest=$latest"; echo "source=$source"
+          } >> "$GITHUB_OUTPUT"
+          echo "Релиз $tag · файлы: ${assets[*]} · манифест: $source"
+          cat "$RUNNER_TEMP/latest.json"
+
+      - name: Create or update release ${{ steps.meta.outputs.tag }}
+        working-directory: incoming
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          TITLE: ${{ steps.meta.outputs.title }}
+          PRE: ${{ steps.meta.outputs.prerelease }}
+          LATEST: ${{ steps.meta.outputs.latest }}
+        run: |
+          set -euo pipefail
+          {
+            if grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.txt"; then cat "$RUNNER_TEMP/notes.txt"; echo; fi
+            echo "---"
+            echo "Автор: zyrvane · Сделано с помощью Claude AI"
+          } > "$RUNNER_TEMP/body.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Релиз $TAG уже есть — обновляю"
+            gh release edit "$TAG" --title "$TITLE" --notes-file "$RUNNER_TEMP/body.md" \
+              --prerelease="$PRE" --latest="$LATEST"
+          else
+            args=(--title "$TITLE" --notes-file "$RUNNER_TEMP/body.md" --target main --latest="$LATEST")
+            if [ "$PRE" = true ]; then args+=(--prerelease); fi
+            gh release create "$TAG" "${args[@]}"
+          fi
+          mapfile -t assets < "$RUNNER_TEMP/assets.txt"
+          gh release upload "$TAG" "${assets[@]}" --clobber
+
+      - name: Commit updates/${{ steps.src.outputs.platform }}/latest.json to main
+        working-directory: hub
+        env:
+          PLATFORM: ${{ steps.src.outputs.platform }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          SOURCE: ${{ steps.meta.outputs.source }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          manifest="updates/$PLATFORM/latest.json"
+          rel_url="https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main
+            git reset -q --hard origin/main
+            mkdir -p "updates/$PLATFORM"
+            # Та же версия и тот же файл → оставляем старый pub_date (повторный запуск ничего не меняет).
+            if [ "$SOURCE" = generated ] && [ -f "$manifest" ] && \
+               [ "$(jq -S 'del(.pub_date)' "$manifest" 2>/dev/null || true)" = "$(jq -S 'del(.pub_date)' "$RUNNER_TEMP/latest.json")" ]; then
+              echo "Манифест $VERSION с тем же файлом уже на main — pub_date сохранён"
+            else
+              cp "$RUNNER_TEMP/latest.json" "$manifest"
+            fi
+            [ -f updates/HISTORY.md ] || printf '# История обновлений Aurel\n\n' > updates/HISTORY.md
+            if ! grep -qF "[$TAG]" updates/HISTORY.md; then
+              printf -- '- %s · **%s** %s · [%s](%s)\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" \
+                "$PLATFORM" "$VERSION" "$TAG" "$rel_url" >> updates/HISTORY.md
+            fi
+            git add -A updates
+            if git diff --cached --quiet; then
+              echo "main уже актуален — коммит не нужен"; break
+            fi
+            git commit -q -m "updates($PLATFORM): $VERSION"
+            if git push -q origin HEAD:main; then
+              echo "Записано в main: $manifest"; break
+            fi
+            if [ "$attempt" = 5 ]; then echo "::error::Не удалось обновить main после 5 попыток"; exit 1; fi
+            echo "::warning::main изменился параллельно (попытка $attempt) — повторяю"
+            sleep $((attempt * 5))
+          done
+          {
+            echo "### Aurel · $TAG"
+            echo "- Релиз: $rel_url"
+            echo "- Манифест: https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/$manifest"
+            echo '```json'; cat "$manifest"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
