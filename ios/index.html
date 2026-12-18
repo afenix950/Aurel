@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070c">
+<meta name="color-scheme" content="dark">
+<title>Aurel — iPhone и iPad</title>
+<meta name="description" content="Aurel для iPhone и iPad: установка с бесплатным Apple ID через Sideloadly или AltStore. Oʻzbekcha · Русский · English.">
+<meta property="og:title" content="Aurel — iPhone и iPad">
+<meta name="author" content="zyrvane">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* Страница установки Aurel для iPhone и iPad (uz / ru / en). Версия — из ../updates/ios/latest.json.
+     Автор: zyrvane · Сделано с помощью Claude AI */
+  :root {
+    --bg: #07070c;
+    --line: rgba(255, 255, 255, .08);
+    --line-2: rgba(255, 255, 255, .14);
+    --text: #f4f4f8; --text-2: rgba(244, 244, 248, .66); --text-3: rgba(244, 244, 248, .42);
+    --a1: #8b5cf6; --a2: #ec4899; --a3: #22d3ee;
+    --c1: #a5b4fc; --c2: #7c3aed;
+    --font: Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, sans-serif;
+    --display: "Inter Display", Inter, "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { min-height: 100vh; background: var(--bg); color: var(--text); overflow-x: hidden;
+    font: 15.5px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  b { font-weight: 700; color: var(--text); }
+  code { font: 600 13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; padding: 2px 7px; border-radius: 7px;
+    background: rgba(255, 255, 255, .07); border: 1px solid var(--line); overflow-wrap: anywhere; }
+
+  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .bg .glow { position: absolute; inset: -25%; filter: blur(60px);
+    background:
+      radial-gradient(30% 28% at 22% 16%, color-mix(in srgb, var(--c2) 46%, transparent), transparent 70%),
+      radial-gradient(28% 26% at 80% 12%, color-mix(in srgb, var(--a2) 28%, transparent), transparent 70%),
+      radial-gradient(30% 30% at 60% 80%, color-mix(in srgb, var(--a3) 14%, transparent), transparent 70%);
+    animation: drift 22s ease-in-out infinite alternate; }
+  .bg .grid { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(60% 50% at 50% 0%, #000 20%, transparent 75%);
+            mask-image: radial-gradient(60% 50% at 50% 0%, #000 20%, transparent 75%); }
+  @keyframes drift { to { transform: translate3d(3%, 4%, 0) scale(1.06); } }
+
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 26px 0; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-size: 13px; letter-spacing: .22em; }
+  .mark { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 8px 24px -8px var(--a2); }
+  .mark::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .28); }
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600; color: var(--text-2); text-decoration: none; border: 1px solid transparent;
+    transition: color .2s, background .2s, border-color .2s; }
+  .pill:hover { color: var(--text); background: rgba(255, 255, 255, .05); border-color: var(--line); }
+  .pill svg { width: 16px; height: 16px; }
+  .langs { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+  .langs button { font: 700 12.5px/1 var(--font); letter-spacing: .06em; color: var(--text-3); background: none; border: 0;
+    padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: color .2s, background .2s; }
+  .langs button:hover { color: var(--text); }
+  .langs button[aria-pressed="true"] { color: #fff; background: linear-gradient(135deg, var(--c2), var(--a2)); }
+
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 48px 0 56px; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    color: var(--text-2); background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 0 10px var(--c1); }
+  h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: 1.03;
+    font-size: clamp(38px, 6vw, 64px); margin: 22px 0 18px; text-wrap: balance; }
+  .grad { background: linear-gradient(100deg, #c4b5fd 0%, var(--a2) 55%, #fda4af 80%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(16px, 1.9vw, 18.5px); color: var(--text-2); max-width: 580px; text-wrap: pretty; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px;
+    border-radius: 16px; font: inherit; font-weight: 700; font-size: 15.5px; text-decoration: none; color: var(--text);
+    background: rgba(255, 255, 255, .06); border: 1px solid var(--line-2); cursor: pointer;
+    transition: transform .18s ease, box-shadow .25s ease, background .2s ease; }
+  .btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .1); }
+  .btn:focus-visible, .pill:focus-visible, .langs button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .btn svg { width: 19px; height: 19px; flex: none; }
+  .btn.primary { border: 0; color: #fff; background: linear-gradient(135deg, var(--c2), var(--a2));
+    box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--a2) 80%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25); }
+  .btn .v { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .2); }
+  .btn.off { color: var(--text-3); border-style: dashed; cursor: default; pointer-events: none; background: rgba(255, 255, 255, .03); box-shadow: none; }
+  .meta { margin-top: 16px; font-size: 13px; color: var(--text-3); }
+  .whatsnew { margin-top: 14px; max-width: 580px; font-size: 14px; color: var(--text-2); padding: 12px 16px; border-radius: 14px;
+    background: rgba(255, 255, 255, .035); border: 1px solid var(--line); white-space: pre-line; }
+
+  .app { width: 216px; aspect-ratio: 1; border-radius: 50px; position: relative; isolation: isolate;
+    box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--c2) 85%, transparent), 0 0 0 1px rgba(255, 255, 255, .1); }
+  .app img { width: 100%; height: 100%; border-radius: inherit; display: block; }
+  .app::after { content: ""; position: absolute; inset: -30px; z-index: -1; border-radius: 80px; filter: blur(40px); opacity: .55;
+    background: linear-gradient(135deg, var(--c2), var(--a2)); }
+
+  section { margin-top: 34px; }
+  h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+  .sec-sub { color: var(--text-2); font-size: 14.5px; margin-top: 6px; max-width: 720px; }
+  .panel { padding: 30px; border-radius: 26px; border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)); backdrop-filter: blur(14px); }
+  .panel.main { border-color: color-mix(in srgb, var(--c2) 40%, transparent);
+    background: linear-gradient(135deg, rgba(124, 58, 237, .13), rgba(236, 72, 153, .05) 55%, rgba(255, 255, 255, .015)); }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px;
+    border-radius: 999px; margin-bottom: 12px; color: #fff; background: linear-gradient(135deg, var(--c2), var(--a2)); }
+  .tag.dim { color: var(--text-2); background: rgba(255, 255, 255, .06); border: 1px solid var(--line); }
+
+  ol.steps { list-style: none; counter-reset: s; display: grid; gap: 14px; margin-top: 24px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 2px 0 2px 50px; color: var(--text-2); min-height: 34px; }
+  ol.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 34px; height: 34px;
+    border-radius: 11px; display: grid; place-items: center; font: 800 12.5px/1 var(--display); color: #fff;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c2) 70%, transparent), color-mix(in srgb, var(--a2) 55%, transparent));
+    border: 1px solid rgba(255, 255, 255, .14); }
+  .hint { margin-top: 20px; padding: 14px 16px; border-radius: 14px; font-size: 14px; color: var(--text-2);
+    background: rgba(34, 211, 238, .06); border: 1px solid rgba(34, 211, 238, .2); }
+  .hint.warn { background: rgba(251, 191, 36, .06); border-color: rgba(251, 191, 36, .22); }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+  .two .panel { padding: 26px; }
+  .two ol.steps li { font-size: 14.5px; }
+  .src { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  .src .btn { min-height: 42px; font-size: 14px; padding: 0 16px; border-radius: 13px; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; margin-top: 20px; }
+  .fact { padding: 20px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+  .fact .big { font-family: var(--display); font-size: 30px; font-weight: 800; letter-spacing: -.03em;
+    background: linear-gradient(100deg, #c4b5fd, var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fact p { color: var(--text-2); font-size: 14px; margin-top: 4px; }
+
+  footer { margin-top: 70px; padding: 28px 0 40px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+  .credit { font-size: 13.5px; color: var(--text-2); }
+  .credit small { display: block; color: var(--text-3); font-size: 12.5px; margin-top: 3px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; }
+    .app { width: 128px; border-radius: 30px; order: -1; }
+    .panel { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="glow"></div><div class="grid"></div></div>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="../" aria-label="Aurel"><span class="mark"></span>AUREL</a>
+    <div class="nav-right">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="pill" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-i="all"></span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="margin-top:0">
+      <div>
+        <span class="badge"><i></i><span data-i="badge"></span></span>
+        <h1 data-i="h1"></h1>
+        <p class="lead" data-i="lead"></p>
+        <div class="cta">
+          <a class="btn primary off" id="ipa" href="#" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+            <span data-i="dl"></span><span class="v" id="ver" hidden></span>
+          </a>
+          <a class="btn" href="#sideloadly"><span data-i="how"></span></a>
+        </div>
+        <p class="meta" id="meta"></p>
+        <p class="whatsnew" id="notes" hidden></p>
+      </div>
+      <div class="app" aria-hidden="true"><img src="icon.png" alt=""></div>
+    </section>
+
+    <section id="sideloadly" class="panel main">
+      <span class="tag" data-i="rec"></span>
+      <h2 data-i="sl_t"></h2>
+      <p class="sec-sub" data-i="sl_s"></p>
+      <ol class="steps">
+        <li data-i="sl1"></li><li data-i="sl2"></li><li data-i="sl3"></li><li data-i="sl4"></li>
+        <li data-i="sl5"></li><li data-i="sl6"></li><li data-i="sl7"></li><li data-i="sl8"></li>
+      </ol>
+      <p class="hint" data-i="sl_h"></p>
+    </section>
+
+    <section class="two">
+      <div class="panel" id="altstore">
+        <span class="tag dim" data-i="alt_tag"></span>
+        <h2 data-i="alt_t"></h2>
+        <ol class="steps">
+          <li data-i="al1"></li><li data-i="al2"></li><li data-i="al3"></li><li data-i="al4"></li>
+        </ol>
+        <div class="src">
+          <a class="btn" id="addAlt" href="#"><span data-i="add_alt"></span></a>
+          <button class="btn" type="button" id="copy"><span data-i="copy"></span></button>
+        </div>
+        <p class="hint warn" data-i="alt_w"></p>
+      </div>
+      <div class="panel">
+        <span class="tag dim" data-i="ss_tag"></span>
+        <h2>SideStore</h2>
+        <p class="sec-sub" data-i="ss_s"></p>
+        <div class="src"><a class="btn" id="addSide" href="#"><span data-i="add_side"></span></a></div>
+        <p class="hint warn" data-i="ss_w"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i="lim_t"></h2>
+      <div class="facts">
+        <div class="fact"><div class="big" data-i="f1b"></div><p data-i="f1"></p></div>
+        <div class="fact"><div class="big" data-i="f2b"></div><p data-i="f2"></p></div>
+        <div class="fact"><div class="big" data-i="f3b"></div><p data-i="f3"></p></div>
+        <div class="fact"><div class="big" data-i="f4b"></div><p data-i="f4"></p></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i="up_t"></h2>
+      <p class="sec-sub" data-i="up_s"></p>
+      <p class="hint" data-i="paid"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="credit"><span data-i="credit"></span><small>© 2026 zyrvane</small></div>
+    <a class="pill" href="../" data-i="all2"></a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var SOURCE = 'https://zyrvane.github.io/Aurel/updates/ios/altstore-source.json';
+  var T = {
+    uz: {
+      title: 'Aurel — iPhone va iPad', all: 'Barcha platformalar', all2: 'Barcha platformalar',
+      badge: 'iPhone · iPad · iOS 17+ · bepul Apple ID',
+      h1: 'Aurel <span class="grad">iPhone va iPad</span> uchun',
+      lead: 'Toʻlovsiz, shaxsiy foydalanish uchun: Windows kompyuter va bepul Apple ID bilan oʻrnatiladi. Ilova imzosi har 7 kunda Wi‑Fi orqali avtomatik yangilanadi.',
+      dl: 'Aurel .ipa yuklab olish', soon: 'Tez orada', how: 'Qanday oʻrnatiladi',
+      rec: 'Tavsiya etiladi', sl_t: 'Windows orqali — Sideloadly',
+      sl_s: 'iOS 27 da ham ishlaydi. Sideloadly kompyuterda fon rejimida ishlab, Aurelni har hafta oʻzi qayta imzolaydi — siz hech narsa qilmaysiz.',
+      sl1: '<b>iTunes</b> va <b>iCloud</b> ni <b>apple.com</b> saytidan oʻrnating — Microsoft Store versiyasi <b>emas</b>.',
+      sl2: '<b>Sideloadly</b> ni <b>sideloadly.io</b> saytidan yuklab oʻrnating.',
+      sl3: 'iPhone (yoki iPad) ni USB kabel bilan ulang, telefonda <b>«Trust / Доверять»</b> ni bosing.',
+      sl4: 'iTunesʼda: qurilma belgisi → <b>Summary (Обзор)</b> → <b>«Sync with this iPhone over Wi‑Fi»</b> → <b>Apply</b>. Endi kabelsiz ham ishlaydi.',
+      sl5: 'Yuqoridagi tugma bilan <b>Aurel .ipa</b> ni yuklab oling va Sideloadly oynasiga torting.',
+      sl6: 'Apple ID manzilingizni yozing, pastki chap burchakdagi <b>aylana strelka</b> (avtomatik yangilash) belgisini yoqing va <b>Start</b> ni bosing. Parol va tasdiqlash kodini faqat oʻzingiz kiritasiz.',
+      sl7: 'Telefonda: <b>Settings → General → VPN &amp; Device Management</b> → Apple IDʼingiz → <b>Trust</b>. iOS soʻrasa: <b>Privacy &amp; Security → Developer Mode</b> ni yoqib, qayta ishga tushiring.',
+      sl8: 'Kompyuterni yoqiq qoldiring: soat yonidagi <b>Sideloadly Daemon</b> belgisi ishlab tursin, telefon va kompyuter <b>bitta Wi‑Fi</b> da boʻlsin.',
+      sl_h: 'iPad uchun ham xuddi shunday: oʻsha Apple ID bilan 3–8-qadamlarni iPadʼda takrorlang. Sideloadly ikkala qurilmani ham yangilab turadi. Telefon ekrani kunda bir marta yonib tursa kifoya.',
+      alt_tag: 'Muqobil', alt_t: 'AltStore Classic + AltServer',
+      al1: '<b>altstore.io</b> dan <b>AltServer for Windows</b> ni oʻrnating (iTunes va iCloud apple.comʼdan boʻlishi shart).',
+      al2: 'Soat yonidagi AltServer belgisi → <b>Install AltStore</b> → qurilmangiz → Apple ID.',
+      al3: 'Telefonda AltStoreʼga ishonch bildiring (yuqoridagi 7-qadam), soʻng <b>Sources → +</b> ga Aurel manbasini qoʻshing.',
+      al4: '<b>Browse → Aurel → Free</b>. AltServer yoqiq va bitta Wi‑Fiʼda boʻlsa, imzo har hafta yangilanadi; yangi versiya <b>Updates</b> boʻlimida bir tegishda oʻrnatiladi.',
+      add_alt: 'AltStoreʼga qoʻshish', copy: 'Manba havolasini nusxalash', copied: 'Nusxalandi ✓',
+      alt_w: '2026-yil oktyabridan beri baʼzi Apple IDʼlarda AltServer kirish xatosi (−80045) kuzatilmoqda. Shunday boʻlsa, Sideloadlyʼdan foydalaning.',
+      ss_tag: 'Kompyutersiz', ss_s: 'Imzoni telefonning oʻzi yangilaydi — kompyuter kerak emas. Aurel manbasi SideStoreʼda ham ishlaydi.',
+      add_side: 'SideStoreʼga qoʻshish',
+      ss_w: 'iOS 26.4 dan beri telefondagi yangilash (LocalDevVPN) beqaror, iOS 27 da ham har doim ishlamaydi. Faqat tajriba uchun.',
+      lim_t: 'Bepul Apple ID cheklovlari',
+      f1b: '7 kun', f1: 'imzo muddati. Yangilanmasa ilova ochilmaydi, lekin maʼlumotlar saqlanadi — qayta imzolash bilan tiklanadi.',
+      f2b: '3 ta ilova', f2: 'har bir qurilmada bir vaqtda (AltStore/SideStore ham shu hisobga kiradi, Sideloadly kirmaydi).',
+      f3b: '10 App ID', f3: '7 kun ichida bitta Apple ID uchun. Aurel 1 ta App ID oladi.',
+      f4b: 'iPhone + iPad', f4: 'bitta bepul Apple ID ikkalasiga yetadi; har bir qurilma alohida yangilanadi.',
+      up_t: 'Yangilanishlar',
+      up_s: 'Aurel ishga tushganda va har 6 soatda yangi versiyani tekshiradi (<b>Sozlamalar → Yangilanishlar → Avtomatik tekshirish</b>, odatda yoqilgan). Yangi versiya chiqsa, <b>«Yangilash»</b> banneri chiqadi. AltStoreʼda — <b>Updates → Update</b>, bir tegish. Sideloadlyʼda — shu sahifadan yangi .ipaʼni yuklab, yana <b>Start</b>; kutubxona va sozlamalar saqlanadi.',
+      paid: 'Keyinchalik <b>Apple Developer Program</b> ($99/yil) olsangiz, haftalik yangilash kerak boʻlmaydi: Aurel TestFlight orqali oʻrnatiladi va oʻzi yangilanadi.',
+      credit: 'Muallif: zyrvane · Claude AI yordamida yaratilgan',
+      metaDate: function (d) { return d.getDate() + '-' + ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][d.getMonth()] + ', ' + d.getFullYear(); },
+      mb: 'MB'
+    },
+    ru: {
+      title: 'Aurel — iPhone и iPad', all: 'Все платформы', all2: 'Все платформы',
+      badge: 'iPhone · iPad · iOS 17+ · бесплатный Apple ID',
+      h1: 'Aurel для <span class="grad">iPhone и iPad</span>',
+      lead: 'Без оплаты, для личного использования: ставится с компьютера на Windows с бесплатным Apple ID. Подпись приложения обновляется по Wi‑Fi сама каждые 7 дней.',
+      dl: 'Скачать Aurel .ipa', soon: 'Скоро', how: 'Как установить',
+      rec: 'Рекомендуется', sl_t: 'Через Windows — Sideloadly',
+      sl_s: 'Работает и на iOS 27. Sideloadly работает на компьютере в фоне и сам переподписывает Aurel каждую неделю — от вас ничего не нужно.',
+      sl1: 'Установите <b>iTunes</b> и <b>iCloud</b> с сайта <b>apple.com</b> — <b>не</b> из Microsoft Store.',
+      sl2: 'Скачайте и установите <b>Sideloadly</b> с <b>sideloadly.io</b>.',
+      sl3: 'Подключите iPhone (или iPad) кабелем и нажмите на телефоне <b>«Доверять»</b>.',
+      sl4: 'В iTunes: значок устройства → <b>Обзор</b> → <b>«Синхронизировать с этим iPhone по Wi‑Fi»</b> → <b>Применить</b>. Теперь можно без кабеля.',
+      sl5: 'Скачайте <b>Aurel .ipa</b> кнопкой выше и перетащите файл в окно Sideloadly.',
+      sl6: 'Введите свой Apple ID, включите <b>круглую стрелку</b> внизу слева (автообновление подписи) и нажмите <b>Start</b>. Пароль и код подтверждения вводите только сами.',
+      sl7: 'На телефоне: <b>Настройки → Основные → VPN и управление устройством</b> → ваш Apple ID → <b>Доверять</b>. Если iOS попросит: <b>Конфиденциальность и безопасность → Режим разработчика</b> → включить и перезагрузить.',
+      sl8: 'Оставьте компьютер включённым: значок <b>Sideloadly Daemon</b> у часов должен работать, телефон и компьютер — в <b>одной сети Wi‑Fi</b>.',
+      sl_h: 'Для iPad — то же самое: шаги 3–8 на iPad с тем же Apple ID. Sideloadly обновляет оба устройства. Достаточно, чтобы экран телефона хоть раз в день включался.',
+      alt_tag: 'Альтернатива', alt_t: 'AltStore Classic + AltServer',
+      al1: 'Установите <b>AltServer for Windows</b> с <b>altstore.io</b> (iTunes и iCloud — только с apple.com).',
+      al2: 'Значок AltServer у часов → <b>Install AltStore</b> → ваше устройство → Apple ID.',
+      al3: 'На телефоне доверьте AltStore (шаг 7 выше), затем <b>Sources → +</b> — добавьте источник Aurel.',
+      al4: '<b>Browse → Aurel → Free</b>. Пока AltServer включён и в той же сети, подпись обновляется каждую неделю, а новые версии ставятся в разделе <b>Updates</b> одним касанием.',
+      add_alt: 'Добавить в AltStore', copy: 'Скопировать ссылку на источник', copied: 'Скопировано ✓',
+      alt_w: 'С октября 2026 у части Apple ID AltServer выдаёт ошибку входа (−80045). Тогда используйте Sideloadly.',
+      ss_tag: 'Без компьютера', ss_s: 'Подпись обновляет сам телефон — компьютер не нужен. Источник Aurel подходит и для SideStore.',
+      add_side: 'Добавить в SideStore',
+      ss_w: 'Начиная с iOS 26.4 обновление на телефоне (LocalDevVPN) работает нестабильно, на iOS 27 — не всегда. Только для экспериментов.',
+      lim_t: 'Ограничения бесплатного Apple ID',
+      f1b: '7 дней', f1: 'действует подпись. Без обновления приложение не откроется, но данные сохранятся — после переподписи всё вернётся.',
+      f2b: '3 приложения', f2: 'одновременно на каждом устройстве (AltStore/SideStore тоже считаются, Sideloadly — нет).',
+      f3b: '10 App ID', f3: 'за 7 дней на один Apple ID. Aurel занимает 1 App ID.',
+      f4b: 'iPhone + iPad', f4: 'одного бесплатного Apple ID хватает на оба; каждое устройство обновляется отдельно.',
+      up_t: 'Обновления',
+      up_s: 'Aurel проверяет новую версию при запуске и каждые 6 часов (<b>Настройки → Обновления → Автоматическая проверка</b>, включено по умолчанию). Когда выйдет новая версия, появится баннер <b>«Обновить»</b>. В AltStore — <b>Updates → Update</b>, одно касание. В Sideloadly — скачайте новый .ipa на этой странице и снова <b>Start</b>; медиатека и настройки сохранятся.',
+      paid: 'Если позже оформить <b>Apple Developer Program</b> ($99 в год), еженедельное обновление не понадобится: Aurel будет ставиться через TestFlight и обновляться сама.',
+      credit: 'Автор: zyrvane · Сделано с помощью Claude AI',
+      metaDate: function (d) { return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, ''); },
+      mb: 'МБ'
+    },
+    en: {
+      title: 'Aurel — iPhone and iPad', all: 'All platforms', all2: 'All platforms',
+      badge: 'iPhone · iPad · iOS 17+ · free Apple ID',
+      h1: 'Aurel for <span class="grad">iPhone and iPad</span>',
+      lead: 'Free, for personal use: installed from a Windows PC with a free Apple ID. The app signature renews itself over Wi‑Fi every 7 days.',
+      dl: 'Download Aurel .ipa', soon: 'Coming soon', how: 'How to install',
+      rec: 'Recommended', sl_t: 'From Windows — Sideloadly',
+      sl_s: 'Works on iOS 27 too. Sideloadly runs in the background on your PC and re-signs Aurel every week — nothing to do on your side.',
+      sl1: 'Install <b>iTunes</b> and <b>iCloud</b> from <b>apple.com</b> — <b>not</b> the Microsoft Store versions.',
+      sl2: 'Download and install <b>Sideloadly</b> from <b>sideloadly.io</b>.',
+      sl3: 'Connect your iPhone (or iPad) with a cable and tap <b>Trust</b> on the phone.',
+      sl4: 'In iTunes: device icon → <b>Summary</b> → <b>“Sync with this iPhone over Wi‑Fi”</b> → <b>Apply</b>. From now on no cable is needed.',
+      sl5: 'Download <b>Aurel .ipa</b> with the button above and drag it into the Sideloadly window.',
+      sl6: 'Enter your Apple ID, turn on the <b>circular arrow</b> at the bottom left (automatic refresh) and press <b>Start</b>. Type the password and verification code yourself only.',
+      sl7: 'On the phone: <b>Settings → General → VPN &amp; Device Management</b> → your Apple ID → <b>Trust</b>. If iOS asks: <b>Privacy &amp; Security → Developer Mode</b> → on, then restart.',
+      sl8: 'Keep the PC on: the <b>Sideloadly Daemon</b> icon next to the clock must be running, and the phone and PC on the <b>same Wi‑Fi</b>.',
+      sl_h: 'Same for iPad: repeat steps 3–8 on the iPad with the same Apple ID. Sideloadly refreshes both devices. The phone screen only needs to be on at some point each day.',
+      alt_tag: 'Alternative', alt_t: 'AltStore Classic + AltServer',
+      al1: 'Install <b>AltServer for Windows</b> from <b>altstore.io</b> (iTunes and iCloud from apple.com only).',
+      al2: 'AltServer icon next to the clock → <b>Install AltStore</b> → your device → Apple ID.',
+      al3: 'Trust AltStore on the phone (step 7 above), then <b>Sources → +</b> and add the Aurel source.',
+      al4: '<b>Browse → Aurel → Free</b>. While AltServer runs on the same Wi‑Fi the signature renews every week, and new versions install from <b>Updates</b> with one tap.',
+      add_alt: 'Add to AltStore', copy: 'Copy source link', copied: 'Copied ✓',
+      alt_w: 'Since October 2026 some Apple IDs get a sign-in error (−80045) in AltServer. If so, use Sideloadly.',
+      ss_tag: 'No computer', ss_s: 'The phone renews the signature on its own — no PC needed. The Aurel source works in SideStore too.',
+      add_side: 'Add to SideStore',
+      ss_w: 'Since iOS 26.4 on-device refresh (LocalDevVPN) is unreliable, and on iOS 27 it does not always work. For experiments only.',
+      lim_t: 'Free Apple ID limits',
+      f1b: '7 days', f1: 'signature lifetime. Without a refresh the app won’t open, but your data stays — re-signing brings it back.',
+      f2b: '3 apps', f2: 'at a time on each device (AltStore/SideStore count, Sideloadly doesn’t).',
+      f3b: '10 App IDs', f3: 'per 7 days per Apple ID. Aurel uses 1 App ID.',
+      f4b: 'iPhone + iPad', f4: 'one free Apple ID covers both; each device is refreshed separately.',
+      up_t: 'Updates',
+      up_s: 'Aurel checks for a new version at launch and every 6 hours (<b>Settings → Updates → Check automatically</b>, on by default). When one is out, an <b>“Update”</b> banner appears. In AltStore — <b>Updates → Update</b>, one tap. In Sideloadly — download the new .ipa from this page and press <b>Start</b> again; your library and settings stay.',
+      paid: 'If you join the <b>Apple Developer Program</b> later ($99/year), the weekly refresh goes away: Aurel installs through TestFlight and updates itself.',
+      credit: 'Author: zyrvane · Made with Claude AI',
+      metaDate: function (d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); },
+      mb: 'MB'
+    }
+  };
+
+  var manifest = null, lang = 'ru';
+  function pick() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (T[q]) return q;
+    try { var s = localStorage.getItem('aurel-lang'); if (T[s]) return s; } catch (e) {}
+    var list = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) { var c = String(list[i]).slice(0, 2).toLowerCase(); if (T[c]) return c; }
+    return 'ru';
+  }
+  function https(u) { return typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u) ? u : ''; }
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll('[data-i]').forEach(function (el) {
+      var v = t[el.getAttribute('data-i')];
+      if (typeof v === 'string') el.innerHTML = v;
+    });
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    var ipa = document.getElementById('ipa'), ver = document.getElementById('ver');
+    var meta = document.getElementById('meta'), notes = document.getElementById('notes');
+    var url = manifest ? https(manifest.url) : '';
+    if (url) {
+      ipa.href = url; ipa.classList.remove('off'); ipa.removeAttribute('aria-disabled');
+      ver.textContent = 'v' + String(manifest.version).replace(/^v/, ''); ver.hidden = false;
+      var parts = [], d = new Date(manifest.pub_date);
+      if (manifest.pub_date && !isNaN(d)) parts.push(t.metaDate(d));
+      if (typeof manifest.file === 'string') parts.push(manifest.file);
+      if (typeof manifest.size === 'number') parts.push((manifest.size / 1048576).toFixed(1) + ' ' + t.mb);
+      meta.textContent = parts.join(' · ');
+      var n = (manifest.notes_i18n && manifest.notes_i18n[lang]) || manifest.notes || '';
+      notes.textContent = String(n).trim(); notes.hidden = !notes.textContent;
+    } else {
+      ipa.removeAttribute('href'); ipa.classList.add('off'); ipa.setAttribute('aria-disabled', 'true');
+      ipa.querySelector('[data-i="dl"]').textContent = t.dl + ' · ' + t.soon;
+      ver.hidden = true; meta.textContent = ''; notes.hidden = true;
+    }
+  }
+
+  var enc = encodeURIComponent(SOURCE);
+  document.getElementById('addAlt').href = 'altstore://source?url=' + enc;
+  document.getElementById('addSide').href = 'sidestore://source?url=' + enc;
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this.querySelector('span');
+    var done = function () { btn.textContent = T[lang].copied; setTimeout(function () { btn.textContent = T[lang].copy; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(SOURCE).then(done, function () { prompt('URL', SOURCE); });
+    else prompt('URL', SOURCE);
+  });
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.getAttribute('data-lang');
+      try { localStorage.setItem('aurel-lang', lang); } catch (e) {}
+      render();
+    });
+  });
+
+  lang = pick();
+  render();
+  fetch('../updates/ios/latest.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (m) { if (m && typeof m === 'object') { manifest = m; render(); } })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
