@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07070c">
 <meta name="color-scheme" content="dark">
 <title>Aurel — iPhone и iPad</title>
-<meta name="description" content="Aurel для iPhone и iPad: установка с бесплатным Apple ID через Sideloadly или AltStore. Oʻzbekcha · Русский · English.">
+<meta name="description" content="Aurel для iPhone и iPad: установка с бесплатным Apple ID через Sideloadly или AltStore.">
 <meta property="og:title" content="Aurel — iPhone и iPad">
 <meta name="author" content="zyrvane">
 <link rel="icon" href="icon.png">
@@ -154,7 +154,7 @@
   <header class="nav">
     <a class="brand" href="../" aria-label="Aurel"><span class="mark"></span>AUREL</a>
     <div class="nav-right">
-      <div class="langs" role="group" aria-label="Language">
+      <div class="langs" role="group" aria-label="Язык">
         <button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
       </div>
       <a class="pill" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-i="all"></span></a>
@@ -365,8 +365,6 @@
     var q = new URLSearchParams(location.search).get('lang');
     if (T[q]) return q;
     try { var s = localStorage.getItem('aurel-lang'); if (T[s]) return s; } catch (e) {}
-    var list = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < list.length; i++) { var c = String(list[i]).slice(0, 2).toLowerCase(); if (T[c]) return c; }
     return 'ru';
   }
   function https(u) { return typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u) ? u : ''; }

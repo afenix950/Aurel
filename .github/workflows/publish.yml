@@ -92,7 +92,9 @@ jobs:
           version=$(jq -r '.version // "" | tostring' "$RUNNER_TEMP/release.json")
           version="${version#v}"
           main_file=$(jq -r '.file // "" | tostring' "$RUNNER_TEMP/release.json")
-          jq -r '.notes // "" | tostring' "$RUNNER_TEMP/release.json" > "$RUNNER_TEMP/notes.txt"
+          # Описание релиза и поле notes — только по-русски; переводы для приложений остаются в notes_i18n.
+          jq -r '.notes_i18n.ru? // .notes // "" | tostring' "$RUNNER_TEMP/release.json" \
+            | python3 "$GITHUB_WORKSPACE/hub/tools/ru_notes.py" > "$RUNNER_TEMP/notes.txt"
 
           [ "$rel_platform" = "$PLATFORM" ] || fail "release.json.platform = '$rel_platform', а ветка incoming/$PLATFORM"
           semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
@@ -114,9 +116,14 @@ jobs:
 
           # ── манифест ──
           if [ -f latest.json ]; then
-            # Готовый манифест (pc: формат Tauri) — пишем как есть, только проверяем.
+            # Готовый манифест (pc: формат Tauri) — проверяем и оставляем в notes только русский текст.
             sed '1s/^\xEF\xBB\xBF//' latest.json > "$RUNNER_TEMP/latest.json"
             jq -e 'type == "object"' "$RUNNER_TEMP/latest.json" >/dev/null 2>&1 || fail "latest.json — не JSON-объект"
+            jq -r '.notes_i18n.ru? // .notes // "" | tostring' "$RUNNER_TEMP/latest.json" \
+              | python3 "$GITHUB_WORKSPACE/hub/tools/ru_notes.py" > "$RUNNER_TEMP/latest-notes.txt"
+            jq --rawfile n "$RUNNER_TEMP/latest-notes.txt" 'if has("notes") then .notes = ($n | rtrimstr("\n")) else . end' \
+              "$RUNNER_TEMP/latest.json" > "$RUNNER_TEMP/latest-ru.json"
+            mv -f "$RUNNER_TEMP/latest-ru.json" "$RUNNER_TEMP/latest.json"
             mv=$(jq -r '.version // "" | tostring' "$RUNNER_TEMP/latest.json"); mv="${mv#v}"
             [ -z "$mv" ] || [ "$mv" = "$version" ] || fail "latest.json.version = '$mv', а release.json.version = '$version'"
             lprefix=$(printf '%s' "$prefix" | tr 'A-Z' 'a-z')
@@ -150,10 +157,10 @@ jobs:
               || fail "release.json: versionCode и minSdk — целые числа > 0, notes_i18n — объект строк"
             sha=$(sha256sum -- "$file" | cut -d' ' -f1)
             size=$(stat -c %s -- "$file")
-            jq -n --slurpfile r "$RUNNER_TEMP/release.json" \
+            jq -n --slurpfile r "$RUNNER_TEMP/release.json" --rawfile n "$RUNNER_TEMP/notes.txt" \
               --arg version "$version" --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
               --arg url "$prefix$tag/$file" --arg sha "$sha" --argjson size "$size" --arg file "$file" \
-              '{version: $version, notes: ($r[0].notes // "" | tostring), pub_date: $date,
+              '{version: $version, notes: ($n | rtrimstr("\n")), pub_date: $date,
                 url: $url, sha256: $sha, size: $size, file: $file}
                + ($r[0] | {versionCode, minSdk, notes_i18n} | with_entries(select(.value != null)))' > "$RUNNER_TEMP/latest.json"
             source=generated

@@ -34,16 +34,6 @@
 - [docs/ADD-PLATFORM.md](docs/ADD-PLATFORM.md) — как подключить платформу;
 - [updates/HISTORY.md](updates/HISTORY.md) — история релизов.
 
-## O'zbekcha
-
-Bu — Aurel pleyerining barcha platformalari uchun yagona yuklab olish va yangilanish markazi.
-
-- Bu yerda faqat tayyor fayllar, yangilanish manifestlari, veb-sahifalar va hujjatlar saqlanadi.
-- Dastur kodi esa har bir platforma uchun alohida yopiq repozitoriyda turadi.
-- O'rnatilgan ilovalar shu yerdan o'zini o'zi yangilaydi.
-
-**Yuklab olish:** https://zyrvane.github.io/Aurel/
-
 ---
 
 **Автор:** zyrvane · Сделано с помощью Claude AI

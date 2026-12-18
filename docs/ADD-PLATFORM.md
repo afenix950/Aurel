@@ -90,7 +90,7 @@ SSH-переменные (`GIT_SSH_COMMAND`) при этом задаются т
 
 ### Что важно для `pc` (Tauri)
 
-- **`latest.json` для Tauri собирает PC-CI** и кладёт в ту же ветку. Хаб записывает его на `main` как есть.
+- **`latest.json` для Tauri собирает PC-CI** и кладёт в ту же ветку. Хаб записывает его на `main`, оставив в `notes` русский текст.
 - **`url` в `latest.json` должен вести в релиз хаба:**
   `https://github.com/zyrvane/Aurel/releases/download/pc-v<version>/<файл>`.
   Файл с этим именем должен быть в той же ветке, иначе workflow остановится с ошибкой.

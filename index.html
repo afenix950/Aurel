@@ -323,7 +323,8 @@
     c.card.classList.add('is-ready');
     c.chip.className = 'chip ready';
     c.chip.textContent = 'v' + version;
-    var note = typeof m.notes === 'string' ? m.notes.trim() : '';
+    var note = (m.notes_i18n && m.notes_i18n.ru) || m.notes;
+    note = typeof note === 'string' ? note.trim() : '';
     if (note) { c.notes.textContent = note; c.notes.hidden = false; }
     var date = fmtDate(m.pub_date), size = fmtSize(m.size), name = fileName(m, url);
     c.meta.textContent = '';
