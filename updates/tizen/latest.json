@@ -1,0 +1,9 @@
+{
+  "version": "2.3.0",
+  "notes": "Budilnik: pleylist ichidan bitta yoki bir nechta qo'shiq tanlash, ovoz boshlanishi va eng baland darajasi, chalinish davomiyligi, kompyuterdan boshqarish. 'TV'ni qanday uyg'otish' - 3 oson yo'l. Silliq animatsiyalar va 'Kamroq animatsiya' sozlamasi. Будильник: выбор отдельных песен, громкость начало/максимум, длительность звонка, управление с компьютера; плавные анимации.",
+  "pub_date": "2026-12-18T04:39:19Z",
+  "url": "https://github.com/zyrvane/Aurel/releases/download/tizen-v2.3.0/Aurel-app.json",
+  "sha256": "fe8d541a03077d02fc8226c2de4686be3753c49d5a8361f61ef202ff55a6d77e",
+  "size": 441647,
+  "file": "Aurel-app.json"
+}
