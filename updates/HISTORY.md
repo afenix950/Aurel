@@ -13,3 +13,4 @@
 - 2026-12-18 03:32 UTC · **pc** 2.6.0 · [pc-v2.6.0](https://github.com/afenix950/Sonora/releases/tag/pc-v2.6.0)
 - 2026-12-18 04:16 UTC · **pc** 2.6.1 · [pc-v2.6.1](https://github.com/afenix950/Sonora/releases/tag/pc-v2.6.1)
 - 2026-12-18 04:37 UTC · **ios** 2.5.0 · [ios-v2.5.0](https://github.com/afenix950/Sonora/releases/tag/ios-v2.5.0)
+- 2026-12-18 04:39 UTC · **tizen** 2.3.0 · [tizen-v2.3.0](https://github.com/afenix950/Sonora/releases/tag/tizen-v2.3.0)
