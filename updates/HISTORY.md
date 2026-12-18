@@ -11,3 +11,4 @@
 - 2026-12-18 02:52 UTC · **pc** 2.5.0 · [pc-v2.5.0](https://github.com/afenix950/Sonora/releases/tag/pc-v2.5.0)
 - 2026-12-18 02:58 UTC · **pc** 2.5.1 · [pc-v2.5.1](https://github.com/afenix950/Sonora/releases/tag/pc-v2.5.1)
 - 2026-12-18 03:32 UTC · **pc** 2.6.0 · [pc-v2.6.0](https://github.com/afenix950/Sonora/releases/tag/pc-v2.6.0)
+- 2026-12-18 04:16 UTC · **pc** 2.6.1 · [pc-v2.6.1](https://github.com/afenix950/Sonora/releases/tag/pc-v2.6.1)
