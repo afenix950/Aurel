@@ -1,0 +1,54 @@
+{
+    "name":  "Aurel",
+    "identifier":  "io.github.zyrvane.aurel",
+    "subtitle":  "zyrvane",
+    "description":  "Aurel — iPhone va iPad uchun musiqa pleyeri: oʻz fayllaringiz va Yandex Musiqa. Muallif: zyrvane · Claude AI yordamida yaratilgan.\n\nAurel — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: zyrvane · Сделано с помощью Claude AI.\n\nAurel is a music player for iPhone and iPad: your own files and Yandex Music. Author: zyrvane · Made with Claude AI.",
+    "iconURL":  "https://zyrvane.github.io/Aurel/ios/icon.png",
+    "website":  "https://zyrvane.github.io/Aurel/ios/",
+    "tintColor":  "#FA2D48",
+    "featuredApps":  [
+                         "uz.aurel.ios"
+                     ],
+    "apps":  [
+                 {
+                     "name":  "Aurel",
+                     "bundleIdentifier":  "uz.aurel.ios",
+                     "developerName":  "zyrvane",
+                     "subtitle":  "iPhone · iPad",
+                     "localizedDescription":  "Aurel — iPhone va iPad uchun musiqa pleyeri: oʻz fayllaringiz va Yandex Musiqa. Muallif: zyrvane · Claude AI yordamida yaratilgan.\n\nAurel — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: zyrvane · Сделано с помощью Claude AI.\n\nAurel is a music player for iPhone and iPad: your own files and Yandex Music. Author: zyrvane · Made with Claude AI.",
+                     "iconURL":  "https://zyrvane.github.io/Aurel/ios/icon.png",
+                     "tintColor":  "#FA2D48",
+                     "category":  "entertainment",
+                     "screenshots":  [
+
+                                     ],
+                     "versions":  [
+                                      {
+                                          "version":  "2.4.0",
+                                          "buildVersion":  "2",
+                                          "date":  "2026-12-18T02:46:54Z",
+                                          "localizedDescription":  "Oʻzbekcha: Interfeys oʻzbek, rus va ingliz tillarida — tilni Sozlamalarda tanlash mumkin. iPad qoʻllab-quvvatlanadi: yon panel va yotiq holatdagi pleyer. Ilova yangilanishlarni oʻzi tekshiradi (har 6 soatda).\n\nРусский: Интерфейс на узбекском, русском и английском — язык выбирается в Настройках. Поддержка iPad: боковая панель и плеер в альбомной ориентации. Приложение само проверяет обновления (каждые 6 часов).\n\nEnglish: Interface in Uzbek, Russian and English — pick the language in Settings. iPad support: sidebar and a landscape player. The app checks for updates on its own (every 6 hours).",
+                                          "downloadURL":  "https://github.com/zyrvane/Aurel/releases/download/ios-v2.4.0/Aurel-iOS-2.4.0.ipa",
+                                          "size":  685129,
+                                          "minOSVersion":  "17.0"
+                                      }
+                                  ],
+                     "appPermissions":  {
+                                            "entitlements":  [
+
+                                                             ],
+                                            "privacy":  {
+
+                                                        }
+                                        },
+                     "version":  "2.4.0",
+                     "versionDate":  "2026-12-18",
+                     "versionDescription":  "Oʻzbekcha: Interfeys oʻzbek, rus va ingliz tillarida — tilni Sozlamalarda tanlash mumkin. iPad qoʻllab-quvvatlanadi: yon panel va yotiq holatdagi pleyer. Ilova yangilanishlarni oʻzi tekshiradi (har 6 soatda).\n\nРусский: Интерфейс на узбекском, русском и английском — язык выбирается в Настройках. Поддержка iPad: боковая панель и плеер в альбомной ориентации. Приложение само проверяет обновления (каждые 6 часов).\n\nEnglish: Interface in Uzbek, Russian and English — pick the language in Settings. iPad support: sidebar and a landscape player. The app checks for updates on its own (every 6 hours).",
+                     "downloadURL":  "https://github.com/zyrvane/Aurel/releases/download/ios-v2.4.0/Aurel-iOS-2.4.0.ipa",
+                     "size":  685129
+                 }
+             ],
+    "news":  [
+
+             ]
+}
