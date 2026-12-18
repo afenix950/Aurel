@@ -65,6 +65,11 @@
   .langs { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
   .langs button { font: 700 12.5px/1 var(--font); letter-spacing: .06em; color: var(--text-3); background: none; border: 0;
     padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: color .2s, background .2s; }
+  .os { display: flex; width: max-content; max-width: 100%; gap: 4px; padding: 4px; margin: 16px 0 18px; border-radius: 999px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+  .os button { font: 700 14.5px/1 var(--font); color: var(--text-2); background: none; border: 0; border-radius: 999px; padding: 12px 20px; min-height: 44px; cursor: pointer; }
+  .os button:hover { color: var(--text); }
+  .os button[aria-pressed="true"] { color: #fff; background: linear-gradient(135deg, var(--c2), var(--a2)); }
+  .os button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .langs button:hover { color: var(--text); }
   .langs button[aria-pressed="true"] { color: #fff; background: linear-gradient(135deg, var(--c2), var(--a2)); }
 
@@ -182,6 +187,9 @@
 
     <section id="sideloadly" class="panel main">
       <span class="tag" data-i="rec"></span>
+      <div class="os" role="group" aria-label="Windows / Mac">
+        <button type="button" data-os="win">Windows</button><button type="button" data-os="mac">Mac</button>
+      </div>
       <h2 data-i="sl_t"></h2>
       <p class="sec-sub" data-i="sl_s"></p>
       <ol class="steps">
@@ -242,10 +250,20 @@
   var SOURCE = 'https://afenix950.github.io/Sonora/updates/ios/altstore-source.json';
   var T = {
     uz: {
+      mac: {
+        sl_t: 'Mac orqali — Sideloadly',
+        sl1: '<b>sideloadly.io</b> saytidan <b>macOS</b> uchun Sideloadlyʼni yuklab oling va <b>Applications</b> papkasiga koʻchiring. iTunes va iCloudʼni alohida oʻrnatish shart emas.',
+        sl2: 'macOS ilovani ochmasa: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.',
+        sl4: '<b>Finder</b>ʼda chapdan qurilmangizni tanlang → <b>General</b> → <b>«Show this iPhone when on Wi‑Fi»</b> → <b>Apply</b>. Endi kabelsiz ham ishlaydi.',
+        sl8: 'Macʼni yoqiq qoldiring va uxlab qolmasin: <b>Sideloadly Daemon</b> ishlab tursin, telefon va Mac <b>bitta Wi‑Fi</b> da boʻlsin.',
+        sl_h: 'macOS 10.12 va undan yangi, Intel va Apple Silicon. Eski macOSʼda Sideloadly «Mail» plaginini soʻrashi mumkin — koʻrsatmasiga amal qiling. iPad uchun 3–8-qadamlarni takrorlang.',
+        al1: '<b>altstore.io</b> dan macOS uchun <b>AltServer</b> ni yuklab, <b>Applications</b> papkasiga koʻchiring va oching (macOS 11 yoki yangisi).',
+        al2: 'Menyu qatoridagi AltServer belgisi → <b>Install AltStore</b> → qurilmangiz → Apple ID.'
+      },
       title: 'Sonora — iPhone va iPad', all: 'Barcha platformalar', all2: 'Barcha platformalar',
       badge: 'iPhone · iPad · iOS 17+ · bepul Apple ID',
       h1: 'Sonora <span class="grad">iPhone va iPad</span> uchun',
-      lead: 'Toʻlovsiz, shaxsiy foydalanish uchun: Windows kompyuter va bepul Apple ID bilan oʻrnatiladi. Ilova imzosi har 7 kunda Wi‑Fi orqali avtomatik yangilanadi.',
+      lead: 'Toʻlovsiz, shaxsiy foydalanish uchun: Windows yoki Mac kompyuter va bepul Apple ID bilan oʻrnatiladi. Ilova imzosi har 7 kunda Wi‑Fi orqali avtomatik yangilanadi.',
       dl: 'Sonora .ipa yuklab olish', soon: 'Tez orada', how: 'Qanday oʻrnatiladi',
       rec: 'Tavsiya etiladi', sl_t: 'Windows orqali — Sideloadly',
       sl_s: 'iOS 27 da ham ishlaydi. Sideloadly kompyuterda fon rejimida ishlab, Sonorani har hafta oʻzi qayta imzolaydi — siz hech narsa qilmaysiz.',
@@ -281,10 +299,20 @@
       mb: 'MB'
     },
     ru: {
+      mac: {
+        sl_t: 'Через Mac — Sideloadly',
+        sl1: 'Скачайте <b>Sideloadly для macOS</b> с <b>sideloadly.io</b> и перенесите в папку <b>«Программы»</b>. iTunes и iCloud отдельно ставить не нужно.',
+        sl2: 'Если macOS не открывает программу: <b>Системные настройки → Конфиденциальность и безопасность → Всё равно открыть</b>.',
+        sl4: 'В <b>Finder</b> выберите устройство слева → <b>Основные</b> → <b>«Показывать этот iPhone, если он подключен к Wi‑Fi»</b> → <b>Применить</b>. Теперь можно без кабеля.',
+        sl8: 'Оставьте Mac включённым и не давайте ему засыпать: <b>Sideloadly Daemon</b> должен работать, телефон и Mac — в <b>одной сети Wi‑Fi</b>.',
+        sl_h: 'Подходит macOS 10.12 и новее, Intel и Apple Silicon. На старых macOS Sideloadly может попросить включить плагин «Почты» — следуйте его подсказке. Для iPad повторите шаги 3–8.',
+        al1: 'Скачайте <b>AltServer для macOS</b> с <b>altstore.io</b>, перенесите в <b>«Программы»</b> и запустите (macOS 11 или новее).',
+        al2: 'Значок AltServer в строке меню → <b>Install AltStore</b> → ваше устройство → Apple ID.'
+      },
       title: 'Sonora — iPhone и iPad', all: 'Все платформы', all2: 'Все платформы',
       badge: 'iPhone · iPad · iOS 17+ · бесплатный Apple ID',
       h1: 'Sonora для <span class="grad">iPhone и iPad</span>',
-      lead: 'Без оплаты, для личного использования: ставится с компьютера на Windows с бесплатным Apple ID. Подпись приложения обновляется по Wi‑Fi сама каждые 7 дней.',
+      lead: 'Без оплаты, для личного использования: ставится с компьютера на Windows или Mac с бесплатным Apple ID. Подпись приложения обновляется по Wi‑Fi сама каждые 7 дней.',
       dl: 'Скачать Sonora .ipa', soon: 'Скоро', how: 'Как установить',
       rec: 'Рекомендуется', sl_t: 'Через Windows — Sideloadly',
       sl_s: 'Работает и на iOS 27. Sideloadly работает на компьютере в фоне и сам переподписывает Sonora каждую неделю — от вас ничего не нужно.',
@@ -320,10 +348,20 @@
       mb: 'МБ'
     },
     en: {
+      mac: {
+        sl_t: 'From a Mac — Sideloadly',
+        sl1: 'Download <b>Sideloadly for macOS</b> from <b>sideloadly.io</b> and move it to <b>Applications</b>. No separate iTunes or iCloud install is needed.',
+        sl2: 'If macOS refuses to open it: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.',
+        sl4: 'In <b>Finder</b>, pick your device on the left → <b>General</b> → <b>“Show this iPhone when on Wi‑Fi”</b> → <b>Apply</b>. From now on no cable is needed.',
+        sl8: 'Keep the Mac on and awake: <b>Sideloadly Daemon</b> must be running, with the phone and the Mac on <b>the same Wi‑Fi</b>.',
+        sl_h: 'Works on macOS 10.12 or later, Intel and Apple Silicon. On older macOS, Sideloadly may ask you to enable its Mail plug-in — follow its prompt. For an iPad, repeat steps 3–8.',
+        al1: 'Download <b>AltServer for macOS</b> from <b>altstore.io</b>, move it to <b>Applications</b> and open it (macOS 11 or later).',
+        al2: 'AltServer icon in the menu bar → <b>Install AltStore</b> → your device → Apple ID.'
+      },
       title: 'Sonora — iPhone and iPad', all: 'All platforms', all2: 'All platforms',
       badge: 'iPhone · iPad · iOS 17+ · free Apple ID',
       h1: 'Sonora for <span class="grad">iPhone and iPad</span>',
-      lead: 'Free, for personal use: installed from a Windows PC with a free Apple ID. The app signature renews itself over Wi‑Fi every 7 days.',
+      lead: 'Free, for personal use: installed from a Windows PC or a Mac with a free Apple ID. The app signature renews itself over Wi‑Fi every 7 days.',
       dl: 'Download Sonora .ipa', soon: 'Coming soon', how: 'How to install',
       rec: 'Recommended', sl_t: 'From Windows — Sideloadly',
       sl_s: 'Works on iOS 27 too. Sideloadly runs in the background on your PC and re-signs Sonora every week — nothing to do on your side.',
@@ -360,12 +398,19 @@
     }
   };
 
-  var manifest = null, lang = 'ru';
+  var manifest = null, lang = 'ru', os = 'win';
   function pick() {
     var q = new URLSearchParams(location.search).get('lang');
     if (T[q]) return q;
     try { var s = localStorage.getItem('sonora-lang'); if (T[s]) return s; } catch (e) {}
     return 'ru';
+  }
+  // Windows или Mac: ?os=mac, прошлый выбор, иначе — по компьютеру (iPad тоже называет себя Mac, его отсекаем по касаниям).
+  function pickOs() {
+    var q = new URLSearchParams(location.search).get('os');
+    if (q === 'mac' || q === 'win') return q;
+    try { var s = localStorage.getItem('sonora-os'); if (s === 'mac' || s === 'win') return s; } catch (e) {}
+    return /Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1) ? 'mac' : 'win';
   }
   function https(u) { return typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u) ? u : ''; }
 
@@ -374,11 +419,14 @@
     document.documentElement.lang = lang;
     document.title = t.title;
     document.querySelectorAll('[data-i]').forEach(function (el) {
-      var v = t[el.getAttribute('data-i')];
+      var k = el.getAttribute('data-i'), v = (os === 'mac' && t.mac[k]) || t[k];
       if (typeof v === 'string') el.innerHTML = v;
     });
     document.querySelectorAll('.langs button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    document.querySelectorAll('.os button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-os') === os ? 'true' : 'false');
     });
     var ipa = document.getElementById('ipa'), ver = document.getElementById('ver');
     var meta = document.getElementById('meta'), notes = document.getElementById('notes');
@@ -417,7 +465,16 @@
     });
   });
 
+  document.querySelectorAll('.os button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      os = b.getAttribute('data-os');
+      try { localStorage.setItem('sonora-os', os); } catch (e) {}
+      render();
+    });
+  });
+
   lang = pick();
+  os = pickOs();
   render();
   fetch('../updates/ios/latest.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
