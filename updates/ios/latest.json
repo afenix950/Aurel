@@ -1,0 +1,18 @@
+{
+    "version":  "2.4.0",
+    "build":  2,
+    "notes":  "Интерфейс на узбекском, русском и английском — язык выбирается в Настройках. Поддержка iPad: боковая панель и плеер в альбомной ориентации. Приложение само проверяет обновления (каждые 6 часов).",
+    "notes_i18n":  {
+                       "uz":  "Interfeys oʻzbek, rus va ingliz tillarida — tilni Sozlamalarda tanlash mumkin. iPad qoʻllab-quvvatlanadi: yon panel va yotiq holatdagi pleyer. Ilova yangilanishlarni oʻzi tekshiradi (har 6 soatda).",
+                       "ru":  "Интерфейс на узбекском, русском и английском — язык выбирается в Настройках. Поддержка iPad: боковая панель и плеер в альбомной ориентации. Приложение само проверяет обновления (каждые 6 часов).",
+                       "en":  "Interface in Uzbek, Russian and English — pick the language in Settings. iPad support: sidebar and a landscape player. The app checks for updates on its own (every 6 hours)."
+                   },
+    "pub_date":  "2026-12-18T02:46:17Z",
+    "url":  "https://github.com/zyrvane/Aurel/releases/download/ios-v2.4.0/Aurel-iOS-2.4.0.ipa",
+    "sha256":  "7d78167112f0d67852e68cc8cd47130f9054059dcfbcbc28b89ee7983aaf83f2",
+    "size":  685129,
+    "file":  "Aurel-iOS-2.4.0.ipa",
+    "min_os":  "17.0",
+    "page":  "https://zyrvane.github.io/Aurel/ios/",
+    "altstore_source":  "https://zyrvane.github.io/Aurel/updates/ios/altstore-source.json"
+}

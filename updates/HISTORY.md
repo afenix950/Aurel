@@ -4,3 +4,4 @@
 
 - 2026-12-18 01:49 UTC · **pc** 2.3.1 · [pc-v2.3.1](https://github.com/zyrvane/Aurel/releases/tag/pc-v2.3.1)
 - 2026-12-18 02:20 UTC · **pc** 2.4.0 · [pc-v2.4.0](https://github.com/zyrvane/Aurel/releases/tag/pc-v2.4.0)
+- 2026-12-18 02:46 UTC · **ios** 2.4.0 · [ios-v2.4.0](https://github.com/zyrvane/Aurel/releases/tag/ios-v2.4.0)
