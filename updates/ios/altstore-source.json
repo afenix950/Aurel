@@ -24,12 +24,12 @@
                                      ],
                      "versions":  [
                                       {
-                                          "version":  "2.4.0",
-                                          "buildVersion":  "2",
-                                          "date":  "2026-12-18T02:46:54Z",
-                                          "localizedDescription":  "Oʻzbekcha: Interfeys oʻzbek, rus va ingliz tillarida — tilni Sozlamalarda tanlash mumkin. iPad qoʻllab-quvvatlanadi: yon panel va yotiq holatdagi pleyer. Ilova yangilanishlarni oʻzi tekshiradi (har 6 soatda).\n\nРусский: Интерфейс на узбекском, русском и английском — язык выбирается в Настройках. Поддержка iPad: боковая панель и плеер в альбомной ориентации. Приложение само проверяет обновления (каждые 6 часов).\n\nEnglish: Interface in Uzbek, Russian and English — pick the language in Settings. iPad support: sidebar and a landscape player. The app checks for updates on its own (every 6 hours).",
-                                          "downloadURL":  "https://github.com/zyrvane/Aurel/releases/download/ios-v2.4.0/Aurel-iOS-2.4.0.ipa",
-                                          "size":  685129,
+                                          "version":  "2.5.0",
+                                          "buildVersion":  "9",
+                                          "date":  "2026-12-18T04:37:05Z",
+                                          "localizedDescription":  "Oʻzbekcha: Yangi «Budilnik (TV)» boʻlimi: Samsung televizordagi Aurel budilniklarini iPhone va iPadʼdan sozlang — vaqt, hafta kunlari, televizordagi musiqa (Yoqqanlar, pleylistlar, Mening toʻlqinim, USB), TV ovozi, asta oshirish, qancha chalishi va «Hozir sinash». Televizor Wi‑Fi tarmogʻida oʻzi topiladi yoki IP-manzil bilan ulanadi. TVʼda Aurel 2.3.0 yoki yangisi kerak.\n\nРусский: Новый раздел «Будильник (ТВ)»: будильники Aurel на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Aurel 2.3.0 или новее.\n\nEnglish: New “TV alarm” section: set the Aurel alarms on your Samsung TV from iPhone and iPad — time, weekdays, music on the TV (Liked songs, playlists, My Wave, USB), TV volume, fade-in, ring length and “Test now”. The TV is found on your Wi‑Fi automatically or by its IP address. Needs Aurel 2.3.0 or later on the TV.",
+                                          "downloadURL":  "https://github.com/zyrvane/Aurel/releases/download/ios-v2.5.0/Aurel-iOS-2.5.0.ipa",
+                                          "size":  978157,
                                           "minOSVersion":  "17.0"
                                       }
                                   ],
@@ -41,11 +41,11 @@
 
                                                         }
                                         },
-                     "version":  "2.4.0",
+                     "version":  "2.5.0",
                      "versionDate":  "2026-12-18",
-                     "versionDescription":  "Oʻzbekcha: Interfeys oʻzbek, rus va ingliz tillarida — tilni Sozlamalarda tanlash mumkin. iPad qoʻllab-quvvatlanadi: yon panel va yotiq holatdagi pleyer. Ilova yangilanishlarni oʻzi tekshiradi (har 6 soatda).\n\nРусский: Интерфейс на узбекском, русском и английском — язык выбирается в Настройках. Поддержка iPad: боковая панель и плеер в альбомной ориентации. Приложение само проверяет обновления (каждые 6 часов).\n\nEnglish: Interface in Uzbek, Russian and English — pick the language in Settings. iPad support: sidebar and a landscape player. The app checks for updates on its own (every 6 hours).",
-                     "downloadURL":  "https://github.com/zyrvane/Aurel/releases/download/ios-v2.4.0/Aurel-iOS-2.4.0.ipa",
-                     "size":  685129
+                     "versionDescription":  "Oʻzbekcha: Yangi «Budilnik (TV)» boʻlimi: Samsung televizordagi Aurel budilniklarini iPhone va iPadʼdan sozlang — vaqt, hafta kunlari, televizordagi musiqa (Yoqqanlar, pleylistlar, Mening toʻlqinim, USB), TV ovozi, asta oshirish, qancha chalishi va «Hozir sinash». Televizor Wi‑Fi tarmogʻida oʻzi topiladi yoki IP-manzil bilan ulanadi. TVʼda Aurel 2.3.0 yoki yangisi kerak.\n\nРусский: Новый раздел «Будильник (ТВ)»: будильники Aurel на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Aurel 2.3.0 или новее.\n\nEnglish: New “TV alarm” section: set the Aurel alarms on your Samsung TV from iPhone and iPad — time, weekdays, music on the TV (Liked songs, playlists, My Wave, USB), TV volume, fade-in, ring length and “Test now”. The TV is found on your Wi‑Fi automatically or by its IP address. Needs Aurel 2.3.0 or later on the TV.",
+                     "downloadURL":  "https://github.com/zyrvane/Aurel/releases/download/ios-v2.5.0/Aurel-iOS-2.5.0.ipa",
+                     "size":  978157
                  }
              ],
     "news":  [
