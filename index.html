@@ -248,7 +248,7 @@
     { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',           icon: 'tv',    c1: '#38bdf8', c2: '#6366f1' },
     { id: 'android-tv', name: 'Android TV', sub: 'Телевизоры и приставки',      icon: 'atv',   c1: '#2dd4bf', c2: '#0284c7' },
     { id: 'android',    name: 'Android',    sub: 'Смартфоны и планшеты',        icon: 'phone', c1: '#4ade80', c2: '#059669' },
-    { id: 'ios',        name: 'iOS',        sub: 'iPhone и iPad',               icon: 'ios',   c1: '#a5b4fc', c2: '#7c3aed' },
+    { id: 'ios',        name: 'iOS',        sub: 'iPhone и iPad · бесплатный Apple ID', icon: 'ios', c1: '#a5b4fc', c2: '#7c3aed', page: 'ios/', action: 'Установить' },
     { id: 'car',        name: 'Авто',       sub: 'Музыка в машине',             icon: 'car',   c1: '#fbbf24', c2: '#ef4444' }
   ];
 
@@ -331,11 +331,11 @@
     var line = [name, size].filter(Boolean).join(' · ');
     if (line) c.meta.appendChild(document.createTextNode(line));
     var a = el('a', 'dl');
-    a.href = url;
+    a.href = p.page || url;   // iOS: сначала страница установки (Sideloadly / AltStore), .ipa — там
     a.rel = 'noopener';
-    a.setAttribute('aria-label', 'Скачать Sonora для ' + p.name + ', версия ' + version);
+    a.setAttribute('aria-label', (p.action || 'Скачать') + ' Sonora для ' + p.name + ', версия ' + version);
     a.innerHTML = ICONS.down;
-    a.appendChild(el('span', null, 'Скачать'));
+    a.appendChild(el('span', null, p.action || 'Скачать'));
     c.foot.replaceChild(a, c.dl);
     c.dl = a;
     if (p.id === 'pc') hero(url, version);
