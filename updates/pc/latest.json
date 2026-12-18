@@ -1,0 +1,11 @@
+{
+    "version":  "2.3.1",
+    "notes":  "- **Одно уведомление о новой песне.** Карточка Windows «Сейчас играет» у часов больше не появляется рядом с уведомлением Sonora: она выключена по умолчанию (Настройки → Уведомления → «Карточка Windows у часов»). Медиаклавиши клавиатуры работают и без неё.\n- **Уведомление Sonora по умолчанию** — сверху по центру, на 3 секунды, всегда. Место, время и режим по-прежнему настраиваются.\n- **Мини-плеер (Ctrl + M)** — без белой рамки Windows вокруг окна.\n- **Установщик** — на узбекском, русском и английском (по языку Windows, с выбором при запуске); исправлены «кракозябры» вместо русского текста.",
+    "pub_date":  "2026-12-18T01:48:45Z",
+    "platforms":  {
+                      "windows-x86_64":  {
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDQ0b2xLbDk1SEpGSi9kdmFnMXpseUZ2cDNwcmVyVlExaTFRcTdzcmxid3pqUzFXRTNpOVlyaVcvMGt0dFhNNHNJRUNNQ3J4VnFwRUEvRFY3T3ZBdUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTU4NTI1CWZpbGU6U29ub3JhLVBDLTIuMy4xLVNldHVwLmV4ZQpUajN0dWdrT0hkSXdIQk8wTUgwRkJmYjZVSCtzc0ozUkFBakhESlNCYmpZSHd2Wk9heDZBcXIva0czdkRZTnBNdUVmSVU5SFI4RmxSMzQxYnh0L0VEQT09Cg==",
+                                             "url":  "https://github.com/afenix950/Sonora/releases/download/pc-v2.3.1/Sonora-PC-2.3.1-Setup.exe"
+                                         }
+                  }
+}
