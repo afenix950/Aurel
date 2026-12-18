@@ -156,12 +156,25 @@ A client must only offer sources from this list (= "music from inside Aurel").
 * **Aurel closed, TV on:** `POST http://<tv-ip>:8001/api/v2/applications/SnrTvApp01.Aurel` (body `{}`),
   answer `200 true`; then join the channel (retry up to 15 s). `GET` the same URL → `{"running":…, "visible":…}`.
   A body sent with the POST is **not** delivered to the app (tested) — use `alarm.fire` after joining.
-* **TV in standby:** Wake-on-LAN magic packet to the TV MAC (`GET http://<tv-ip>:8001/api/v2/` →
-  `device.wifiMac`; the TV is on Wi-Fi) at `<subnet>.255:9` and `255.255.255.255:9`, 3 times, 1 s apart;
-  wait up to 25 s for `:8001`; launch as above; join; `alarm.fire`.
-  Needs TV setting **«Power On with Mobile» / «Включение с мобильного устройства» = On**
-  (Settings → All Settings → Connection → Network → Expert Settings). Clients and the TV help screen say so.
+* **TV turned off with the remote (tested 18.12.2026, QE43Q7FA, Aurel TV 2.3.0):** the TV goes to *network
+  standby*. `GET /api/v2/` still answers, with `device.PowerState: "standby"`; Aurel keeps running in the background
+  (`running: true, visible: false`) and answers on the channel — **but no sound comes out** and the screen stays off.
+  * Wake-on-LAN (broadcast `<subnet>.255` and `255.255.255.255`, and unicast to the TV IP; ports 9 and 7; 3 times,
+    1 s apart; MAC = `device.wifiMac`) did **not** turn it on from this state, nor did
+    `POST …/applications/SnrTvApp01.Aurel` (answers `true`, TV stays in standby). `tizen.power` does not exist on the TV.
+  * Should work, **not tested by us**: `KEY_POWER` over the TV's remote-control channel
+    (`wss://<tv-ip>:8002/api/v2/channels/samsung.remote.control?name=<base64>`, `ms.remote.control` / `Click`).
+    The TV asks the person once to allow the client and gives it a token that the client keeps and sends next time.
+  * So, in a client: `PowerState: "standby"` → `KEY_POWER` (remote channel); `:8001` does not answer at all (deep
+    standby) → WoL (needs **«Power On with Mobile» / «Включение с мобильного устройства» = On**, Settings → All
+    Settings → Connection → Network → Expert Settings), wait up to 25 s; then, once `PowerState` is `"on"`: launch
+    Aurel if it is not visible, join, `alarm.fire`.
+  * Do not `alarm.fire` while `PowerState` is `"standby"`: the alarm would ring silently and still be ringing (at its
+    full volume) when the TV is turned on.
 * **Auto-ring rule:** Aurel started within 15 min after an alarm's time rings it by itself (no `alarm.fire` needed).
+* **«Test now» buttons:** `alarm.fire` rings the **real** alarm (it counts for the dedupe, a one-time alarm switches
+  off, it rings up to `ringMin` minutes). A client must never fire by itself an alarm whose time passed more than
+  15 minutes ago.
 * **Dedupe:** the TV rings each alarm id at most once per 10 minutes, whatever the trigger
   (its own timer, `alarm.fire`, the 15-min rule).
 * **Editing does not re-arm:** a `put` that keeps an alarm's `time`, `days` and `enabled` keeps its `updatedAt`
@@ -178,8 +191,9 @@ Phone and TV must be on the same Wi-Fi network.
 
 ## 6. Who can wake the TV
 
-* the TV itself, if Aurel is open (night mode — screen black, Aurel runs);
-* Aurel Android (exact alarm → WoL → launch → `alarm.fire`);
-* Aurel PC, if it is running;
+* the TV itself, if Aurel is open and the TV is **not** turned off with the remote (night mode — screen black,
+  Aurel runs and has sound). Tested: turned off with the remote, Aurel runs but is silent;
+* Aurel PC, if it is running (`KEY_POWER` or WoL → launch → `alarm.fire`, see §4 — the wake step is not verified yet);
+* Aurel Android (exact alarm → the same wake steps);
 * a SmartThings routine (optional, for people who already use SmartThings);
 * iPhone can edit alarms but cannot run code at a set time.
