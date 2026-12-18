@@ -52,7 +52,7 @@ Every client → TV message:
 | --- | --- | --- |
 | `alarm.get {v}` | — | `alarm.list` to the sender |
 | `alarm.put {v, alarms:[…]}` | validates, replaces the whole list, saves, re-arms | `alarm.list` to **all** clients (so other open clients update), or `alarm.error` to the sender |
-| `alarm.fire {v, id}` | starts that alarm now (see dedupe). A one-time alarm (`days: []`) switches itself off | `alarm.state` to all (+ `alarm.list` to all if a one-time alarm was switched off). Unknown id, already ringing or within the 10-min dedupe → only `alarm.state` (nothing new rings) |
+| `alarm.fire {v, id, test?}` | starts that alarm now (see dedupe). TV 2.3.1+: `test: true` — a check ring (not recorded, no dedupe, a one-time alarm stays on); in standby → `alarm.error tv_off`, nothing rings. **Send `test` only if `alarm.list.tv.app` ≥ 2.3.1**: an older TV ignores it and rings the real alarm. A one-time alarm (`days: []`) switches itself off | `alarm.state` to all (+ `alarm.list` to all if a one-time alarm was switched off). Unknown id, already ringing or within the 10-min dedupe → only `alarm.state` (nothing new rings) |
 | `alarm.stop {v}` | stops the ringing alarm | `alarm.state` to all |
 | `alarm.tracks {v, source}` | reads the songs of one source (for "pick songs" screens) | `alarm.tracks` to the sender, or `alarm.error` |
 
@@ -75,11 +75,16 @@ the list is changed with the remote.
 
 ### `alarm.state`
 
-`{ "v":1, "ringing": "<id>" | null, "snoozedUntil": <ms> | null, "snoozedId": "<id>" | null }`
+`{ "v":1, "ringing": "<id>" | null, "snoozedUntil": <ms> | null, "snoozedId": "<id>" | null, "testing": "<id>" | null, "waiting": "<id>" | null }`
+
+TV 2.3.1+: `testing` — a `test: true` ring is going on; `waiting` — the alarm is due but the TV is in standby (turned
+off with the remote, no sound): it starts ringing (full `ringMin`) as soon as the TV is turned on, if that happens within
+`ringMin` minutes of its time. A ringing alarm stops when the TV is turned off with the remote.
+`alarm.stop` does not cancel a `waiting` alarm (TV 2.3.1; planned for the next version).
 
 ### `alarm.error`
 
-`{ "v":1, "code": "bad_request" | "too_many" | "storage_full" | "unavailable", "message": "…" }`
+`{ "v":1, "code": "bad_request" | "too_many" | "storage_full" | "unavailable" | "tv_off", "message": "…" }`
 
 `unavailable` — only for `alarm.tracks`: the source could not be read now (no network, Yandex not signed in, no USB
 drive, 25 s timeout). A failed `alarm.put` leaves the list on the TV unchanged.
@@ -169,11 +174,11 @@ A client must only offer sources from this list (= "music from inside Sonora").
     standby) → WoL (needs **«Power On with Mobile» / «Включение с мобильного устройства» = On**, Settings → All
     Settings → Connection → Network → Expert Settings), wait up to 25 s; then, once `PowerState` is `"on"`: launch
     Sonora if it is not visible, join, `alarm.fire`.
-  * Do not `alarm.fire` while `PowerState` is `"standby"`: the alarm would ring silently and still be ringing (at its
-    full volume) when the TV is turned on.
+  * Do not `alarm.fire` while `PowerState` is `"standby"`. TV 2.3.0 rings silently then; TV 2.3.1+ keeps the alarm
+    `waiting` and rings when the TV is turned on.
 * **Auto-ring rule:** Sonora started within 15 min after an alarm's time rings it by itself (no `alarm.fire` needed).
-* **«Test now» buttons:** `alarm.fire` rings the **real** alarm (it counts for the dedupe, a one-time alarm switches
-  off, it rings up to `ringMin` minutes). A client must never fire by itself an alarm whose time passed more than
+* **«Test now» buttons:** send `alarm.fire {test: true}` (TV 2.3.1+). Without it `alarm.fire` rings the **real** alarm
+  (it counts for the dedupe, a one-time alarm switches off, it rings up to `ringMin` minutes). A client must never fire by itself an alarm whose time passed more than
   15 minutes ago.
 * **Dedupe:** the TV rings each alarm id at most once per 10 minutes, whatever the trigger
   (its own timer, `alarm.fire`, the 15-min rule).
