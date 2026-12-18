@@ -1,9 +1,9 @@
 {
-  "version": "2.3.0",
-  "notes": "Budilnik: pleylist ichidan bitta yoki bir nechta qo'shiq tanlash, ovoz boshlanishi va eng baland darajasi, chalinish davomiyligi, kompyuterdan boshqarish. 'TV'ni qanday uyg'otish' - 3 oson yo'l. Silliq animatsiyalar va 'Kamroq animatsiya' sozlamasi. Будильник: выбор отдельных песен, громкость начало/максимум, длительность звонка, управление с компьютера; плавные анимации.",
-  "pub_date": "2026-12-18T04:39:19Z",
-  "url": "https://github.com/afenix950/Sonora/releases/download/tizen-v2.3.0/Sonora-app.json",
-  "sha256": "fe8d541a03077d02fc8226c2de4686be3753c49d5a8361f61ef202ff55a6d77e",
-  "size": 441647,
+  "version": "2.3.1",
+  "notes": "Будильник ждёт, пока ТВ включат (выключенный пультом ТВ не даёт звука); alarm.fire {test:true}; tv_off. / Alarm waits until the TV is turned on; test fire; tv_off.",
+  "pub_date": "2026-12-18T05:01:21Z",
+  "url": "https://github.com/afenix950/Sonora/releases/download/tizen-v2.3.1/Sonora-app.json",
+  "sha256": "78519991b1565c672e0d1603ef3d1ceec13fcff2fb3dca6d2b45edd727dcdb69",
+  "size": 444791,
   "file": "Sonora-app.json"
 }
