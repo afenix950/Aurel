@@ -1,11 +1,11 @@
 {
-    "version":  "2.6.2",
-    "notes":  "- **Песни для будильника по одной:** кнопка «Выбрать песни» в редакторе открывает песни из источников Sonora на ТВ (избранное, плейлисты, волна, чарт). Можно отметить до 100 песен из разных источников, есть поиск.\n- Будильники с песнями, выбранными по одной на ТВ, больше не портятся при сохранении с компьютера.\n- Проверено на настоящем телевизоре (Sonora TV 2.3.0): получение и сохранение будильников, список песен.",
-    "pub_date":  "2026-12-18T04:43:16Z",
-    "platforms":  {
-                      "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDJ6RWtDWnBLbzkxREk1NVFWU2c2UmkxQUg5U085ZTFqZzdyQzFDYXJ1Zm4vcytFZ1ZyZ3JPaFhmNzM5ejVRYW5mb2E0K2NpbXE1TnRSd3BUMmt3ZFFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTY4OTk2CWZpbGU6U29ub3JhLVBDLTIuNi4yLVNldHVwLmV4ZQpsSDJYVVE4UVRMVm9BZU1mQXZFTFh6ejR3NVJzZkp0MXBYZGMyT2xqNFBUWW03VkZFRDYzM3d1QlFjdkNhN3huaG9mOTVYSWltTkh3Znl0c3Z3YVhDZz09Cg==",
-                                             "url":  "https://github.com/afenix950/Sonora/releases/download/pc-v2.6.2/Sonora-PC-2.6.2-Setup.exe"
-                                         }
-                  }
+  "version": "2.7.0",
+  "notes": "- **История в канале Discord** (Настройки → Discord → «История в канале Discord», по умолчанию выключено). «Недавняя активность» в профиле Discord бывает только у Spotify, поэтому Sonora публикует прослушанные песни карточками в канал на вашем сервере: название, исполнитель, альбом, обложка, ссылка на Яндекс Музыку / YouTube, время. Песня засчитывается после половины (или 4 минут) прослушивания, не раньше 30 секунд; повтор той же песни в течение 3 минут не публикуется.\n- Нужно один раз: в Discord — канал → «Настроить канал» → «Интеграции» → «Вебхуки» → «Новый вебхук» → «Копировать URL», вставить адрес в Sonora и нажать «Проверить». Адрес хранится только на компьютере и в поле показывается не целиком; в журнал не попадает.\n- Работает и при свёрнутом окне. Без интернета карточки ждут в очереди (до 7 дней) и уходят позже, в том числе после перезапуска.\n- Исправлено: при самом первом запуске (ещё без сохранённого языка) окно могло остаться пустым.",
+  "pub_date": "2026-12-19T09:25:47Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDV5L01yQktZZTlnOG5IQ1grY2NvalFOOEhrNFljUDJaeFN5SFozTHdvTXpDQUxCVXEvcjFXMUQyN0JyQkxTdUxyeHdKVkVqUlFGT05RY09DM0RPTlFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjcyMzQ3CWZpbGU6U29ub3JhLVBDLTIuNy4wLVNldHVwLmV4ZQpmQ1ByVWtFMUVIV1p1a0xRSU9kQzFvamZESlRvV0lKQU5iUFIzK2lTL3RSTEtzaEhEOFBqTXo5MEdPSE4rZFFXYlAyb3h0MHlRRVdGYWxqQk9mNDVBUT09Cg==",
+      "url": "https://github.com/afenix950/Sonora/releases/download/pc-v2.7.0/Sonora-PC-2.7.0-Setup.exe"
+    }
+  }
 }
