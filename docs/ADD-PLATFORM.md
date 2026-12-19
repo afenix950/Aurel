@@ -17,7 +17,7 @@
 **Пример для `pc` / `Aurel-PC` (PowerShell):**
 
 ```powershell
-ssh-keygen -t ed25519 -N '""' -C "sonora-hub incoming/pc" -f hub_pc
+ssh-keygen -t ed25519 -N '""' -C "aurel-hub incoming/pc" -f hub_pc
 gh repo deploy-key add hub_pc.pub --repo afenix950/Aurel --title "incoming/pc (Aurel-PC CI)" --allow-write
 Get-Content hub_pc -Raw | gh secret set HUB_DEPLOY_KEY --repo afenix950/Aurel-PC
 Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хранится
@@ -53,7 +53,7 @@ Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хр�
 
           # 2) сиротский коммит: release.json + файлы (+ latest.json для pc) + стаб-триггер
           out="$RUNNER_TEMP/incoming"; rm -rf "$out"; mkdir -p "$out/.github/workflows"
-          cp dist/Sonora_${VERSION}_x64-setup.exe dist/latest.json "$out/"   # ← ваши файлы
+          cp dist/Aurel_${VERSION}_x64-setup.exe dist/latest.json "$out/"   # ← ваши файлы
           curl -fsSL https://raw.githubusercontent.com/afenix950/Aurel/main/tools/incoming-workflow.yml \
                -o "$out/.github/workflows/publish.yml"
           jq -n --arg p "$PLATFORM" --arg v "$VERSION" --arg n "$NOTES" \
@@ -74,7 +74,7 @@ Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хр�
 ```bash
 curl -fsSL https://raw.githubusercontent.com/afenix950/Aurel/main/tools/push-incoming.sh -o "$RUNNER_TEMP/push-incoming.sh"
 HUB_REMOTE=git@github.com:afenix950/Aurel.git \
-  bash "$RUNNER_TEMP/push-incoming.sh" "$PLATFORM" "$VERSION" "$NOTES" dist/Sonora_${VERSION}_x64-setup.exe dist/latest.json
+  bash "$RUNNER_TEMP/push-incoming.sh" "$PLATFORM" "$VERSION" "$NOTES" dist/Aurel_${VERSION}_x64-setup.exe dist/latest.json
 ```
 
 SSH-переменные (`GIT_SSH_COMMAND`) при этом задаются так же, как в пункте 1 шага выше.
@@ -121,14 +121,14 @@ Git использует токен gh. Чтобы пушить стаб в `.gi
 
 ```powershell
 Invoke-WebRequest https://raw.githubusercontent.com/afenix950/Aurel/main/tools/push-incoming.ps1 -OutFile push-incoming.ps1
-powershell -ExecutionPolicy Bypass -File .\push-incoming.ps1 -Platform tizen -Version 2.1.0 -Notes "Что нового" -Files .\Sonora.wgt
+powershell -ExecutionPolicy Bypass -File .\push-incoming.ps1 -Platform tizen -Version 2.1.0 -Notes "Что нового" -Files .\Aurel.wgt
 ```
 
 **bash** (нужен `jq`):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/afenix950/Aurel/main/tools/push-incoming.sh -o push-incoming.sh
-bash push-incoming.sh tizen 2.1.0 "Что нового" ./Sonora.wgt
+bash push-incoming.sh tizen 2.1.0 "Что нового" ./Aurel.wgt
 ```
 
 ### Повторить публикацию, ничего не пуша

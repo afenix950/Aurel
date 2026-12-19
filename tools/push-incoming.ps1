@@ -24,7 +24,7 @@ $ErrorActionPreference = 'Stop'
 if ($Platform -notmatch '^[a-z0-9]([a-z0-9-]*[a-z0-9])?$') { throw "bad platform: $Platform" }
 $Version = $Version -replace '^v', ''
 
-$work = Join-Path ([IO.Path]::GetTempPath()) ('sonora-incoming-' + [guid]::NewGuid().ToString('N'))
+$work = Join-Path ([IO.Path]::GetTempPath()) ('aurel-incoming-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path (Join-Path $work '.github\workflows') | Out-Null
 try {
   foreach ($f in $Files) {
