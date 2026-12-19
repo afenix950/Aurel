@@ -1,16 +1,16 @@
 {
-  "version": "2.3.0",
-  "notes": "- Новый облик «Графит»: строгая графитовая палитра, стеклянные панели и мини-плеер, спокойный стальной акцент вместо красного.\n- Фон «Исполняется» приглушён до графита — обложка больше не перекрашивает интерфейс.",
-  "pub_date": "2026-12-19T19:36:09Z",
-  "url": "https://github.com/zyrvane/Aurel/releases/download/car-v2.3.0/Aurel-Car-2.3.0.apk",
-  "sha256": "57128d1899a1b807b0e62062ee28819d0ea4f4b4bf1403541456f2d38851f103",
+  "version": "2.3.1",
+  "notes": "- Обновления теперь приходят с нового адреса Aurel. Ничего делать не нужно: следующие версии придут сами.",
+  "pub_date": "2026-12-19T20:08:44Z",
+  "url": "https://github.com/zyrvane/Aurel/releases/download/car-v2.3.1/Aurel-Car-2.3.1.apk",
+  "sha256": "5926714c78bfaaa3872034130883a6a22af5c364d14f36e00950ca63cc70d5ca",
   "size": 3701207,
-  "file": "Aurel-Car-2.3.0.apk",
-  "versionCode": 23,
+  "file": "Aurel-Car-2.3.1.apk",
+  "versionCode": 24,
   "minSdk": 24,
   "notes_i18n": {
-    "uz": "- Yangi «Grafit» koʻrinishi: qatʼiy grafit ranglar, shisha panellar va mini-pleyer, qizil oʻrniga sokin poʻlat rang.\n- «Ijro etilmoqda» foni grafitgacha xiralashtirildi — muqova endi interfeys rangini oʻzgartirmaydi.",
-    "ru": "- Новый облик «Графит»: строгая графитовая палитра, стеклянные панели и мини-плеер, спокойный стальной акцент вместо красного.\n- Фон «Исполняется» приглушён до графита — обложка больше не перекрашивает интерфейс.",
-    "en": "- New “Graphite” look: a calm graphite palette, glass panels and mini player, a quiet steel accent instead of red.\n- The Now Playing background is muted to graphite, so album art no longer recolours the interface."
+    "uz": "- Yangilanishlar endi Aurel'ning yangi manzilidan keladi. Hech narsa qilish shart emas: keyingi versiyalar oʻzi keladi.",
+    "ru": "- Обновления теперь приходят с нового адреса Aurel. Ничего делать не нужно: следующие версии придут сами.",
+    "en": "- Updates now come from Aurel's new address. Nothing to do: future versions arrive on their own."
   }
 }
