@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <title>Sonora — iPhone и iPad</title>
 <meta name="description" content="Sonora для iPhone и iPad: установка с бесплатным Apple ID через Sideloadly или AltStore.">
 <meta property="og:title" content="Sonora — iPhone и iPad">
@@ -35,8 +36,8 @@
 <body>
 <!-- Страница установки Sonora для iPhone и iPad (uz / ru / en). Версия — из ../updates/ios/latest.json.
      Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI -->
-<div class="wrap">
-  <header class="nav">
+<div class="bg" aria-hidden="true"><div class="bg-logo"></div></div>
+<header class="topbar"><div class="wrap nav">
     <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="30" height="30">Sonora</a>
     <div class="nav-r">
       <div class="seg langs" role="group" aria-label="Язык">
@@ -44,7 +45,8 @@
       </div>
       <a class="link" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-i="all"></span></a>
     </div>
-  </header>
+</div></header>
+<div class="wrap">
 
   <main>
     <section class="hero" style="margin-top:0">
