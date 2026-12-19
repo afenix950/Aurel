@@ -3,103 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b12">
+<meta name="theme-color" content="#000000">
 <title>Aurel — слушать</title>
 <meta property="og:title" content="Слушать в Aurel">
 <meta property="og:description" content="Музыкальный плеер Aurel для ПК и Samsung TV">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/aurel.css">
 <style>
   /* Страница «Слушать в Aurel»: открывается по кнопке из статуса Discord.
-     Все данные — из адреса (?s=ym&id=…&al=…&t=…&a=…&c=…), сервер не нужен (GitHub Pages и т. п.). */
-  :root {
-    --bg: #0b0b12; --card: rgba(22, 22, 34, .62); --line: rgba(255, 255, 255, .09);
-    --text: #f4f4f8; --text-2: rgba(244, 244, 248, .62); --text-3: rgba(244, 244, 248, .38);
-    --a1: #8b5cf6; --a2: #ec4899; --a3: #22d3ee;
-    --radius: 26px;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; }
-  body {
-    background: var(--bg); color: var(--text); overflow-x: hidden;
-    font: 15px/1.45 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased; display: grid; place-items: center; padding: 28px 18px;
-  }
-  /* фон: размытая обложка + цветное сияние */
-  .glow { position: fixed; inset: -20%; z-index: -2; pointer-events: none;
-    background:
-      radial-gradient(40% 45% at 22% 28%, color-mix(in srgb, var(--a1) 55%, transparent), transparent 70%),
-      radial-gradient(38% 40% at 80% 72%, color-mix(in srgb, var(--a2) 45%, transparent), transparent 70%),
-      radial-gradient(30% 30% at 70% 18%, color-mix(in srgb, var(--a3) 25%, transparent), transparent 70%);
-    filter: blur(40px); animation: drift 18s ease-in-out infinite alternate; }
-  .cover-bg { position: fixed; inset: -12%; z-index: -1; background: center / cover no-repeat;
-    filter: blur(70px) saturate(1.5) brightness(.55); opacity: 0; transition: opacity .8s ease; }
-  .cover-bg.on { opacity: .9; }
+     Все данные — из адреса (?s=ym&id=…&al=…&t=…&a=…&c=…), сервер не нужен (GitHub Pages и т. п.).
+     Фон — размытая обложка, как в Apple Music; без анимаций, чтобы страница не грузила устройство. */
+  body { display: grid; place-items: center; padding: 28px 18px; }
+  .cover-bg { position: fixed; inset: -10%; z-index: -2; background: center / cover no-repeat;
+    filter: blur(60px) saturate(1.4) brightness(.5); opacity: 0; transition: opacity .6s ease; }
+  .cover-bg.on { opacity: 1; }
   body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(11, 11, 18, .25), rgba(11, 11, 18, .85)); }
-  @keyframes drift { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
-
-  .card { width: min(440px, 100%); padding: 26px; border-radius: var(--radius);
-    background: var(--card); border: 1px solid var(--line);
-    backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
-    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7); animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-
-  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: .14em; font-size: 12px; color: var(--text-2); }
-  .brand i { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 6px 18px -6px var(--a2); }
-  .brand i::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .3); }
-  .lang { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .06); }
-  .lang button { all: unset; cursor: pointer; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; color: var(--text-3); }
-  .lang button[aria-pressed="true"] { background: rgba(255, 255, 255, .14); color: var(--text); }
-
-  .art { position: relative; aspect-ratio: 1; border-radius: 20px; overflow: hidden; margin-bottom: 20px;
-    background: linear-gradient(135deg, #2a2140, #1a2236); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .8); }
-  .art img, .art iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+    background: linear-gradient(180deg, rgba(0, 0, 0, .2), rgba(0, 0, 0, .8)); }
+  .card { width: min(420px, 100%); padding: 22px; border-radius: 28px; background: rgba(28, 28, 30, .86);
+    border: 1px solid rgba(255, 255, 255, .06); box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .8); }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .brand { font-size: 16px; }
+  .brand img { width: 26px; height: 26px; }
+  .art { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; margin-bottom: 20px;
+    background: var(--surface-2); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .9); }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .art .ph { position: absolute; inset: 0; display: grid; place-items: center; }
-  .art .ph svg { width: 34%; opacity: .35; }
-  .eq { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 3px; align-items: flex-end; height: 18px;
-    padding: 7px 9px; border-radius: 10px; background: rgba(0, 0, 0, .45); backdrop-filter: blur(8px); box-sizing: content-box; }
-  .eq b { width: 3px; border-radius: 2px; background: #fff; animation: eq 1s ease-in-out infinite; }
-  .eq b:nth-child(2) { animation-delay: -.3s; } .eq b:nth-child(3) { animation-delay: -.6s; } .eq b:nth-child(4) { animation-delay: -.15s; }
-  @keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
-
-  .kicker { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
-  h1 { font-size: 26px; line-height: 1.15; font-weight: 800; margin: 6px 0 4px; letter-spacing: -.01em; overflow-wrap: anywhere; }
-  .artist { color: var(--text-2); font-size: 16px; overflow-wrap: anywhere; }
-
+  .art .ph svg { width: 32%; opacity: .3; }
+  .kicker { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .card h1 { font-size: 24px; line-height: 1.2; font-weight: 700; margin: 4px 0 2px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .artist { color: var(--text-2); font-size: 17px; overflow-wrap: anywhere; }
   .actions { display: grid; gap: 10px; margin-top: 22px; }
-  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 18px;
-    border-radius: 15px; text-decoration: none; font-weight: 700; color: var(--text); cursor: pointer; border: 0; font: inherit; font-weight: 700;
-    background: rgba(255, 255, 255, .07); border: 1px solid var(--line); transition: transform .15s ease, background .2s ease, box-shadow .2s ease; }
-  .btn:hover { background: rgba(255, 255, 255, .12); transform: translateY(-1px); }
-  .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  .btn.primary { border: 0; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2));
-    box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--a2) 80%, transparent); }
-  .btn.primary:hover { box-shadow: 0 18px 36px -12px color-mix(in srgb, var(--a2) 90%, transparent); }
-  .btn svg { width: 20px; height: 20px; flex: none; }
-  .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
-  .foot { margin-top: 20px; text-align: center; font-size: 12px; color: var(--text-3); }
-  .foot a { color: var(--text-2); }
-  [hidden] { display: none !important; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .actions .btn { width: 100%; }
+  .row2 { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+  .foot { margin-top: 18px; text-align: center; font-size: 12px; color: var(--text-3); }
 </style>
 </head>
 <body>
-<div class="glow"></div>
 <div class="cover-bg" id="coverBg"></div>
 
 <main class="card">
   <div class="top">
-    <div class="brand"><i></i>AUREL</div>
-    <div class="lang" role="group" aria-label="Язык">
+    <div class="brand"><img src="../assets/icon.svg" alt="" width="26" height="26">Aurel</div>
+    <div class="seg lang" role="group" aria-label="Язык">
       <button data-lang="ru">RU</button><button data-lang="uz">UZ</button>
     </div>
   </div>
 
   <div class="art" id="art">
     <div class="ph"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></div>
-    <div class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
   </div>
 
   <div class="kicker" id="kicker"></div>
@@ -109,7 +61,7 @@
   <div class="actions">
     <a class="btn primary" id="main" target="_blank" rel="noopener"></a>
     <a class="btn" id="openApp" hidden></a>
-    <div class="row">
+    <div class="row2">
       <a class="btn" id="alt1" target="_blank" rel="noopener"></a>
       <a class="btn" id="alt2" target="_blank" rel="noopener"></a>
     </div>
