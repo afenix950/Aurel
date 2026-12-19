@@ -1,16 +1,16 @@
 {
-  "version": "2.2.0",
-  "notes": "- Новое имя: **Aurel** (раньше Sonora). Новый значок — буква «ɑ», надпись «ɑυʀ૯ʟ» в разделе «О программе».\n- Обновления и настройки сохраняются: это та же программа, ставится поверх 2.1.0.",
-  "pub_date": "2026-12-19T18:52:10Z",
-  "url": "https://github.com/afenix950/Sonora/releases/download/android-tv-v2.2.0/Sonora-TV-2.2.0.apk",
-  "sha256": "d320bb70e2153d947b1e35e6bf6070143ddc80db9a19ede656796bc8a18823c7",
-  "size": 3516887,
-  "file": "Sonora-TV-2.2.0.apk",
-  "versionCode": 22,
+  "version": "2.3.0",
+  "notes": "- Новый облик «Графит»: строгая графитовая палитра, стеклянные панели и мини-плеер, спокойный стальной акцент вместо красного.\n- Фон «Исполняется» приглушён до графита — обложка больше не перекрашивает интерфейс.",
+  "pub_date": "2026-12-19T19:35:47Z",
+  "url": "https://github.com/afenix950/Sonora/releases/download/android-tv-v2.3.0/Sonora-TV-2.3.0.apk",
+  "sha256": "615fd91ac24c6a0e9a10877fb2c16b869b0fd5c60c455f891b0e2de360d5d8f6",
+  "size": 3516891,
+  "file": "Sonora-TV-2.3.0.apk",
+  "versionCode": 23,
   "minSdk": 24,
   "notes_i18n": {
-    "uz": "- Yangi nom: **Aurel** (avval Sonora). Yangi belgi va «Dastur haqida» boʻlimida «ɑυʀ૯ʟ» yozuvi.\n- Sozlamalar saqlanadi: 2.1.0 ustidan oʻrnatiladi.",
-    "ru": "- Новое имя: **Aurel** (раньше Sonora). Новый значок — буква «ɑ», надпись «ɑυʀ૯ʟ» в разделе «О программе».\n- Обновления и настройки сохраняются: это та же программа, ставится поверх 2.1.0.",
-    "en": "- New name: **Aurel** (formerly Sonora). New icon and the «ɑυʀ૯ʟ» wordmark in About.\n- Same app: installs over 2.1.0 and keeps your settings."
+    "uz": "- Yangi «Grafit» koʻrinishi: qatʼiy grafit ranglar, shisha panellar va mini-pleyer, qizil oʻrniga sokin poʻlat rang.\n- «Ijro etilmoqda» foni grafitgacha xiralashtirildi — muqova endi interfeys rangini oʻzgartirmaydi.",
+    "ru": "- Новый облик «Графит»: строгая графитовая палитра, стеклянные панели и мини-плеер, спокойный стальной акцент вместо красного.\n- Фон «Исполняется» приглушён до графита — обложка больше не перекрашивает интерфейс.",
+    "en": "- New “Graphite” look: a calm graphite palette, glass panels and mini player, a quiet steel accent instead of red.\n- The Now Playing background is muted to graphite, so album art no longer recolours the interface."
   }
 }
