@@ -23,3 +23,4 @@
 - 2026-12-19 18:52 UTC · **car** 2.2.0 · [car-v2.2.0](https://github.com/afenix950/Sonora/releases/tag/car-v2.2.0)
 - 2026-12-19 19:35 UTC · **android** 2.3.0 · [android-v2.3.0](https://github.com/afenix950/Sonora/releases/tag/android-v2.3.0)
 - 2026-12-19 19:35 UTC · **android-tv** 2.3.0 · [android-tv-v2.3.0](https://github.com/afenix950/Sonora/releases/tag/android-tv-v2.3.0)
+- 2026-12-19 19:36 UTC · **car** 2.3.0 · [car-v2.3.0](https://github.com/afenix950/Sonora/releases/tag/car-v2.3.0)
