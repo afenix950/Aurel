@@ -1,11 +1,11 @@
 {
-  "version": "2.8.0",
-  "notes": "- **Новое имя — Aurel PC** (раньше Aurel PC). Новый значок — буква «ɑ», в боковой панели и в «О программе» — надпись «ɑυʀ૯ʟ». Установщик и значок в трее тоже обновлены.\n- **Облик «Графит»:** графитовая палитра и эффект стекла — полупрозрачные боковая панель, плеер, карточки и меню с размытием фона. Строгие заголовки разделов моноширинным шрифтом, активный пункт меню — контурная плашка с точкой. Новый акцент «Графит» (светлая сталь) стоит по умолчанию; на светлой теме он становится тёмной сталью. Мини-плеер и уведомления тоже в графите.\n- Это та же программа: ставится поверх, настройки, медиатека и вход в Яндекс Музыку сохраняются. Старые ярлыки «Aurel PC» заменяются на «Aurel PC».",
-  "pub_date": "2026-12-19T20:56:06Z",
+  "version": "3.0.0",
+  "notes": "- **Aurel PC целиком:** новое имя программы, папки установки, папки данных и записей Windows. Обновление само переносит медиатеку, плейлисты, настройки и вход в Яндекс Музыку, а прежнюю программу и её ярлыки удаляет.\n- Будильник на телевизоре Samsung работает с приложением Aurel для ТВ 3.0.",
+  "pub_date": "2026-12-19T21:23:39Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDV4a1hpS1BwaHVHa2lteWdTMjJ5OTZFQTMrVjJxL1NJcVhBMTBrZmJjcXgvZGRaS3hhMHJ6SW5RbGRLd0xtVkYrZ3ZpeHpvbzl1bnMrbVNKdTZmR3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzEzNzY1CWZpbGU6QXVyZWwtUEMtMi44LjAtU2V0dXAuZXhlCmVWS1JxOWlvM2RnWDdhNTZaRjExMHV2V3lidXo5ZHdHYU1TeHpJQkhvaHdXRGlzc1htOEpTb3ZtQmdJZFlaeXRRby9ta1o4eE1jQnJqL0FnWXBuY0JBPT0K",
-      "url": "https://github.com/zyrvane/Aurel/releases/download/pc-v2.8.0/Aurel-PC-2.8.0-Setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDJoWFFxdWJta2YyVmNHNUMraUU2aUJlWXk4b1lOTVQ1R0l4ajdxZmNTUERxSFRJNjFjcE5QZEtjdFV5eFhPSlFkUWpMK25UelRxVll1ZWI0bTYxb1FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzE1NDE3CWZpbGU6QXVyZWwtUEMtMy4wLjAtU2V0dXAuZXhlCk1jYjJEZ0dPRFVHL3lOYVFzWGVzNEVBRTR3ZDVmcXBPQTBEekFLdzhxWXErdEhBenV4NmN3Y0VzeVMyU0tkcUsrcGVSV2lJYkFON1huZ0IzclplRUNBPT0K",
+      "url": "https://github.com/zyrvane/Aurel/releases/download/pc-v3.0.0/Aurel-PC-3.0.0-Setup.exe"
     }
   }
 }
