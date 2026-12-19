@@ -27,3 +27,4 @@
 - 2026-12-19 20:08 UTC · **android** 2.3.1 · [android-v2.3.1](https://github.com/zyrvane/Aurel/releases/tag/android-v2.3.1)
 - 2026-12-19 20:08 UTC · **car** 2.3.1 · [car-v2.3.1](https://github.com/zyrvane/Aurel/releases/tag/car-v2.3.1)
 - 2026-12-19 20:08 UTC · **android-tv** 2.3.1 · [android-tv-v2.3.1](https://github.com/zyrvane/Aurel/releases/tag/android-tv-v2.3.1)
+- 2026-12-19 20:57 UTC · **pc** 2.8.0 · [pc-v2.8.0](https://github.com/zyrvane/Aurel/releases/tag/pc-v2.8.0)
