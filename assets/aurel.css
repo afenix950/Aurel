@@ -53,7 +53,7 @@ img, svg { display: block; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 ::selection { background: rgba(195, 202, 213, .15); }
 
-/* ── фон: цветное свечение и большой стеклянный логотип справа (всё неподвижно) ── */
+/* ── фон: цветное свечение и большая стеклянная буква «ɑ» справа (всё неподвижно) ── */
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
   background:
     radial-gradient(60% 45% at 50% -8%, var(--glow-1), transparent 70%),
@@ -67,7 +67,7 @@ img, svg { display: block; }
 .bg-logo::before { content: ""; position: absolute; inset: 8%; z-index: -1; border-radius: 23%;
   background: linear-gradient(140deg, #d7dce4, #8e96a3); filter: blur(90px); opacity: var(--logo-glow); }
 .bg-logo::after { content: ""; position: absolute; inset: 0; background: var(--logo-note);
-  -webkit-mask: url("note.svg") center / 100% no-repeat; mask: url("note.svg") center / 100% no-repeat; }
+  -webkit-mask: url("mark.svg?v=2") center / 100% no-repeat; mask: url("mark.svg?v=2") center / 100% no-repeat; }
 
 .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
 .narrow { width: min(1040px, 100%); margin-inline: auto; }
@@ -78,7 +78,7 @@ img, svg { display: block; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 600 19px/1 var(--display); letter-spacing: -.01em; }
 .brand img { width: 30px; height: 30px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
-.wordmark { display: inline-block; height: .95em; aspect-ratio: 3142 / 662; background: currentColor; -webkit-mask: url(wordmark.svg) center / contain no-repeat; mask: url(wordmark.svg) center / contain no-repeat; }
+.wordmark { display: inline-block; height: .95em; aspect-ratio: 3142 / 662; background: currentColor; -webkit-mask: url("wordmark.svg?v=2") center / contain no-repeat; mask: url("wordmark.svg?v=2") center / contain no-repeat; }
 .nav-r { display: flex; align-items: center; gap: 6px; }
 .link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
   font-size: 14px; font-weight: 500; color: var(--text-2); transition: color .15s, background .15s; }
