@@ -1,16 +1,16 @@
 {
-  "version": "2.1.0",
-  "notes": "- **Автообновление** (включено по умолчанию): при запуске и каждые 6 часов Sonora проверяет хаб, скачивает новый APK, сверяет SHA-256 и ставит его, когда музыка не играет. На Android 12+ следующие обновления ставятся без вопросов, на старых — одно нажатие «Установить».\n- Настройки → «Обновления»: «Обновлять автоматически» и «Проверить сейчас».\n- При первом запуске один раз показывает, как включить «Установку неизвестных приложений».\n- Все версии теперь подписаны одним постоянным ключом Sonora. Если на устройстве 2.0.0 — один раз удалите её и поставьте 2.1.0 вручную, дальше обновления придут сами.",
-  "pub_date": "2026-12-18T02:50:02Z",
-  "url": "https://github.com/afenix950/Sonora/releases/download/android-v2.1.0/Sonora-Mobile-2.1.0.apk",
-  "sha256": "45c278836339118a280eafd47be59e5bd70bcfb18cac89993ab33581e6082061",
-  "size": 3705443,
-  "file": "Sonora-Mobile-2.1.0.apk",
-  "versionCode": 21,
+  "version": "2.2.0",
+  "notes": "- Новое имя: **Aurel** (раньше Sonora). Новый значок — буква «ɑ», надпись «ɑυʀ૯ʟ» в разделе «О программе».\n- Обновления и настройки сохраняются: это та же программа, ставится поверх 2.1.0.",
+  "pub_date": "2026-12-19T18:51:02Z",
+  "url": "https://github.com/afenix950/Sonora/releases/download/android-v2.2.0/Sonora-Mobile-2.2.0.apk",
+  "sha256": "aaf11594ac80e242effc9ab33741ba2e0f74985c2b3ff1f03fa93f9b70f0dbe7",
+  "size": 3717587,
+  "file": "Sonora-Mobile-2.2.0.apk",
+  "versionCode": 22,
   "minSdk": 24,
   "notes_i18n": {
-    "uz": "- **Avtomatik yangilash** (standart holatda yoqilgan): Sonora ishga tushganda va har 6 soatda Sonora hubini tekshiradi, yangi APK'ni yuklab oladi, SHA-256 bilan tekshiradi va musiqa chalinmayotganda oʻrnatadi. Android 12+ da keyingi yangilanishlar soʻrovsiz oʻrnatiladi, eski Androidda — bitta «Oʻrnatish» bosilishi.\n- Sozlamalar → «Yangilanishlar»: «Avtomatik yangilash» va «Hozir tekshirish».\n- Birinchi ishga tushishda bir marta «Notanish ilovalarni oʻrnatish» ruxsatini qanday yoqish koʻrsatiladi.\n- Barcha versiyalar endi bitta doimiy Sonora kaliti bilan imzolanadi. Qurilmada 2.0.0 boʻlsa, uni bir marta oʻchirib, 2.1.0 ni qoʻlda oʻrnating — keyingi yangilanishlar oʻzi keladi.",
-    "ru": "- **Автообновление** (включено по умолчанию): при запуске и каждые 6 часов Sonora проверяет хаб, скачивает новый APK, сверяет SHA-256 и ставит его, когда музыка не играет. На Android 12+ следующие обновления ставятся без вопросов, на старых — одно нажатие «Установить».\n- Настройки → «Обновления»: «Обновлять автоматически» и «Проверить сейчас».\n- При первом запуске один раз показывает, как включить «Установку неизвестных приложений».\n- Все версии теперь подписаны одним постоянным ключом Sonora. Если на устройстве 2.0.0 — один раз удалите её и поставьте 2.1.0 вручную, дальше обновления придут сами.",
-    "en": "- **Auto-update** (on by default): on launch and every 6 hours Sonora checks the hub, downloads the new APK, verifies its SHA-256 and installs it while no music is playing. On Android 12+ later updates install silently; on older Android it takes one “Install” tap.\n- Settings → “Updates”: “Update automatically” and “Check now”.\n- On first launch Sonora shows once how to turn on “Install unknown apps”.\n- All builds are now signed with one permanent Sonora key. If a device has 2.0.0, uninstall it once and install 2.1.0 by hand; updates arrive by themselves after that."
+    "uz": "- Yangi nom: **Aurel** (avval Sonora). Yangi belgi va «Dastur haqida» boʻlimida «ɑυʀ૯ʟ» yozuvi.\n- Sozlamalar saqlanadi: 2.1.0 ustidan oʻrnatiladi.",
+    "ru": "- Новое имя: **Aurel** (раньше Sonora). Новый значок — буква «ɑ», надпись «ɑυʀ૯ʟ» в разделе «О программе».\n- Обновления и настройки сохраняются: это та же программа, ставится поверх 2.1.0.",
+    "en": "- New name: **Aurel** (formerly Sonora). New icon and the «ɑυʀ૯ʟ» wordmark in About.\n- Same app: installs over 2.1.0 and keeps your settings."
   }
 }
