@@ -1,16 +1,16 @@
 {
-  "version": "2.2.0",
-  "notes": "- Новое имя: **Aurel** (раньше Sonora). Новый значок — буква «ɑ», надпись «ɑυʀ૯ʟ» в разделе «О программе».\n- Обновления и настройки сохраняются: это та же программа, ставится поверх 2.1.0.",
-  "pub_date": "2026-12-19T18:51:02Z",
-  "url": "https://github.com/afenix950/Sonora/releases/download/android-v2.2.0/Sonora-Mobile-2.2.0.apk",
-  "sha256": "aaf11594ac80e242effc9ab33741ba2e0f74985c2b3ff1f03fa93f9b70f0dbe7",
-  "size": 3717587,
-  "file": "Sonora-Mobile-2.2.0.apk",
-  "versionCode": 22,
+  "version": "2.3.0",
+  "notes": "- Новый облик «Графит»: строгая графитовая палитра, стеклянные панели и мини-плеер, спокойный стальной акцент вместо красного.\n- Фон «Исполняется» приглушён до графита — обложка больше не перекрашивает интерфейс.",
+  "pub_date": "2026-12-19T19:35:20Z",
+  "url": "https://github.com/afenix950/Sonora/releases/download/android-v2.3.0/Sonora-Mobile-2.3.0.apk",
+  "sha256": "7c13cc7c20e6d3c4da51cf1d04f28a210ac58ab84962d0f9cb622ec534989f66",
+  "size": 3717591,
+  "file": "Sonora-Mobile-2.3.0.apk",
+  "versionCode": 23,
   "minSdk": 24,
   "notes_i18n": {
-    "uz": "- Yangi nom: **Aurel** (avval Sonora). Yangi belgi va «Dastur haqida» boʻlimida «ɑυʀ૯ʟ» yozuvi.\n- Sozlamalar saqlanadi: 2.1.0 ustidan oʻrnatiladi.",
-    "ru": "- Новое имя: **Aurel** (раньше Sonora). Новый значок — буква «ɑ», надпись «ɑυʀ૯ʟ» в разделе «О программе».\n- Обновления и настройки сохраняются: это та же программа, ставится поверх 2.1.0.",
-    "en": "- New name: **Aurel** (formerly Sonora). New icon and the «ɑυʀ૯ʟ» wordmark in About.\n- Same app: installs over 2.1.0 and keeps your settings."
+    "uz": "- Yangi «Grafit» koʻrinishi: qatʼiy grafit ranglar, shisha panellar va mini-pleyer, qizil oʻrniga sokin poʻlat rang.\n- «Ijro etilmoqda» foni grafitgacha xiralashtirildi — muqova endi interfeys rangini oʻzgartirmaydi.",
+    "ru": "- Новый облик «Графит»: строгая графитовая палитра, стеклянные панели и мини-плеер, спокойный стальной акцент вместо красного.\n- Фон «Исполняется» приглушён до графита — обложка больше не перекрашивает интерфейс.",
+    "en": "- New “Graphite” look: a calm graphite palette, glass panels and mini player, a quiet steel accent instead of red.\n- The Now Playing background is muted to graphite, so album art no longer recolours the interface."
   }
 }
