@@ -1,0 +1,13 @@
+{
+  "platform": "android",
+  "version": "2.3.1",
+  "versionCode": 24,
+  "minSdk": 24,
+  "file": "Aurel-Mobile-2.3.1.apk",
+  "notes": "**Oʻzbekcha**\n- Yangilanishlar endi Aurel'ning yangi manzilidan keladi. Hech narsa qilish shart emas: keyingi versiyalar oʻzi keladi.\n\n**Русский**\n- Обновления теперь приходят с нового адреса Aurel. Ничего делать не нужно: следующие версии придут сами.\n\n**English**\n- Updates now come from Aurel's new address. Nothing to do: future versions arrive on their own.",
+  "notes_i18n": {
+    "uz": "- Yangilanishlar endi Aurel'ning yangi manzilidan keladi. Hech narsa qilish shart emas: keyingi versiyalar oʻzi keladi.",
+    "ru": "- Обновления теперь приходят с нового адреса Aurel. Ничего делать не нужно: следующие версии придут сами.",
+    "en": "- Updates now come from Aurel's new address. Nothing to do: future versions arrive on their own."
+  }
+}
