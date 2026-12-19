@@ -1,4 +1,4 @@
-/* Sonora — общий стиль сайта в духе Apple Music.
+/* Aurel — общий стиль сайта · облик «Графит»: графитовая палитра, стекло, стальной акцент.
    Тема светлая или тёмная — автоматически, как в системе (без переключателей).
    Все эффекты статичные: градиенты, стекло, свечение. Вечных анимаций нет, веб-шрифтов нет.
    Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI */
@@ -6,7 +6,7 @@
 /* ── тёмная тема (по умолчанию) ── */
 :root {
   color-scheme: dark light;
-  --bg: #000;
+  --bg: #0b0c0e;
   --text: #fff; --text-2: rgba(235, 235, 245, .64); --text-3: rgba(235, 235, 245, .38);
   --sep: rgba(255, 255, 255, .09);
   --fill: rgba(255, 255, 255, .08); --fill-2: rgba(255, 255, 255, .14); --fill-3: rgba(255, 255, 255, .2);
@@ -14,9 +14,9 @@
   --card-line: rgba(255, 255, 255, .08); --card-hi: rgba(255, 255, 255, .06);
   --card-shadow: 0 24px 60px -34px rgba(0, 0, 0, .9);
   --glass: rgba(0, 0, 0, .55);
-  --accent: #fa2d48; --accent-hi: #ff4d67;
-  --glow-1: rgba(250, 45, 72, .30); --glow-2: rgba(191, 90, 242, .16); --glow-3: rgba(255, 95, 126, .12); --glow-4: rgba(94, 92, 230, .14);
-  --logo-fill: linear-gradient(140deg, rgba(255, 107, 131, .26), rgba(238, 38, 67, .10));
+  --accent: #c3cad5; --accent-hi: #e1e5eb;
+  --glow-1: rgba(195, 202, 213, .15); --glow-2: rgba(195, 202, 213, .08); --glow-3: rgba(195, 202, 213, .06); --glow-4: rgba(195, 202, 213, .07);
+  --logo-fill: linear-gradient(140deg, rgba(195, 202, 213, .13), rgba(195, 202, 213, .05));
   --logo-line: rgba(255, 255, 255, .14); --logo-note: rgba(255, 255, 255, .26); --logo-glow: .5;
   --scroll: rgba(255, 255, 255, .22);
   --surface: var(--fill); --surface-2: var(--fill-2);
@@ -35,9 +35,9 @@
     --card-line: rgba(0, 0, 0, .06); --card-hi: rgba(255, 255, 255, .9);
     --card-shadow: 0 20px 50px -30px rgba(60, 30, 50, .35);
     --glass: rgba(245, 245, 247, .7);
-    --accent: #fa233b; --accent-hi: #ff3b53;
-    --glow-1: rgba(250, 45, 72, .16); --glow-2: rgba(191, 90, 242, .10); --glow-3: rgba(255, 95, 126, .10); --glow-4: rgba(94, 92, 230, .08);
-    --logo-fill: linear-gradient(140deg, rgba(255, 107, 131, .24), rgba(238, 38, 67, .12));
+    --accent: #3b3f47; --accent-hi: #5c626d;
+    --glow-1: rgba(195, 202, 213, .08); --glow-2: rgba(195, 202, 213, .05); --glow-3: rgba(195, 202, 213, .05); --glow-4: rgba(195, 202, 213, .04);
+    --logo-fill: linear-gradient(140deg, rgba(195, 202, 213, .12), rgba(195, 202, 213, .06));
     --logo-line: rgba(255, 255, 255, .7); --logo-note: rgba(255, 255, 255, .8); --logo-glow: .35;
     --scroll: rgba(0, 0, 0, .25);
   }
@@ -51,7 +51,7 @@ a { color: inherit; text-decoration: none; }
 img, svg { display: block; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-::selection { background: rgba(250, 45, 72, .3); }
+::selection { background: rgba(195, 202, 213, .15); }
 
 /* ── фон: цветное свечение и большой стеклянный логотип справа (всё неподвижно) ── */
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
@@ -65,7 +65,7 @@ img, svg { display: block; }
   background: var(--logo-fill); border: 1.5px solid var(--logo-line);
   box-shadow: inset 0 2px 0 var(--logo-line), inset 0 0 120px rgba(255, 255, 255, .06); }
 .bg-logo::before { content: ""; position: absolute; inset: 8%; z-index: -1; border-radius: 23%;
-  background: linear-gradient(140deg, #ff6b83, #ee2643); filter: blur(90px); opacity: var(--logo-glow); }
+  background: linear-gradient(140deg, #d7dce4, #8e96a3); filter: blur(90px); opacity: var(--logo-glow); }
 .bg-logo::after { content: ""; position: absolute; inset: 0; background: var(--logo-note);
   -webkit-mask: url("note.svg") center / 100% no-repeat; mask: url("note.svg") center / 100% no-repeat; }
 
@@ -94,11 +94,11 @@ img, svg { display: block; }
 /* ── первый экран ── */
 .hero { padding: 72px 0 56px; text-align: center; }
 .hero .app-icon { width: 112px; height: 112px; margin: 0 auto 24px; border-radius: 25px;
-  box-shadow: 0 24px 60px -16px rgba(250, 45, 72, .75), 0 0 120px -10px rgba(250, 45, 72, .4); }
+  box-shadow: 0 24px 60px -16px rgba(195, 202, 213, .38), 0 0 120px -10px rgba(195, 202, 213, .20); }
 .eyebrow { font-size: 14px; font-weight: 600; color: var(--accent); }
 h1 { font: 700 clamp(40px, 7vw, 66px)/1.05 var(--display); letter-spacing: -.03em; margin: 8px 0 14px; text-wrap: balance; }
 .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--text-2); max-width: 600px; margin: 0 auto; text-wrap: pretty; }
-.grad { background: linear-gradient(95deg, #ff6b83 0%, var(--accent) 45%, #ff8a5c 100%);
+.grad { background: linear-gradient(95deg, #d7dce4 0%, var(--accent) 45%, #8e96a3 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 .small-print { margin-top: 18px; font-size: 13px; color: var(--text-3); }
@@ -117,10 +117,10 @@ h1 { font: 700 clamp(40px, 7vw, 66px)/1.05 var(--display); letter-spacing: -.03e
 .btn:hover { background: var(--fill-2); box-shadow: inset 0 1px 0 var(--card-hi), 0 8px 24px -12px rgba(0, 0, 0, .4); }
 .btn:active { transform: scale(.97); }
 .btn svg { width: 18px; height: 18px; flex: none; }
-.btn.primary { color: #fff; background: linear-gradient(180deg, #ff4d67, #fa2d48 55%, #e5203c);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 30px -10px rgba(250, 45, 72, .85), 0 0 0 1px rgba(250, 45, 72, .4); }
-.btn.primary:hover { background: linear-gradient(180deg, #ff5d75, #ff3a54 55%, #ec2742); transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 14px 40px -10px rgba(250, 45, 72, 1), 0 0 0 1px rgba(255, 90, 110, .6), 0 0 40px -6px rgba(250, 45, 72, .55); }
+.btn.primary { color: #0c0d10; background: linear-gradient(180deg, #e1e5eb, #c3cad5 55%, #a9b1bd);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 30px -10px rgba(195, 202, 213, .42), 0 0 0 1px rgba(195, 202, 213, .20); }
+.btn.primary:hover { background: linear-gradient(180deg, #eceff3, #cfd5de 55%, #b3bbc6); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 14px 40px -10px rgba(195, 202, 213, .50), 0 0 0 1px rgba(195, 202, 213, .30), 0 0 40px -6px rgba(195, 202, 213, .28); }
 .btn.primary:active { transform: scale(.97); }
 .btn.off { opacity: .45; pointer-events: none; }
 .btn .v { font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .22); }
@@ -153,7 +153,7 @@ h2 { font: 700 clamp(26px, 3.6vw, 34px)/1.15 var(--display); letter-spacing: -.0
 .tile svg { width: 30px; height: 30px; }
 .chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .chip { font-size: 12px; font-weight: 600; color: var(--text-2); background: var(--fill); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-.chip.you { color: #fff; background: linear-gradient(180deg, #ff4d67, #e5203c); }
+.chip.you { color: #0c0d10; background: linear-gradient(180deg, #e1e5eb, #a9b1bd); }
 .plat h3 { font: 700 22px/1.2 var(--display); letter-spacing: -.015em; }
 .plat .sub { color: var(--text-2); font-size: 14px; margin-top: 2px; }
 .plat .notes { color: var(--text-3); font-size: 13px; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3;
@@ -162,11 +162,11 @@ h2 { font: 700 clamp(26px, 3.6vw, 34px)/1.15 var(--display); letter-spacing: -.0
 .plat .meta { font-size: 12.5px; color: var(--text-3); line-height: 1.4; min-width: 0; }
 .plat .meta b { display: block; color: var(--text-2); font-weight: 600; }
 .get { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 18px; border-radius: 999px;
-  font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap;
-  background: linear-gradient(180deg, #ff4d67, #fa2d48 55%, #e5203c);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 24px -12px rgba(250, 45, 72, .9); transition: transform .15s, box-shadow .25s, filter .2s; }
+  font-size: 15px; font-weight: 700; color: #0c0d10; white-space: nowrap;
+  background: linear-gradient(180deg, #e1e5eb, #c3cad5 55%, #a9b1bd);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 24px -12px rgba(195, 202, 213, .45); transition: transform .15s, box-shadow .25s, filter .2s; }
 .get:hover { transform: translateY(-1px); filter: brightness(1.06);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 14px 32px -10px rgba(250, 45, 72, 1), 0 0 28px -6px rgba(250, 45, 72, .6); }
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 14px 32px -10px rgba(195, 202, 213, .50), 0 0 28px -6px rgba(195, 202, 213, .30); }
 .get:active { transform: scale(.96); }
 .get svg { width: 16px; height: 16px; }
 .get.off { color: var(--text-3); background: var(--fill); box-shadow: none; pointer-events: none; }
@@ -186,10 +186,10 @@ h2 { font: 700 clamp(26px, 3.6vw, 34px)/1.15 var(--display); letter-spacing: -.0
 .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; margin-top: 18px; }
 .trio .panel { padding: 22px; }
 .trio .panel, .facts .panel { transition: transform .25s, border-color .25s, box-shadow .3s; }
-.trio .panel:hover, .facts .panel:hover { transform: translateY(-3px); border-color: rgba(250, 45, 72, .3);
-  box-shadow: inset 0 1px 0 var(--card-hi), 0 26px 60px -30px rgba(250, 45, 72, .45); }
-.num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 700 14px/1 var(--display); color: #fff;
-  background: linear-gradient(180deg, #ff4d67, #e5203c); box-shadow: 0 6px 18px -6px rgba(250, 45, 72, .8); }
+.trio .panel:hover, .facts .panel:hover { transform: translateY(-3px); border-color: rgba(195, 202, 213, .15);
+  box-shadow: inset 0 1px 0 var(--card-hi), 0 26px 60px -30px rgba(195, 202, 213, .23); }
+.num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 700 14px/1 var(--display); color: #0c0d10;
+  background: linear-gradient(180deg, #e1e5eb, #a9b1bd); box-shadow: 0 6px 18px -6px rgba(195, 202, 213, .40); }
 .trio h3 { font-size: 18px; font-weight: 600; margin: 12px 0 4px; }
 .trio p { color: var(--text-2); font-size: 15px; }
 .big { font: 700 28px/1.1 var(--display); letter-spacing: -.02em; }
