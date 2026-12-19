@@ -86,7 +86,7 @@
   // ── Настройки страницы (заполняет автор Aurel) ──
   var CONFIG = {
     downloadUrl: 'https://zyrvane.github.io/Aurel/',      // где скачать Aurel PC; пусто — кнопки нет
-    deepLink: false,      // true, когда Aurel PC/TV научится открывать ссылки aurelpc://
+    deepLink: false,      // true, когда Aurel PC/TV научится открывать ссылки aurel://
   };
 
   var T = {
@@ -152,11 +152,11 @@
     $('alt1').parentNode.hidden = !title;
     if (CONFIG.downloadUrl && /^https:\/\//.test(CONFIG.downloadUrl)) { setBtn($('download'), ICON.down, t.download, CONFIG.downloadUrl); $('download').hidden = false; }
     if (CONFIG.deepLink && (isYm || isYt)) {
-      setBtn($('openApp'), ICON.app, t.openApp, 'aurelpc://play?s=' + src + '&id=' + encodeURIComponent(id));
+      setBtn($('openApp'), ICON.app, t.openApp, 'aurel://play?s=' + src + '&id=' + encodeURIComponent(id));
       $('openApp').hidden = false;
     }
     $('foot').textContent = t.foot;
-    try { localStorage.setItem('aurel.lang', lang); } catch (e) {}
+    try { localStorage.setItem('aurel-lang', lang); } catch (e) {}
   }
 
   if (coverUrl) {
@@ -172,7 +172,7 @@
   }
 
   var saved = null;
-  try { saved = localStorage.getItem('aurel.lang'); } catch (e) {}
+  try { saved = localStorage.getItem('aurel-lang'); } catch (e) {}
   var lang = saved || 'ru';
   [].forEach.call(document.querySelectorAll('.lang button'), function (b) {
     b.addEventListener('click', function () { render(b.dataset.lang); });

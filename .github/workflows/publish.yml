@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       platform:
-        description: "Платформа (pc, tizen, android-tv, android, ios, car): опубликовать заново из incoming/<platform>"
+        description: "Платформа (pc, mobile, tv, auto, tizen, ios): опубликовать заново из incoming/<platform>"
         required: true
         type: string
 
@@ -167,8 +167,8 @@ jobs:
           fi
 
           case "$PLATFORM" in
-            pc) name="PC" ;; tizen) name="Samsung TV" ;; android-tv) name="Android TV" ;;
-            android) name="Android" ;; ios) name="iOS" ;; car) name="Car" ;; *) name="$PLATFORM" ;;
+            pc) name="PC" ;; tizen) name="Samsung TV" ;; tv|android-tv) name="Android TV" ;;
+            mobile|android) name="Android" ;; ios) name="iOS" ;; auto|car) name="Car" ;; *) name="$PLATFORM" ;;
           esac
           case "$version" in *-*) pre=true ;; *) pre=false ;; esac
           if [ "$PLATFORM" = pc ] && [ "$pre" = false ]; then latest=true; else latest=false; fi

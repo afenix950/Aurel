@@ -81,7 +81,7 @@
   'use strict';
 
   // Строки списка. id совпадает с updates/<id>/latest.json (см. docs/ARCHITECTURE.md).
-  // Тексты страницы на трёх языках. Выбор хранится в aurel-lang — общий со страницей iPhone.
+  // Тексты страницы на трёх языках. Выбор хранится в aurel-lang.
   var T = {
     ru: { releases: 'Релизы', eyebrow: 'Музыкальный плеер', h1a: 'Ваша музыка', h1b: 'на\u00a0каждом экране',
       lead: 'Aurel играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.',
@@ -93,8 +93,8 @@
       rights: '© 2026 zyrvane. Все права защищены.', history: 'История обновлений', allrel: 'Все релизы',
       dl: 'Скачать', open: 'Открыть', soon: 'Скоро', loading: 'Загружаем…', first: 'Готовим первый релиз', src: 'Только исходный код', nopkg: 'Пакета нет', latest: 'Последняя версия',
       you: 'Ваше устройство', dlFor: 'Скачать для ', instOn: 'Установить на ', locale: 'ru-RU', kb: 'КБ', mb: 'МБ',
-      pc: ['Windows', 'Компьютер · Windows 10 и 11'], tizen: ['Samsung TV', 'Smart TV на Tizen'], 'android-tv': ['Android TV', 'Телевизоры и приставки'],
-      android: ['Android', 'Смартфоны и планшеты'], ios: ['iPhone и iPad', 'iOS · бесплатный Apple ID'], car: ['Авто', 'Android-магнитолы'] },
+      pc: ['Windows', 'Компьютер · Windows 10 и 11'], tizen: ['Samsung TV', 'Smart TV на Tizen'], tv: ['Android TV', 'Телевизоры и приставки'],
+      mobile: ['Android', 'Смартфоны и планшеты'], ios: ['iPhone и iPad', 'iOS · бесплатный Apple ID'], auto: ['Авто', 'Android-магнитолы'] },
     uz: { releases: 'Relizlar', eyebrow: 'Musiqa pleyeri', h1a: 'Musiqangiz', h1b: 'har\u00a0bir ekranda',
       lead: 'Aurel kompyuter, televizor, telefon va mashinada ishlaydi. Bir marta yuklab oling — keyin ilova o‘zi yangilanadi.',
       pick: 'Platformani tanlash', other: 'Boshqa platformalar', small: 'Windows · Android · Android TV · Avto · iPhone va Samsung TV uchun manba kodi',
@@ -105,8 +105,8 @@
       rights: '© 2026 zyrvane. Barcha huquqlar himoyalangan.', history: 'Yangilanishlar tarixi', allrel: 'Barcha relizlar',
       dl: 'Yuklab olish', open: 'Ochish', soon: 'Tez orada', loading: 'Yuklanmoqda…', first: 'Birinchi reliz tayyorlanmoqda', src: 'Faqat manba kodi', nopkg: 'Paket yoʻq', latest: 'So‘nggi versiya',
       you: 'Sizning qurilmangiz', dlFor: 'Yuklab olish: ', instOn: 'O‘rnatish: ', locale: 'uz-UZ', kb: 'KB', mb: 'MB',
-      pc: ['Windows', 'Kompyuter · Windows 10 va 11'], tizen: ['Samsung TV', 'Tizen’dagi Smart TV'], 'android-tv': ['Android TV', 'Televizorlar va pristavkalar'],
-      android: ['Android', 'Smartfon va planshetlar'], ios: ['iPhone va iPad', 'iOS · bepul Apple ID'], car: ['Avto', 'Android magnitolalar'] },
+      pc: ['Windows', 'Kompyuter · Windows 10 va 11'], tizen: ['Samsung TV', 'Tizen’dagi Smart TV'], tv: ['Android TV', 'Televizorlar va pristavkalar'],
+      mobile: ['Android', 'Smartfon va planshetlar'], ios: ['iPhone va iPad', 'iOS · bepul Apple ID'], auto: ['Avto', 'Android magnitolalar'] },
     en: { releases: 'Releases', eyebrow: 'Music player', h1a: 'Your music', h1b: 'on\u00a0every screen',
       lead: 'Aurel plays on your computer, TV, phone and in the car. Download it once — the app keeps itself up to date.',
       pick: 'Choose a platform', other: 'Other platforms', small: 'Windows · Android · Android TV · Car · source code for iPhone and Samsung TV',
@@ -117,8 +117,8 @@
       rights: '© 2026 zyrvane. All rights reserved.', history: 'Update history', allrel: 'All releases',
       dl: 'Download', open: 'Open', soon: 'Soon', loading: 'Loading…', first: 'First release coming soon', src: 'Source code only', nopkg: 'No package', latest: 'Latest version',
       you: 'Your device', dlFor: 'Download for ', instOn: 'Install on ', locale: 'en-US', kb: 'KB', mb: 'MB',
-      pc: ['Windows', 'Computer · Windows 10 and 11'], tizen: ['Samsung TV', 'Smart TV on Tizen'], 'android-tv': ['Android TV', 'TVs and set-top boxes'],
-      android: ['Android', 'Phones and tablets'], ios: ['iPhone and iPad', 'iOS · free Apple ID'], car: ['Car', 'Android head units'] }
+      pc: ['Windows', 'Computer · Windows 10 and 11'], tizen: ['Samsung TV', 'Smart TV on Tizen'], tv: ['Android TV', 'TVs and set-top boxes'],
+      mobile: ['Android', 'Phones and tablets'], ios: ['iPhone and iPad', 'iOS · free Apple ID'], auto: ['Car', 'Android head units'] }
   };
   var lang = (function () {
     var q = new URLSearchParams(location.search).get('lang');
@@ -130,9 +130,9 @@
 
   var PLATFORMS = [
     { id: 'pc',         name: 'Windows',    sub: 'Компьютер · Windows 10 и 11',        icon: 'pc',    c: '#0a84ff', c2: '#0040dd' },
-    { id: 'android',    name: 'Android',    sub: 'Смартфоны и планшеты',               icon: 'phone', c: '#30d158', c2: '#248a3d' },
-    { id: 'android-tv', name: 'Android TV', sub: 'Телевизоры и приставки',             icon: 'atv',   c: '#32ade6', c2: '#0071a4' },
-    { id: 'car',        name: 'Авто',       sub: 'Android-магнитолы',                  icon: 'car',   c: '#ff9f0a', c2: '#c93400' },
+    { id: 'mobile',     name: 'Android',    sub: 'Смартфоны и планшеты',               icon: 'phone', c: '#30d158', c2: '#248a3d' },
+    { id: 'tv',         name: 'Android TV', sub: 'Телевизоры и приставки',             icon: 'atv',   c: '#32ade6', c2: '#0071a4' },
+    { id: 'auto',       name: 'Авто',       sub: 'Android-магнитолы',                  icon: 'car',   c: '#ff9f0a', c2: '#c93400' },
     { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',                  icon: 'tv',    c: '#5e5ce6', c2: '#3634a3', src: true },
     { id: 'ios',        name: 'iPhone и iPad', sub: 'iOS · бесплатный Apple ID',       icon: 'ios',   c: '#8e8e93', c2: '#48484a', src: true }
   ];
@@ -187,7 +187,7 @@
   // Какую платформу предложить на первом экране.
   var ua = navigator.userAgent;
   var mine = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios'
-    : /Android/.test(ua) ? (/TV|AFT|BRAVIA|SMART-TV/i.test(ua) ? 'android-tv' : 'android')
+    : /Android/.test(ua) ? (/TV|AFT|BRAVIA|SMART-TV/i.test(ua) ? 'tv' : 'mobile')
     : /Tizen/.test(ua) ? 'tizen'
     : /Windows/.test(ua) ? 'pc' : '';
 

@@ -20,10 +20,10 @@
 |---|---|---|---|
 | `pc` | Windows (Tauri + Rust) | `Aurel-PC` | `pc-v2.3.0` |
 | `tizen` | Samsung Smart TV (web-app `.wgt`) | `Aurel-Tizen` | `tizen-v2.1.0` |
-| `android-tv` | Android TV (Kotlin) | `Aurel-TV` | `android-tv-v1.0.0` |
-| `android` | Android-телефоны | `Aurel-Mobile` | `android-v1.0.0` |
+| `tv` | Android TV (Kotlin) | `Aurel-TV` | `tv-v3.0.0` |
+| `mobile` | Android-телефоны | `Aurel-Mobile` | `mobile-v3.0.0` |
 | `ios` | iPhone / iPad | `Aurel-iOS` | `ios-v1.0.0` |
-| `car` | Автомобиль | `Aurel-Car` | `car-v1.0.0` |
+| `auto` | Автомобиль | `Aurel-Car` | `auto-v3.0.0` |
 
 Требования к `id`: только `a-z`, `0-9` и `-`; в начале и в конце — буква или цифра.
 Новую платформу workflow принимает без правок. Список выше нужен для страницы загрузок и
@@ -77,7 +77,7 @@ PC-CI сам кладёт готовый `latest.json` в ветку `incoming/p
   "platforms": {
     "windows-x86_64": {
       "signature": "<содержимое .sig>",
-      "url": "https://github.com/zyrvane/Aurel/releases/download/pc-v2.3.0/Aurel_2.3.0_x64-setup.exe"
+      "url": "https://github.com/zyrvane/Aurel/releases/download/pc-v3.0.0/Aurel.PC_3.0.0_x64-setup.exe"
     }
   }
 }

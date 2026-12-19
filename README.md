@@ -13,10 +13,12 @@
 |---|---|---|---|
 | ПК (Windows) | `Aurel-PC` | `pc-v…` | `updates/pc/latest.json` |
 | Samsung TV (Tizen) | `Aurel-Tizen` | — | только исходный код, пакеты не выпускаются |
-| Android TV | `Aurel-TV` | `android-tv-v…` | `updates/android-tv/latest.json` |
-| Android | `Aurel-Mobile` | `android-v…` | `updates/android/latest.json` |
+| Android TV | `Aurel-TV` | `tv-v…` | `updates/tv/latest.json` |
+| Android | `Aurel-Mobile` | `mobile-v…` | `updates/mobile/latest.json` |
 | iOS | `Aurel-iOS` | — | только исходный код, пакеты не выпускаются |
-| Авто | `Aurel-Car` | `car-v…` | `updates/car/latest.json` |
+| Авто | `Aurel-Car` | `auto-v…` | `updates/auto/latest.json` |
+
+Папки `updates/android`, `updates/android-tv` и `updates/car` заморожены на 2.3.1: их читают версии до 3.0.0, которые предлагают перейти на Aurel 3.0.
 
 ## Как работают обновления
 
