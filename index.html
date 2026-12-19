@@ -91,7 +91,7 @@
       s2: 'Установите', s2t: 'Поставьте Aurel на компьютер, телевизор, телефон или магнитолу.',
       s3: 'Слушайте', s3t: 'Новые версии приходят сами, без повторной загрузки.',
       rights: '© 2026 Фахриддинов Анвархон. Все права защищены.', history: 'История обновлений', allrel: 'Все релизы',
-      dl: 'Скачать', open: 'Открыть', soon: 'Скоро', loading: 'Загружаем…', first: 'Готовим первый релиз', latest: 'Последняя версия',
+      dl: 'Скачать', open: 'Открыть', soon: 'Скоро', loading: 'Загружаем…', first: 'Готовим первый релиз', src: 'Только исходный код', nopkg: 'Пакета нет', latest: 'Последняя версия',
       you: 'Ваше устройство', dlFor: 'Скачать для ', instOn: 'Установить на ', locale: 'ru-RU', kb: 'КБ', mb: 'МБ',
       pc: ['Windows', 'Компьютер · Windows 10 и 11'], tizen: ['Samsung TV', 'Smart TV на Tizen'], 'android-tv': ['Android TV', 'Телевизоры и приставки'],
       android: ['Android', 'Смартфоны и планшеты'], ios: ['iPhone и iPad', 'iOS · бесплатный Apple ID'], car: ['Авто', 'Android-магнитолы'] },
@@ -103,7 +103,7 @@
       s2: 'O‘rnating', s2t: 'Aurel’ni kompyuter, televizor, telefon yoki magnitolaga o‘rnating.',
       s3: 'Tinglang', s3t: 'Yangi versiyalar o‘zi keladi, qayta yuklab olish shart emas.',
       rights: '© 2026 Fahriddinov Anvarxon. Barcha huquqlar himoyalangan.', history: 'Yangilanishlar tarixi', allrel: 'Barcha relizlar',
-      dl: 'Yuklab olish', open: 'Ochish', soon: 'Tez orada', loading: 'Yuklanmoqda…', first: 'Birinchi reliz tayyorlanmoqda', latest: 'So‘nggi versiya',
+      dl: 'Yuklab olish', open: 'Ochish', soon: 'Tez orada', loading: 'Yuklanmoqda…', first: 'Birinchi reliz tayyorlanmoqda', src: 'Faqat manba kodi', nopkg: 'Paket yoʻq', latest: 'So‘nggi versiya',
       you: 'Sizning qurilmangiz', dlFor: 'Yuklab olish: ', instOn: 'O‘rnatish: ', locale: 'uz-UZ', kb: 'KB', mb: 'MB',
       pc: ['Windows', 'Kompyuter · Windows 10 va 11'], tizen: ['Samsung TV', 'Tizen’dagi Smart TV'], 'android-tv': ['Android TV', 'Televizorlar va pristavkalar'],
       android: ['Android', 'Smartfon va planshetlar'], ios: ['iPhone va iPad', 'iOS · bepul Apple ID'], car: ['Avto', 'Android magnitolalar'] },
@@ -115,7 +115,7 @@
       s2: 'Install', s2t: 'Put Aurel on your computer, TV, phone or car head unit.',
       s3: 'Listen', s3t: 'New versions arrive on their own, no re-download needed.',
       rights: '© 2026 Fakhriddinov Anvarkhon. All rights reserved.', history: 'Update history', allrel: 'All releases',
-      dl: 'Download', open: 'Open', soon: 'Soon', loading: 'Loading…', first: 'First release coming soon', latest: 'Latest version',
+      dl: 'Download', open: 'Open', soon: 'Soon', loading: 'Loading…', first: 'First release coming soon', src: 'Source code only', nopkg: 'No package', latest: 'Latest version',
       you: 'Your device', dlFor: 'Download for ', instOn: 'Install on ', locale: 'en-US', kb: 'KB', mb: 'MB',
       pc: ['Windows', 'Computer · Windows 10 and 11'], tizen: ['Samsung TV', 'Smart TV on Tizen'], 'android-tv': ['Android TV', 'TVs and set-top boxes'],
       android: ['Android', 'Phones and tablets'], ios: ['iPhone and iPad', 'iOS · free Apple ID'], car: ['Car', 'Android head units'] }
@@ -130,10 +130,10 @@
 
   var PLATFORMS = [
     { id: 'pc',         name: 'Windows',    sub: 'Компьютер · Windows 10 и 11',        icon: 'pc',    c: '#0a84ff', c2: '#0040dd' },
-    { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',                  icon: 'tv',    c: '#5e5ce6', c2: '#3634a3' },
+    { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',                  icon: 'tv',    c: '#5e5ce6', c2: '#3634a3', src: true },
     { id: 'android-tv', name: 'Android TV', sub: 'Телевизоры и приставки',             icon: 'atv',   c: '#32ade6', c2: '#0071a4' },
     { id: 'android',    name: 'Android',    sub: 'Смартфоны и планшеты',               icon: 'phone', c: '#30d158', c2: '#248a3d' },
-    { id: 'ios',        name: 'iPhone и iPad', sub: 'iOS · бесплатный Apple ID',       icon: 'ios',   c: '#8e8e93', c2: '#48484a', page: 'ios/', action: 'Открыть' },
+    { id: 'ios',        name: 'iPhone и iPad', sub: 'iOS · бесплатный Apple ID',       icon: 'ios',   c: '#8e8e93', c2: '#48484a', src: true },
     { id: 'car',        name: 'Авто',       sub: 'Android-магнитолы',                  icon: 'car',   c: '#ff9f0a', c2: '#c93400' }
   ];
 
@@ -210,7 +210,13 @@
     c.appendChild(top); c.appendChild(el('h3', '', tx[0])); c.appendChild(el('p', 'sub', tx[1]));
     var foot = el('div', 'plat-foot'), meta = el('div', 'meta');
     foot.appendChild(meta);
-    if (st && st.m) {
+    if (p.src) {
+      // iOS и Samsung TV: готовые пакеты не выпускаются, есть только исходный код
+      meta.appendChild(el('b', '', t('src')));
+      var none = el('span', 'get off', t('nopkg'));
+      none.setAttribute('aria-disabled', 'true');
+      foot.appendChild(none);
+    } else if (st && st.m) {
       var m = st.m, url = st.url, version = String(m.version).replace(/^v/, '');
       chips.appendChild(el('span', 'chip', 'v' + version));
       var note = (m.notes_i18n && m.notes_i18n[lang]) || (lang === 'ru' && m.notes) || (m.notes_i18n && m.notes_i18n.ru) || m.notes;
@@ -275,6 +281,7 @@
   applyLang();
 
   PLATFORMS.forEach(function (p) {
+    if (p.src) return;
     state[p.id] = null;
     fetch('updates/' + p.id + '/latest.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })

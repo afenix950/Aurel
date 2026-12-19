@@ -11,12 +11,12 @@
 
 | Платформа | Закрытый репозиторий | Тег релиза | Манифест обновлений |
 |---|---|---|---|
-| ПК (Windows) | `Sonora-PC` | `pc-v…` | `updates/pc/latest.json` |
-| Samsung TV (Tizen) | `Sonora-Tizen` | `tizen-v…` | `updates/tizen/latest.json` |
-| Android TV | `Sonora-TV` | `android-tv-v…` | `updates/android-tv/latest.json` |
-| Android | `Sonora-Mobile` | `android-v…` | `updates/android/latest.json` |
-| iOS | `Sonora-iOS` | `ios-v…` | `updates/ios/latest.json` |
-| Авто | `Sonora-Car` | `car-v…` | `updates/car/latest.json` |
+| ПК (Windows) | `Aurel-PC` | `pc-v…` | `updates/pc/latest.json` |
+| Samsung TV (Tizen) | `Aurel-Tizen` | — | только исходный код, пакеты не выпускаются |
+| Android TV | `Aurel-TV` | `android-tv-v…` | `updates/android-tv/latest.json` |
+| Android | `Aurel-Mobile` | `android-v…` | `updates/android/latest.json` |
+| iOS | `Aurel-iOS` | — | только исходный код, пакеты не выпускаются |
+| Авто | `Aurel-Car` | `car-v…` | `updates/car/latest.json` |
 
 ## Как работают обновления
 

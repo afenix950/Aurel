@@ -1,4 +1,4 @@
-# Архитектура хаба Sonora
+# Архитектура хаба Aurel
 
 Этот документ — **контракт**. На него опираются CI всех платформ и сами приложения
 (их встроенное обновление). Менять его можно только так, чтобы старые клиенты продолжали работать.
@@ -18,12 +18,12 @@
 
 | id | Что это | Закрытый репозиторий | Тег релиза |
 |---|---|---|---|
-| `pc` | Windows (Tauri + Rust) | `Sonora-PC` | `pc-v2.3.0` |
-| `tizen` | Samsung Smart TV (web-app `.wgt`) | `Sonora-Tizen` | `tizen-v2.1.0` |
-| `android-tv` | Android TV (Kotlin) | `Sonora-TV` | `android-tv-v1.0.0` |
-| `android` | Android-телефоны | `Sonora-Mobile` | `android-v1.0.0` |
-| `ios` | iPhone / iPad | `Sonora-iOS` | `ios-v1.0.0` |
-| `car` | Автомобиль | `Sonora-Car` | `car-v1.0.0` |
+| `pc` | Windows (Tauri + Rust) | `Aurel-PC` | `pc-v2.3.0` |
+| `tizen` | Samsung Smart TV (web-app `.wgt`) | `Aurel-Tizen` | `tizen-v2.1.0` |
+| `android-tv` | Android TV (Kotlin) | `Aurel-TV` | `android-tv-v1.0.0` |
+| `android` | Android-телефоны | `Aurel-Mobile` | `android-v1.0.0` |
+| `ios` | iPhone / iPad | `Aurel-iOS` | `ios-v1.0.0` |
+| `car` | Автомобиль | `Aurel-Car` | `car-v1.0.0` |
 
 Требования к `id`: только `a-z`, `0-9` и `-`; в начале и в конце — буква или цифра.
 Новую платформу workflow принимает без правок. Список выше нужен для страницы загрузок и
@@ -36,7 +36,7 @@
   - Ведущую `v` workflow отбрасывает.
   - Build-метаданные (`+…`) **не допускаются**.
   - Версия с `-` публикуется как pre-release.
-- **Заголовок:** `Sonora <Имя> <version>`, например «Sonora PC 2.3.0» или «Sonora Samsung TV 2.1.0».
+- **Заголовок:** `Aurel <Имя> <version>`, например «Aurel PC 2.3.0» или «Aurel Samsung TV 2.1.0».
 - **Описание:** русский текст `notes` из `release.json`, ниже строка «Автор: … · Сделано с помощью Claude AI».
 - **Latest:** отметку «Latest» получает только `pc`, и только если это не pre-release. У остальных
   платформ `--latest=false`, поэтому «последним» релизом репозитория всегда остаётся ПК.
@@ -226,8 +226,8 @@ workflow вручную:
 - **Источник:** ветка `main`, корень. В корне лежит `.nojekyll`, Jekyll не используется.
 - **Адреса:**
   - `https://afenix950.github.io/Sonora/` — загрузки;
-  - `https://afenix950.github.io/Sonora/listen/?s=ym&id=…&al=…&t=…&a=…&c=…` — «Слушать в Sonora».
-    На неё ведёт кнопка в Discord-статусе Sonora PC. Параметры описаны в самой странице.
+  - `https://afenix950.github.io/Sonora/listen/?s=ym&id=…&al=…&t=…&a=…&c=…` — «Слушать в Aurel».
+    На неё ведёт кнопка в Discord-статусе Aurel PC. Параметры описаны в самой странице.
 - **Как страница загрузок получает версии.** Карточка каждой платформы читает
   `updates/<platform>/latest.json` по относительному пути, то есть с того же сайта.
   - Если манифеста нет, на карточке написано «скоро».
@@ -243,7 +243,7 @@ workflow вручную:
 - **Deploy key с правом записи технически может пушить в любую ветку хаба.**
   Договорённость такая: платформа пушит только `incoming/<platform>`.
 - **Обновления проверяются на целостность.**
-  - `pc` проверяет подпись Tauri: приватный ключ хранится только в секретах `Sonora-PC`.
+  - `pc` проверяет подпись Tauri: приватный ключ хранится только в секретах `Aurel-PC`.
   - Остальные платформы сверяют `sha256` из манифеста.
 
 ---

@@ -44,7 +44,7 @@ try {
   function Invoke-Git { & git -C $work @args; if ($LASTEXITCODE -ne 0) { throw "git $args failed" } }
   Invoke-Git init -q
   Invoke-Git -c core.autocrlf=false add -A
-  Invoke-Git -c user.name=Sonora-publisher -c user.email=afenix950@users.noreply.github.com `
+  Invoke-Git -c user.name=Aurel-publisher -c user.email=afenix950@users.noreply.github.com `
     commit -q -m "release: $Platform $Version"
   Invoke-Git push -f -q $Remote "HEAD:refs/heads/incoming/$Platform"
   Write-Host "Pushed incoming/$Platform ($Version). Workflow: https://github.com/afenix950/Sonora/actions"

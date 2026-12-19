@@ -1,4 +1,4 @@
-# История обновлений Sonora
+# История обновлений Aurel
 
 Строки добавляет workflow [`publish.yml`](../.github/workflows/publish.yml): одна строка на каждый новый релиз (время в UTC).
 

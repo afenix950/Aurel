@@ -14,11 +14,11 @@
 секретом `HUB_DEPLOY_KEY` в закрытом репозитории платформы. Ключ создаётся один раз на компьютере,
 где выполнен `gh auth login`.
 
-**Пример для `pc` / `Sonora-PC` (PowerShell):**
+**Пример для `pc` / `Aurel-PC` (PowerShell):**
 
 ```powershell
 ssh-keygen -t ed25519 -N '""' -C "sonora-hub incoming/pc" -f hub_pc
-gh repo deploy-key add hub_pc.pub --repo afenix950/Sonora --title "incoming/pc (Sonora-PC CI)" --allow-write
+gh repo deploy-key add hub_pc.pub --repo afenix950/Sonora --title "incoming/pc (Aurel-PC CI)" --allow-write
 Get-Content hub_pc -Raw | gh secret set HUB_DEPLOY_KEY --repo afenix950/Sonora-PC
 Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хранится
 ```
@@ -36,7 +36,7 @@ Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хр�
 Причина: SSH в Git Bash на Windows иногда отказывается работать с ключом, ссылаясь на права файла.
 
 ```yaml
-      - name: Publish to Sonora hub
+      - name: Publish to Aurel hub
         shell: bash
         env:
           HUB_DEPLOY_KEY: ${{ secrets.HUB_DEPLOY_KEY }}
@@ -63,7 +63,7 @@ Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хр�
           cd "$out"
           git init -q
           git -c core.autocrlf=false add -A
-          git -c user.name="Sonora CI" -c user.email="afenix950@users.noreply.github.com" \
+          git -c user.name="Aurel CI" -c user.email="afenix950@users.noreply.github.com" \
               commit -q -m "release: $PLATFORM $VERSION"
           git push -f git@github.com:afenix950/Sonora.git "HEAD:refs/heads/incoming/$PLATFORM"
           rm -f "$key"
@@ -147,7 +147,7 @@ gh workflow run publish.yml --repo afenix950/Sonora -f platform=tizen
 - [ ] Выбран `id` (§1 ARCHITECTURE) и добавлен в таблицы README и ARCHITECTURE.
 - [ ] На странице загрузок (`index.html`, массив `PLATFORMS`) есть карточка с этим `id`.
 - [ ] Deploy key добавлен на хаб (`--allow-write`), секрет `HUB_DEPLOY_KEY` — в репозиторий платформы.
-- [ ] Шаг «Publish to Sonora hub» стоит в CI платформы.
+- [ ] Шаг «Publish to Aurel hub» стоит в CI платформы.
 - [ ] Приложение читает `https://raw.githubusercontent.com/afenix950/Sonora/main/updates/<id>/latest.json`,
       а 404 считает «обновлений нет».
 - [ ] Первый релиз опубликован, workflow зелёный, карточка на сайте показывает версию.
