@@ -1,9 +1,0 @@
-{
-  "version": "2.3.2",
-  "notes": "Звонок, который ждёт включения ТВ, теперь отменяется кнопкой «Стоп» с компьютера, а также выключением или удалением будильника.",
-  "pub_date": "2026-12-18T05:14:53Z",
-  "url": "https://github.com/zyrvane/Aurel/releases/download/tizen-v2.3.2/Aurel-app.json",
-  "sha256": "ea88b13da14a5b9949ab91387d538ea9b85a57e638dc1217d1196d1dc2f0508b",
-  "size": 445324,
-  "file": "Aurel-app.json"
-}

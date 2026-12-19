@@ -12,10 +12,10 @@
 | Платформа | Закрытый репозиторий | Тег релиза | Манифест обновлений |
 |---|---|---|---|
 | ПК (Windows) | `Aurel-PC` | `pc-v…` | `updates/pc/latest.json` |
-| Samsung TV (Tizen) | `Aurel-Tizen` | `tizen-v…` | `updates/tizen/latest.json` |
+| Samsung TV (Tizen) | `Aurel-Tizen` | — | только исходный код, пакеты не выпускаются |
 | Android TV | `Aurel-TV` | `android-tv-v…` | `updates/android-tv/latest.json` |
 | Android | `Aurel-Mobile` | `android-v…` | `updates/android/latest.json` |
-| iOS | `Aurel-iOS` | `ios-v…` | `updates/ios/latest.json` |
+| iOS | `Aurel-iOS` | — | только исходный код, пакеты не выпускаются |
 | Авто | `Aurel-Car` | `car-v…` | `updates/car/latest.json` |
 
 ## Как работают обновления
