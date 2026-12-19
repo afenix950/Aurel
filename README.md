@@ -5,7 +5,7 @@
 Здесь лежат только готовые сборки (в Releases), манифесты обновлений, веб-страницы и документация.
 Исходный код каждой платформы хранится в отдельном закрытом репозитории.
 
-**Скачать:** https://afenix950.github.io/Sonora/
+**Скачать:** https://afenix950.github.io/Aurel/
 
 ## Платформы
 
@@ -25,7 +25,7 @@
 2. **Хаб создаёт релиз и манифест.** Workflow [`publish.yml`](.github/workflows/publish.yml) проверяет
    ветку, создаёт релиз `<platform>-v<версия>` и записывает `updates/<platform>/latest.json` в `main`.
 3. **Приложения обновляются сами.** Установленное приложение читает
-   `https://raw.githubusercontent.com/afenix950/Sonora/main/updates/<platform>/latest.json`.
+   `https://raw.githubusercontent.com/afenix950/Aurel/main/updates/<platform>/latest.json`.
    Если версия новее, оно скачивает и ставит обновление.
 
 **Подробнее:**

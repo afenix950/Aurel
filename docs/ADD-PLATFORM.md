@@ -18,13 +18,13 @@
 
 ```powershell
 ssh-keygen -t ed25519 -N '""' -C "sonora-hub incoming/pc" -f hub_pc
-gh repo deploy-key add hub_pc.pub --repo afenix950/Sonora --title "incoming/pc (Aurel-PC CI)" --allow-write
-Get-Content hub_pc -Raw | gh secret set HUB_DEPLOY_KEY --repo afenix950/Sonora-PC
+gh repo deploy-key add hub_pc.pub --repo afenix950/Aurel --title "incoming/pc (Aurel-PC CI)" --allow-write
+Get-Content hub_pc -Raw | gh secret set HUB_DEPLOY_KEY --repo afenix950/Aurel-PC
 Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хранится
 ```
 
 > В PowerShell 5.1 пустая passphrase пишется как `-N '""'`, в bash — как `-N ""`.
-> Отозвать ключ: `gh repo deploy-key list --repo afenix950/Sonora`, затем `gh repo deploy-key delete <id> --repo afenix950/Sonora`.
+> Отозвать ключ: `gh repo deploy-key list --repo afenix950/Aurel`, затем `gh repo deploy-key delete <id> --repo afenix950/Aurel`.
 
 ### Шаг workflow в репозитории платформы
 
@@ -54,7 +54,7 @@ Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хр�
           # 2) сиротский коммит: release.json + файлы (+ latest.json для pc) + стаб-триггер
           out="$RUNNER_TEMP/incoming"; rm -rf "$out"; mkdir -p "$out/.github/workflows"
           cp dist/Sonora_${VERSION}_x64-setup.exe dist/latest.json "$out/"   # ← ваши файлы
-          curl -fsSL https://raw.githubusercontent.com/afenix950/Sonora/main/tools/incoming-workflow.yml \
+          curl -fsSL https://raw.githubusercontent.com/afenix950/Aurel/main/tools/incoming-workflow.yml \
                -o "$out/.github/workflows/publish.yml"
           jq -n --arg p "$PLATFORM" --arg v "$VERSION" --arg n "$NOTES" \
                 '{platform: $p, version: $v, notes: $n}' > "$out/release.json"
@@ -65,15 +65,15 @@ Remove-Item hub_pc, hub_pc.pub     # ключ больше нигде не хр�
           git -c core.autocrlf=false add -A
           git -c user.name="Aurel CI" -c user.email="afenix950@users.noreply.github.com" \
               commit -q -m "release: $PLATFORM $VERSION"
-          git push -f git@github.com:afenix950/Sonora.git "HEAD:refs/heads/incoming/$PLATFORM"
+          git push -f git@github.com:afenix950/Aurel.git "HEAD:refs/heads/incoming/$PLATFORM"
           rm -f "$key"
 ```
 
 То же самое одной командой, через скрипт хаба:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/afenix950/Sonora/main/tools/push-incoming.sh -o "$RUNNER_TEMP/push-incoming.sh"
-HUB_REMOTE=git@github.com:afenix950/Sonora.git \
+curl -fsSL https://raw.githubusercontent.com/afenix950/Aurel/main/tools/push-incoming.sh -o "$RUNNER_TEMP/push-incoming.sh"
+HUB_REMOTE=git@github.com:afenix950/Aurel.git \
   bash "$RUNNER_TEMP/push-incoming.sh" "$PLATFORM" "$VERSION" "$NOTES" dist/Sonora_${VERSION}_x64-setup.exe dist/latest.json
 ```
 
@@ -81,24 +81,24 @@ SSH-переменные (`GIT_SSH_COMMAND`) при этом задаются т
 
 **Как проверить, что всё сработало:**
 
-- Workflow хаба запустится через несколько секунд: https://github.com/afenix950/Sonora/actions
+- Workflow хаба запустится через несколько секунд: https://github.com/afenix950/Aurel/actions
 - Готовый манифест:
 
   ```
-  https://raw.githubusercontent.com/afenix950/Sonora/main/updates/<platform>/latest.json
+  https://raw.githubusercontent.com/afenix950/Aurel/main/updates/<platform>/latest.json
   ```
 
 ### Что важно для `pc` (Tauri)
 
 - **`latest.json` для Tauri собирает PC-CI** и кладёт в ту же ветку. Хаб записывает его на `main`, оставив в `notes` русский текст.
 - **`url` в `latest.json` должен вести в релиз хаба:**
-  `https://github.com/afenix950/Sonora/releases/download/pc-v<version>/<файл>`.
+  `https://github.com/afenix950/Aurel/releases/download/pc-v<version>/<файл>`.
   Файл с этим именем должен быть в той же ветке, иначе workflow остановится с ошибкой.
 - **`version` в `latest.json` должен совпадать с `release.json`.**
 - **Имена файлов — только `A-Z a-z 0-9 . _ -`.**
   Если `productName` содержит пробел, переименуйте установщик перед публикацией.
 - **Адрес обновлений в `tauri.conf.json`:**
-  `plugins.updater.endpoints = ["https://raw.githubusercontent.com/afenix950/Sonora/main/updates/pc/latest.json"]`.
+  `plugins.updater.endpoints = ["https://raw.githubusercontent.com/afenix950/Aurel/main/updates/pc/latest.json"]`.
 - **Кнопка «Скачать» на сайте** берёт `platforms["windows-x86_64"].url`.
   Удобнее всего, если это сам `…-setup.exe`; в Tauri v2 так и есть по умолчанию.
 
@@ -120,14 +120,14 @@ Git использует токен gh. Чтобы пушить стаб в `.gi
 **Windows (PowerShell):**
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/afenix950/Sonora/main/tools/push-incoming.ps1 -OutFile push-incoming.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/afenix950/Aurel/main/tools/push-incoming.ps1 -OutFile push-incoming.ps1
 powershell -ExecutionPolicy Bypass -File .\push-incoming.ps1 -Platform tizen -Version 2.1.0 -Notes "Что нового" -Files .\Sonora.wgt
 ```
 
 **bash** (нужен `jq`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/afenix950/Sonora/main/tools/push-incoming.sh -o push-incoming.sh
+curl -fsSL https://raw.githubusercontent.com/afenix950/Aurel/main/tools/push-incoming.sh -o push-incoming.sh
 bash push-incoming.sh tizen 2.1.0 "Что нового" ./Sonora.wgt
 ```
 
@@ -137,7 +137,7 @@ bash push-incoming.sh tizen 2.1.0 "Что нового" ./Sonora.wgt
 содержимое `incoming/<platform>`. Из терминала то же самое:
 
 ```powershell
-gh workflow run publish.yml --repo afenix950/Sonora -f platform=tizen
+gh workflow run publish.yml --repo afenix950/Aurel -f platform=tizen
 ```
 
 ---
@@ -148,7 +148,7 @@ gh workflow run publish.yml --repo afenix950/Sonora -f platform=tizen
 - [ ] На странице загрузок (`index.html`, массив `PLATFORMS`) есть карточка с этим `id`.
 - [ ] Deploy key добавлен на хаб (`--allow-write`), секрет `HUB_DEPLOY_KEY` — в репозиторий платформы.
 - [ ] Шаг «Publish to Aurel hub» стоит в CI платформы.
-- [ ] Приложение читает `https://raw.githubusercontent.com/afenix950/Sonora/main/updates/<id>/latest.json`,
+- [ ] Приложение читает `https://raw.githubusercontent.com/afenix950/Aurel/main/updates/<id>/latest.json`,
       а 404 считает «обновлений нет».
 - [ ] Первый релиз опубликован, workflow зелёный, карточка на сайте показывает версию.
 

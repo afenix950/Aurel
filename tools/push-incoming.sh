@@ -4,8 +4,8 @@
 #
 #   push-incoming.sh <platform> <version> <notes | @notes.md> <file>...
 #
-#   HUB_REMOTE  куда пушить (по умолчанию https://github.com/afenix950/Sonora.git;
-#               в CI по SSH-ключу: git@github.com:afenix950/Sonora.git)
+#   HUB_REMOTE  куда пушить (по умолчанию https://github.com/afenix950/Aurel.git;
+#               в CI по SSH-ключу: git@github.com:afenix950/Aurel.git)
 #   HUB_RAW     откуда взять стаб-триггер (по умолчанию raw main хаба)
 #
 # Нужны git, jq, curl. Файл latest.json среди <file> — готовый манифест (pc: Tauri), иначе хаб
@@ -18,8 +18,8 @@ if [ $# -lt 4 ]; then
   exit 2
 fi
 platform=$1; version=${2#v}; notes=$3; shift 3
-remote=${HUB_REMOTE:-https://github.com/afenix950/Sonora.git}
-raw=${HUB_RAW:-https://raw.githubusercontent.com/afenix950/Sonora/main}
+remote=${HUB_REMOTE:-https://github.com/afenix950/Aurel.git}
+raw=${HUB_RAW:-https://raw.githubusercontent.com/afenix950/Aurel/main}
 
 case "$notes" in @*) notes=$(cat -- "${notes#@}") ;; esac
 printf '%s' "$platform" | grep -Eq '^[a-z0-9]([a-z0-9-]*[a-z0-9])?$' || { echo "bad platform: $platform" >&2; exit 2; }
@@ -47,4 +47,4 @@ git -c user.name="${GIT_AUTHOR_NAME:-Aurel publisher}" \
     -c user.email="${GIT_AUTHOR_EMAIL:-afenix950@users.noreply.github.com}" \
     commit -q -m "release: $platform $version"
 git push -f -q "$remote" "HEAD:refs/heads/incoming/$platform"
-echo "Pushed incoming/$platform ($version). Workflow: https://github.com/afenix950/Sonora/actions"
+echo "Pushed incoming/$platform ($version). Workflow: https://github.com/afenix950/Aurel/actions"

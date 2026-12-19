@@ -3,7 +3,7 @@
 Этот документ — **контракт**. На него опираются CI всех платформ и сами приложения
 (их встроенное обновление). Менять его можно только так, чтобы старые клиенты продолжали работать.
 
-Хаб `afenix950/Sonora` — публичный репозиторий. В нём есть:
+Хаб `afenix950/Aurel` — публичный репозиторий. В нём есть:
 
 - **готовые сборки**: они лежат только в GitHub Releases, в git их нет;
 - **манифесты обновлений** `updates/<platform>/latest.json`;
@@ -44,7 +44,7 @@
 - **Файлы:** в релиз загружаются все файлы из корня ветки, кроме `release.json` и скрытых.
   - Если есть `latest.json`, он тоже загружается.
   - Загрузка идёт с `--clobber`: файл с тем же именем заменяется.
-- **Ссылка на файл:** `https://github.com/afenix950/Sonora/releases/download/<tag>/<file>`.
+- **Ссылка на файл:** `https://github.com/afenix950/Aurel/releases/download/<tag>/<file>`.
 
 ## 3. Манифесты
 
@@ -53,12 +53,12 @@
 **Приложения читают манифест по адресу**
 
 ```
-https://raw.githubusercontent.com/afenix950/Sonora/main/updates/<platform>/latest.json
+https://raw.githubusercontent.com/afenix950/Aurel/main/updates/<platform>/latest.json
 ```
 
-Например, ПК: `https://raw.githubusercontent.com/afenix950/Sonora/main/updates/pc/latest.json`.
+Например, ПК: `https://raw.githubusercontent.com/afenix950/Aurel/main/updates/pc/latest.json`.
 
-Тот же файл есть на Pages: `https://afenix950.github.io/Sonora/updates/<platform>/latest.json`.
+Тот же файл есть на Pages: `https://afenix950.github.io/Aurel/updates/<platform>/latest.json`.
 Его читает страница загрузок. Кэш raw — около 5 минут, кэш Pages — около 10 минут.
 
 Пока платформа ничего не публиковала, по этому адресу будет **404**. Клиент должен считать это
@@ -77,7 +77,7 @@ PC-CI сам кладёт готовый `latest.json` в ветку `incoming/p
   "platforms": {
     "windows-x86_64": {
       "signature": "<содержимое .sig>",
-      "url": "https://github.com/afenix950/Sonora/releases/download/pc-v2.3.0/Sonora_2.3.0_x64-setup.exe"
+      "url": "https://github.com/afenix950/Aurel/releases/download/pc-v2.3.0/Sonora_2.3.0_x64-setup.exe"
     }
   }
 }
@@ -102,7 +102,7 @@ PC-CI сам кладёт готовый `latest.json` в ветку `incoming/p
   "version": "2.1.0",
   "notes": "Что нового…",
   "pub_date": "2026-12-18T10:00:00Z",
-  "url": "https://github.com/afenix950/Sonora/releases/download/tizen-v2.1.0/Sonora.wgt",
+  "url": "https://github.com/afenix950/Aurel/releases/download/tizen-v2.1.0/Sonora.wgt",
   "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
   "size": 1234567,
   "file": "Sonora.wgt"
@@ -156,12 +156,12 @@ latest.json                     НЕОБЯЗАТЕЛЬНО: готовый ма�
 **Зачем нужен стаб.** Push-workflow GitHub берёт из того коммита, который запушен. В сиротской
 ветке нет `.github/workflows` с `main`, поэтому без стаба на push ничего не запустится.
 
-Стаб — 20 строк. Он вызывает `afenix950/Sonora/.github/workflows/publish.yml@main` через
+Стаб — 20 строк. Он вызывает `afenix950/Aurel/.github/workflows/publish.yml@main` через
 `workflow_call`. Вся логика остаётся на `main` и меняется в одном месте. Стаб берите из хаба,
 а не храните копию у себя:
 
 ```
-https://raw.githubusercontent.com/afenix950/Sonora/main/tools/incoming-workflow.yml
+https://raw.githubusercontent.com/afenix950/Aurel/main/tools/incoming-workflow.yml
 ```
 
 Готовые скрипты, которые собирают и пушат такой коммит:
@@ -225,8 +225,8 @@ workflow вручную:
 
 - **Источник:** ветка `main`, корень. В корне лежит `.nojekyll`, Jekyll не используется.
 - **Адреса:**
-  - `https://afenix950.github.io/Sonora/` — загрузки;
-  - `https://afenix950.github.io/Sonora/listen/?s=ym&id=…&al=…&t=…&a=…&c=…` — «Слушать в Aurel».
+  - `https://afenix950.github.io/Aurel/` — загрузки;
+  - `https://afenix950.github.io/Aurel/listen/?s=ym&id=…&al=…&t=…&a=…&c=…` — «Слушать в Aurel».
     На неё ведёт кнопка в Discord-статусе Aurel PC. Параметры описаны в самой странице.
 - **Как страница загрузок получает версии.** Карточка каждой платформы читает
   `updates/<platform>/latest.json` по относительному пути, то есть с того же сайта.

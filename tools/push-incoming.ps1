@@ -15,8 +15,8 @@ param(
   [Parameter(Mandatory = $true)][string]$Version,
   [string]$Notes = '',
   [Parameter(Mandatory = $true)][string[]]$Files,
-  [string]$Remote = 'https://github.com/afenix950/Sonora.git',
-  [string]$Raw = 'https://raw.githubusercontent.com/afenix950/Sonora/main'
+  [string]$Remote = 'https://github.com/afenix950/Aurel.git',
+  [string]$Raw = 'https://raw.githubusercontent.com/afenix950/Aurel/main'
 )
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -47,7 +47,7 @@ try {
   Invoke-Git -c user.name=Aurel-publisher -c user.email=afenix950@users.noreply.github.com `
     commit -q -m "release: $Platform $Version"
   Invoke-Git push -f -q $Remote "HEAD:refs/heads/incoming/$Platform"
-  Write-Host "Pushed incoming/$Platform ($Version). Workflow: https://github.com/afenix950/Sonora/actions"
+  Write-Host "Pushed incoming/$Platform ($Version). Workflow: https://github.com/afenix950/Aurel/actions"
 }
 finally {
   Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
