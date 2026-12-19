@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <title>Aurel — музыкальный плеер для всех экранов</title>
 <meta name="description" content="Музыкальный плеер Aurel для Windows, Samsung TV, Android TV, Android, iPhone и автомобиля. Приложение обновляется само.">
 <meta property="og:title" content="Aurel — скачать">
@@ -17,8 +18,8 @@
 <body>
 <!-- Страница загрузок Aurel. Версии берутся из updates/<platform>/latest.json этого же сайта.
      Автор: zyrvane · Сделано с помощью Claude AI -->
-<div class="wrap">
-  <header class="nav">
+<div class="bg" aria-hidden="true"><div class="bg-logo"></div></div>
+<header class="topbar"><div class="wrap nav">
     <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="30" height="30">Aurel</a>
     <nav class="nav-r" aria-label="Ссылки">
       <a class="link" href="https://github.com/zyrvane/Aurel/releases">
@@ -26,7 +27,8 @@
       <a class="link" href="https://github.com/zyrvane/Aurel">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a>
     </nav>
-  </header>
+</div></header>
+<div class="wrap">
 
   <main>
     <section class="hero" style="margin-top:0">
@@ -44,12 +46,12 @@
       <p class="small-print">Windows · Samsung TV · Android TV · Android · iPhone · Авто</p>
     </section>
 
-    <section id="platforms" class="narrow" aria-labelledby="platformsTitle">
+    <section id="platforms" aria-labelledby="platformsTitle">
       <div class="sec-head">
         <h2 id="platformsTitle">Платформы</h2>
-        <p class="row-sub">Всегда самая свежая версия.</p>
+        <p>Всегда самая свежая версия.</p>
       </div>
-      <div class="list" id="list"></div>
+      <div class="plats" id="list"></div>
       <noscript><p class="hint">Включите JavaScript, чтобы увидеть версии, или откройте <a href="https://github.com/zyrvane/Aurel/releases"><b>релизы на GitHub</b></a>.</p></noscript>
     </section>
 
@@ -79,12 +81,12 @@
 
   // Строки списка. id совпадает с updates/<id>/latest.json (см. docs/ARCHITECTURE.md).
   var PLATFORMS = [
-    { id: 'pc',         name: 'Windows',    sub: 'Компьютер · Windows 10 и 11',        icon: 'pc',    c: '#0a84ff' },
-    { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',                  icon: 'tv',    c: '#5e5ce6' },
-    { id: 'android-tv', name: 'Android TV', sub: 'Телевизоры и приставки',             icon: 'atv',   c: '#32ade6' },
-    { id: 'android',    name: 'Android',    sub: 'Смартфоны и планшеты',               icon: 'phone', c: '#30d158' },
-    { id: 'ios',        name: 'iPhone и iPad', sub: 'iOS · бесплатный Apple ID',       icon: 'ios',   c: '#8e8e93', page: 'ios/', action: 'Открыть' },
-    { id: 'car',        name: 'Авто',       sub: 'Android-магнитолы',                  icon: 'car',   c: '#ff9f0a' }
+    { id: 'pc',         name: 'Windows',    sub: 'Компьютер · Windows 10 и 11',        icon: 'pc',    c: '#0a84ff', c2: '#0040dd' },
+    { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',                  icon: 'tv',    c: '#5e5ce6', c2: '#3634a3' },
+    { id: 'android-tv', name: 'Android TV', sub: 'Телевизоры и приставки',             icon: 'atv',   c: '#32ade6', c2: '#0071a4' },
+    { id: 'android',    name: 'Android',    sub: 'Смартфоны и планшеты',               icon: 'phone', c: '#30d158', c2: '#248a3d' },
+    { id: 'ios',        name: 'iPhone и iPad', sub: 'iOS · бесплатный Apple ID',       icon: 'ios',   c: '#8e8e93', c2: '#48484a', page: 'ios/', action: 'Открыть' },
+    { id: 'car',        name: 'Авто',       sub: 'Android-магнитолы',                  icon: 'car',   c: '#ff9f0a', c2: '#c93400' }
   ];
 
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">';
@@ -142,19 +144,34 @@
 
   var list = document.getElementById('list');
 
+  var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>';
+  var GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+
+  // Карточка платформы: значок, бейджи, название, описание, заметки, дата и кнопка.
   function build(p) {
-    var row = el('div', 'row');
-    var tile = el('span', 'tile'); tile.innerHTML = ICONS[p.icon]; tile.style.setProperty('--c', p.c); tile.setAttribute('aria-hidden', 'true');
-    var main = el('div', 'row-main');
-    var title = el('div', 'row-title', p.name);
-    var ver = el('span', 'ver'); ver.hidden = true; title.appendChild(ver);
-    var meta = el('div', 'row-meta', p.sub);
-    var notes = el('div', 'row-notes'); notes.hidden = true;
-    main.appendChild(title); main.appendChild(meta); main.appendChild(notes);
+    var card = el('article', 'plat' + (p.id === mine ? ' mine' : ''));
+    card.style.setProperty('--c', p.c); card.style.setProperty('--c2', p.c2 || p.c);
+    var top = el('div', 'plat-top');
+    var tile = el('span', 'tile'); tile.innerHTML = ICONS[p.icon]; tile.setAttribute('aria-hidden', 'true');
+    var chips = el('div', 'chips');
+    var ver = el('span', 'chip'); ver.hidden = true; chips.appendChild(ver);
+    if (p.id === mine) chips.appendChild(el('span', 'chip you', 'Ваше устройство'));
+    top.appendChild(tile); top.appendChild(chips);
+    var notes = el('p', 'notes'); notes.hidden = true;
+    var foot = el('div', 'plat-foot');
+    var meta = el('div', 'meta'); meta.innerHTML = '<b>Загружаем…</b>';
     var btn = el('span', 'get off', '…');
-    row.appendChild(tile); row.appendChild(main); row.appendChild(btn);
-    list.appendChild(row);
-    return { row: row, ver: ver, meta: meta, notes: notes, btn: btn, p: p };
+    foot.appendChild(meta); foot.appendChild(btn);
+    card.appendChild(top); card.appendChild(el('h3', '', p.name)); card.appendChild(el('p', 'sub', p.sub));
+    card.appendChild(notes); card.appendChild(foot);
+    list.appendChild(card);
+    return { card: card, foot: foot, ver: ver, meta: meta, notes: notes, btn: btn, p: p };
+  }
+
+  function setMeta(c, top, bottom) {
+    c.meta.textContent = '';
+    c.meta.appendChild(el('b', '', top));
+    if (bottom) c.meta.appendChild(document.createTextNode(bottom));
   }
 
   function ready(c, m, url) {
@@ -163,20 +180,23 @@
     var note = (m.notes_i18n && m.notes_i18n.ru) || m.notes;
     note = typeof note === 'string' ? plain(note) : '';
     if (note) { c.notes.textContent = note; c.notes.hidden = false; }
-    c.meta.textContent = [p.sub, fmtDate(m.pub_date), fmtSize(m.size)].filter(Boolean).join(' · ');
-    c.meta.title = fileName(m, url);
-    var a = el('a', 'get', p.action || 'Скачать');
+    var file = fileName(m, url);
+    setMeta(c, fmtDate(m.pub_date) || 'Последняя версия', [file && file.split('.').pop().toUpperCase(), fmtSize(m.size)].filter(Boolean).join(' · '));
+    c.meta.title = file;
+    var a = el('a', 'get');
+    a.innerHTML = p.page ? GO : DL;
+    a.appendChild(document.createTextNode(p.action || 'Скачать'));
     a.href = p.page || url;   // iOS: сначала страница установки, .ipa — там
     a.rel = 'noopener';
     a.setAttribute('aria-label', (p.action || 'Скачать') + ' Aurel для ' + p.name + ', версия ' + version);
-    c.row.replaceChild(a, c.btn);
+    c.foot.replaceChild(a, c.btn);
     if (p.id === mine) hero(p, p.page || url, version);
   }
 
   function soon(c) {
     c.btn.textContent = 'Скоро';
     c.btn.setAttribute('aria-disabled', 'true');
-    c.meta.textContent = c.p.sub + ' · готовим первый релиз';
+    setMeta(c, 'Готовим первый релиз', '');
   }
 
   function hero(p, url, version) {
