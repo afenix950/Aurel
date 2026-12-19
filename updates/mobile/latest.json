@@ -1,0 +1,16 @@
+{
+  "version": "3.0.0",
+  "notes": "- Aurel теперь отдельное приложение со своим адресом обновлений. Установите его один раз с сайта zyrvane.github.io/Aurel, прежнюю версию можно удалить.\n- Настройки и вход в Яндекс Музыку задаются заново.",
+  "pub_date": "2026-12-19T21:17:08Z",
+  "url": "https://github.com/zyrvane/Aurel/releases/download/mobile-v3.0.0/Aurel-Mobile-3.0.0.apk",
+  "sha256": "7d9c67dc564da0fcf4172a693dd0b3821967c80e029bff886c3e0e01dc19fbfa",
+  "size": 3717583,
+  "file": "Aurel-Mobile-3.0.0.apk",
+  "versionCode": 30,
+  "minSdk": 24,
+  "notes_i18n": {
+    "uz": "- Aurel endi alohida ilova va yangilanishlari oʻz manzilidan keladi. Uni zyrvane.github.io/Aurel saytidan bir marta oʻrnating, oldingi versiyani oʻchirish mumkin.\n- Sozlamalar va Yandex Musiqa’ga kirish qaytadan qilinadi.",
+    "ru": "- Aurel теперь отдельное приложение со своим адресом обновлений. Установите его один раз с сайта zyrvane.github.io/Aurel, прежнюю версию можно удалить.\n- Настройки и вход в Яндекс Музыку задаются заново.",
+    "en": "- Aurel is now a separate app with its own update channel. Install it once from zyrvane.github.io/Aurel; the previous version can be removed.\n- Settings and the Yandex Music sign-in are set up again."
+  }
+}
