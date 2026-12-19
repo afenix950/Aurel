@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <title>Aurel — музыкальный плеер для всех экранов</title>
-<meta name="description" content="Музыкальный плеер Aurel для Windows, Samsung TV, Android TV, Android, iPhone и автомобиля. Приложение обновляется само.">
+<meta name="description" content="Музыкальный плеер Aurel для Windows, Android, Android TV и автомобиля. Приложение обновляется само.">
 <meta property="og:title" content="Aurel — скачать">
 <meta property="og:description" content="Музыкальный плеер для компьютера, телевизора, телефона и машины.">
 <meta name="author" content="Фахриддинов Анвархон">
@@ -44,7 +44,7 @@
         </a>
         <a class="btn" id="heroAlt" href="#platforms" hidden data-i="other">Другие платформы</a>
       </div>
-      <p class="small-print" data-i="small">Windows · Samsung TV · Android TV · Android · iPhone · Авто</p>
+      <p class="small-print" data-i="small">Windows · Android · Android TV · Авто · исходный код для iPhone и Samsung TV</p>
     </section>
 
     <section id="platforms" aria-labelledby="platformsTitle">
@@ -85,7 +85,7 @@
   var T = {
     ru: { releases: 'Релизы', eyebrow: 'Музыкальный плеер', h1a: 'Ваша музыка', h1b: 'на\u00a0каждом экране',
       lead: 'Aurel играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.',
-      pick: 'Выбрать платформу', other: 'Другие платформы', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Авто',
+      pick: 'Выбрать платформу', other: 'Другие платформы', small: 'Windows · Android · Android TV · Авто · исходный код для iPhone и Samsung TV',
       plats: 'Платформы', fresh: 'Всегда самая свежая версия.', how: 'Как это работает',
       s1: 'Скачайте', s1t: 'Выберите своё устройство и загрузите последнюю версию.',
       s2: 'Установите', s2t: 'Поставьте Aurel на компьютер, телевизор, телефон или магнитолу.',
@@ -97,7 +97,7 @@
       android: ['Android', 'Смартфоны и планшеты'], ios: ['iPhone и iPad', 'iOS · бесплатный Apple ID'], car: ['Авто', 'Android-магнитолы'] },
     uz: { releases: 'Relizlar', eyebrow: 'Musiqa pleyeri', h1a: 'Musiqangiz', h1b: 'har\u00a0bir ekranda',
       lead: 'Aurel kompyuter, televizor, telefon va mashinada ishlaydi. Bir marta yuklab oling — keyin ilova o‘zi yangilanadi.',
-      pick: 'Platformani tanlash', other: 'Boshqa platformalar', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Avto',
+      pick: 'Platformani tanlash', other: 'Boshqa platformalar', small: 'Windows · Android · Android TV · Avto · iPhone va Samsung TV uchun manba kodi',
       plats: 'Platformalar', fresh: 'Har doim eng so‘nggi versiya.', how: 'Qanday ishlaydi',
       s1: 'Yuklab oling', s1t: 'Qurilmangizni tanlang va so‘nggi versiyani yuklab oling.',
       s2: 'O‘rnating', s2t: 'Aurel’ni kompyuter, televizor, telefon yoki magnitolaga o‘rnating.',
@@ -109,7 +109,7 @@
       android: ['Android', 'Smartfon va planshetlar'], ios: ['iPhone va iPad', 'iOS · bepul Apple ID'], car: ['Avto', 'Android magnitolalar'] },
     en: { releases: 'Releases', eyebrow: 'Music player', h1a: 'Your music', h1b: 'on\u00a0every screen',
       lead: 'Aurel plays on your computer, TV, phone and in the car. Download it once — the app keeps itself up to date.',
-      pick: 'Choose a platform', other: 'Other platforms', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Car',
+      pick: 'Choose a platform', other: 'Other platforms', small: 'Windows · Android · Android TV · Car · source code for iPhone and Samsung TV',
       plats: 'Platforms', fresh: 'Always the latest version.', how: 'How it works',
       s1: 'Download', s1t: 'Pick your device and get the latest version.',
       s2: 'Install', s2t: 'Put Aurel on your computer, TV, phone or car head unit.',
@@ -130,11 +130,11 @@
 
   var PLATFORMS = [
     { id: 'pc',         name: 'Windows',    sub: 'Компьютер · Windows 10 и 11',        icon: 'pc',    c: '#0a84ff', c2: '#0040dd' },
-    { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',                  icon: 'tv',    c: '#5e5ce6', c2: '#3634a3', src: true },
-    { id: 'android-tv', name: 'Android TV', sub: 'Телевизоры и приставки',             icon: 'atv',   c: '#32ade6', c2: '#0071a4' },
     { id: 'android',    name: 'Android',    sub: 'Смартфоны и планшеты',               icon: 'phone', c: '#30d158', c2: '#248a3d' },
-    { id: 'ios',        name: 'iPhone и iPad', sub: 'iOS · бесплатный Apple ID',       icon: 'ios',   c: '#8e8e93', c2: '#48484a', src: true },
-    { id: 'car',        name: 'Авто',       sub: 'Android-магнитолы',                  icon: 'car',   c: '#ff9f0a', c2: '#c93400' }
+    { id: 'android-tv', name: 'Android TV', sub: 'Телевизоры и приставки',             icon: 'atv',   c: '#32ade6', c2: '#0071a4' },
+    { id: 'car',        name: 'Авто',       sub: 'Android-магнитолы',                  icon: 'car',   c: '#ff9f0a', c2: '#c93400' },
+    { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',                  icon: 'tv',    c: '#5e5ce6', c2: '#3634a3', src: true },
+    { id: 'ios',        name: 'iPhone и iPad', sub: 'iOS · бесплатный Apple ID',       icon: 'ios',   c: '#8e8e93', c2: '#48484a', src: true }
   ];
 
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">';
