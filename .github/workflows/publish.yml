@@ -1,4 +1,4 @@
-# Sonora hub — публикация релиза платформы из ветки incoming/<platform>.
+# Aurel hub — публикация релиза платформы из ветки incoming/<platform>.
 # Контракт: docs/ARCHITECTURE.md
 # Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI
 #
@@ -174,7 +174,7 @@ jobs:
           if [ "$PLATFORM" = pc ] && [ "$pre" = false ]; then latest=true; else latest=false; fi
 
           {
-            echo "tag=$tag"; echo "version=$version"; echo "title=Sonora $name $version"
+            echo "tag=$tag"; echo "version=$version"; echo "title=Aurel $name $version"
             echo "prerelease=$pre"; echo "latest=$latest"; echo "source=$source"
           } >> "$GITHUB_OUTPUT"
           echo "Релиз $tag · файлы: ${assets[*]} · манифест: $source"
@@ -230,7 +230,7 @@ jobs:
             else
               cp "$RUNNER_TEMP/latest.json" "$manifest"
             fi
-            [ -f updates/HISTORY.md ] || printf '# История обновлений Sonora\n\n' > updates/HISTORY.md
+            [ -f updates/HISTORY.md ] || printf '# История обновлений Aurel\n\n' > updates/HISTORY.md
             if ! grep -qF "[$TAG]" updates/HISTORY.md; then
               printf -- '- %s · **%s** %s · [%s](%s)\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" \
                 "$PLATFORM" "$VERSION" "$TAG" "$rel_url" >> updates/HISTORY.md
@@ -248,7 +248,7 @@ jobs:
             sleep $((attempt * 5))
           done
           {
-            echo "### Sonora · $TAG"
+            echo "### Aurel · $TAG"
             echo "- Релиз: $rel_url"
             echo "- Манифест: https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/$manifest"
             echo '```json'; cat "$manifest"; echo '```'

@@ -1,8 +1,8 @@
 {
-  "name": "Sonora",
+  "name": "Aurel",
   "identifier": "io.github.afenix950.sonora",
   "subtitle": "Фахриддинов Анвархон",
-  "description": "Sonora — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.",
+  "description": "Aurel — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.",
   "iconURL": "https://afenix950.github.io/Sonora/ios/icon.png",
   "website": "https://afenix950.github.io/Sonora/ios/",
   "tintColor": "#FA2D48",
@@ -11,11 +11,11 @@
   ],
   "apps": [
     {
-      "name": "Sonora",
+      "name": "Aurel",
       "bundleIdentifier": "uz.sonora.ios",
       "developerName": "Фахриддинов Анвархон",
       "subtitle": "iPhone · iPad",
-      "localizedDescription": "Sonora — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.",
+      "localizedDescription": "Aurel — музыкальный плеер для iPhone и iPad: свои файлы и Яндекс Музыка. Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI.",
       "iconURL": "https://afenix950.github.io/Sonora/ios/icon.png",
       "tintColor": "#FA2D48",
       "category": "entertainment",
@@ -25,7 +25,7 @@
           "version": "2.5.0",
           "buildVersion": "9",
           "date": "2026-12-18T04:37:05Z",
-          "localizedDescription": "Новый раздел «Будильник (ТВ)»: будильники Sonora на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Sonora 2.3.0 или новее.",
+          "localizedDescription": "Новый раздел «Будильник (ТВ)»: будильники Aurel на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Aurel 2.3.0 или новее.",
           "downloadURL": "https://github.com/afenix950/Sonora/releases/download/ios-v2.5.0/Sonora-iOS-2.5.0.ipa",
           "size": 978157,
           "minOSVersion": "17.0"
@@ -37,7 +37,7 @@
       },
       "version": "2.5.0",
       "versionDate": "2026-12-18",
-      "versionDescription": "Новый раздел «Будильник (ТВ)»: будильники Sonora на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Sonora 2.3.0 или новее.",
+      "versionDescription": "Новый раздел «Будильник (ТВ)»: будильники Aurel на телевизоре Samsung настраиваются с iPhone и iPad — время, дни недели, музыка с телевизора («Мне нравится», плейлисты, «Моя волна», USB), громкость ТВ, плавное нарастание, сколько звонить и «Испытать сейчас». Телевизор находится в сети Wi‑Fi сам или по IP-адресу. На ТВ нужна Aurel 2.3.0 или новее.",
       "downloadURL": "https://github.com/afenix950/Sonora/releases/download/ios-v2.5.0/Sonora-iOS-2.5.0.ipa",
       "size": 978157
     }

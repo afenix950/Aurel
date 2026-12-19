@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sonora hub · отправить сборку в incoming/<platform> (сиротская ветка, один коммит, force-push).
+# Aurel hub · отправить сборку в incoming/<platform> (сиротская ветка, один коммит, force-push).
 # Дальше всё делает workflow хаба: релиз <platform>-v<version> + updates/<platform>/latest.json.
 #
 #   push-incoming.sh <platform> <version> <notes | @notes.md> <file>...
@@ -43,7 +43,7 @@ jq -n --arg p "$platform" --arg v "$version" --arg n "$notes" \
 cd "$work"
 git init -q
 git -c core.autocrlf=false add -A
-git -c user.name="${GIT_AUTHOR_NAME:-Sonora publisher}" \
+git -c user.name="${GIT_AUTHOR_NAME:-Aurel publisher}" \
     -c user.email="${GIT_AUTHOR_EMAIL:-afenix950@users.noreply.github.com}" \
     commit -q -m "release: $platform $version"
 git push -f -q "$remote" "HEAD:refs/heads/incoming/$platform"

@@ -1,4 +1,4 @@
-# Sonora hub · стаб-триггер для веток incoming/<platform>.
+# Aurel hub · стаб-триггер для веток incoming/<platform>.
 # Кладётся в каждый коммит incoming/<platform> как .github/workflows/publish.yml — без изменений.
 # Источник: https://raw.githubusercontent.com/afenix950/Sonora/main/tools/incoming-workflow.yml
 #

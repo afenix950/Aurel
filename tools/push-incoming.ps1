@@ -1,10 +1,10 @@
 <#
-  Sonora hub · отправить сборку в incoming/<platform> с компьютера, где выполнен `gh auth login`
+  Aurel hub · отправить сборку в incoming/<platform> с компьютера, где выполнен `gh auth login`
   (git берёт токен gh; нужен scope workflow — `gh auth refresh -s workflow`).
   Дальше всё делает workflow хаба: релиз <platform>-v<version> + updates/<platform>/latest.json.
 
   powershell -ExecutionPolicy Bypass -File .\push-incoming.ps1 -Platform tizen -Version 2.1.0 `
-      -Notes "Что нового" -Files .\Sonora.wgt
+      -Notes "Что нового" -Files .\Aurel.wgt
 
   -Files: один или несколько файлов. latest.json среди них — готовый манифест (pc: Tauri),
   иначе хаб сгенерирует свой по первому файлу. Имена файлов: только A-Z a-z 0-9 . _ -

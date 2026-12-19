@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
-<title>Sonora — слушать</title>
-<meta property="og:title" content="Слушать в Sonora">
-<meta property="og:description" content="Музыкальный плеер Sonora для ПК и Samsung TV">
+<title>Aurel — слушать</title>
+<meta property="og:title" content="Слушать в Aurel">
+<meta property="og:description" content="Музыкальный плеер Aurel для ПК и Samsung TV">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/sonora.css">
 <style>
-  /* Страница «Слушать в Sonora»: открывается по кнопке из статуса Discord.
+  /* Страница «Слушать в Aurel»: открывается по кнопке из статуса Discord.
      Все данные — из адреса (?s=ym&id=…&al=…&t=…&a=…&c=…), сервер не нужен (GitHub Pages и т. п.).
      Фон — размытая обложка, как в Apple Music; без анимаций, чтобы страница не грузила устройство. */
   body { display: grid; place-items: center; padding: 28px 18px; }
@@ -54,7 +54,7 @@
 
 <main class="card">
   <div class="top">
-    <div class="brand"><img src="../assets/icon.svg" alt="" width="26" height="26">Sonora</div>
+    <div class="brand"><img src="../assets/icon.svg" alt="" width="26" height="26"><span class="wordmark" role="img" aria-label="Aurel"></span></div>
     <div class="seg lang" role="group" aria-label="Язык">
       <button data-lang="ru">RU</button><button data-lang="uz">UZ</button>
     </div>
@@ -83,19 +83,19 @@
 <script>
 (function () {
   'use strict';
-  // ── Настройки страницы (заполняет автор Sonora) ──
+  // ── Настройки страницы (заполняет автор Aurel) ──
   var CONFIG = {
-    downloadUrl: 'https://afenix950.github.io/Sonora/',      // где скачать Sonora PC; пусто — кнопки нет
-    deepLink: false,      // true, когда Sonora PC/TV научится открывать ссылки sonorapc://
+    downloadUrl: 'https://afenix950.github.io/Sonora/',      // где скачать Aurel PC; пусто — кнопки нет
+    deepLink: false,      // true, когда Aurel PC/TV научится открывать ссылки sonorapc://
   };
 
   var T = {
-    ru: { kicker: 'Сейчас слушают в Sonora', ym: 'Слушать в Яндекс Музыке', yt: 'Смотреть на YouTube',
-          findYm: 'Яндекс Музыка', findYt: 'YouTube', find: 'Найти песню', download: 'Скачать Sonora PC',
-          openApp: 'Открыть в Sonora', foot: 'Sonora — плеер для ПК и Samsung TV', empty: 'Песня не указана', unknown: 'Неизвестный исполнитель' },
-    uz: { kicker: 'Hozir Sonora’da tinglanmoqda', ym: 'Yandex Musiqa’da tinglash', yt: 'YouTube’da ko‘rish',
-          findYm: 'Yandex Musiqa', findYt: 'YouTube', find: 'Qo‘shiqni topish', download: 'Sonora PC’ni yuklab olish',
-          openApp: 'Sonora’da ochish', foot: 'Sonora — kompyuter va Samsung TV uchun pleer', empty: 'Qo‘shiq ko‘rsatilmagan', unknown: 'Noma’lum ijrochi' }
+    ru: { kicker: 'Сейчас слушают в Aurel', ym: 'Слушать в Яндекс Музыке', yt: 'Смотреть на YouTube',
+          findYm: 'Яндекс Музыка', findYt: 'YouTube', find: 'Найти песню', download: 'Скачать Aurel PC',
+          openApp: 'Открыть в Aurel', foot: 'Aurel — плеер для ПК и Samsung TV', empty: 'Песня не указана', unknown: 'Неизвестный исполнитель' },
+    uz: { kicker: 'Hozir Aurel’da tinglanmoqda', ym: 'Yandex Musiqa’da tinglash', yt: 'YouTube’da ko‘rish',
+          findYm: 'Yandex Musiqa', findYt: 'YouTube', find: 'Qo‘shiqni topish', download: 'Aurel PC’ni yuklab olish',
+          openApp: 'Aurel’da ochish', foot: 'Aurel — kompyuter va Samsung TV uchun pleer', empty: 'Qo‘shiq ko‘rsatilmagan', unknown: 'Noma’lum ijrochi' }
   };
 
   var q = new URLSearchParams(location.search);
@@ -138,7 +138,7 @@
     $('kicker').textContent = t.kicker;
     $('title').textContent = title || t.empty;
     $('artist').textContent = artist || (title ? t.unknown : '');
-    document.title = title ? title + (artist ? ' — ' + artist : '') + ' · Sonora' : 'Sonora';
+    document.title = title ? title + (artist ? ' — ' + artist : '') + ' · Aurel' : 'Aurel';
     // главная кнопка: сам трек; иначе поиск
     if (links.ym) setBtn($('main'), ICON.play, t.ym, links.ym);
     else if (links.yt) setBtn($('main'), ICON.play, t.yt, links.yt);

@@ -77,7 +77,8 @@ img, svg { display: block; }
   -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 600 19px/1 var(--display); letter-spacing: -.01em; }
-.brand img { width: 30px; height: 30px; filter: drop-shadow(0 4px 10px rgba(250, 45, 72, .45)); }
+.brand img { width: 30px; height: 30px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+.wordmark { display: inline-block; height: .95em; aspect-ratio: 3142 / 662; background: currentColor; -webkit-mask: url(wordmark.svg) center / contain no-repeat; mask: url(wordmark.svg) center / contain no-repeat; }
 .nav-r { display: flex; align-items: center; gap: 6px; }
 .link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
   font-size: 14px; font-weight: 500; color: var(--text-2); transition: color .15s, background .15s; }

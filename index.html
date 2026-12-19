@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
-<title>Sonora — музыкальный плеер для всех экранов</title>
-<meta name="description" content="Музыкальный плеер Sonora для Windows, Samsung TV, Android TV, Android, iPhone и автомобиля. Приложение обновляется само.">
-<meta property="og:title" content="Sonora — скачать">
+<title>Aurel — музыкальный плеер для всех экранов</title>
+<meta name="description" content="Музыкальный плеер Aurel для Windows, Samsung TV, Android TV, Android, iPhone и автомобиля. Приложение обновляется само.">
+<meta property="og:title" content="Aurel — скачать">
 <meta property="og:description" content="Музыкальный плеер для компьютера, телевизора, телефона и машины.">
 <meta name="author" content="Фахриддинов Анвархон">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -16,11 +16,11 @@
 <link rel="stylesheet" href="assets/sonora.css">
 </head>
 <body>
-<!-- Страница загрузок Sonora. Версии берутся из updates/<platform>/latest.json этого же сайта.
+<!-- Страница загрузок Aurel. Версии берутся из updates/<platform>/latest.json этого же сайта.
      Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI -->
 <div class="bg" aria-hidden="true"><div class="bg-logo"></div></div>
 <header class="topbar"><div class="wrap nav">
-    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="30" height="30">Sonora</a>
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="30" height="30"><span class="wordmark" role="img" aria-label="Aurel"></span></a>
     <nav class="nav-r" aria-label="Ссылки">
       <div class="seg langs" role="group" aria-label="Язык"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
       <a class="link" href="https://github.com/afenix950/Sonora/releases">
@@ -36,7 +36,7 @@
       <img class="app-icon" src="assets/icon.svg" alt="" width="112" height="112">
       <p class="eyebrow" data-i="eyebrow">Музыкальный плеер</p>
       <h1><span data-i="h1a">Ваша музыка</span> <span class="grad" data-i="h1b">на&nbsp;каждом экране</span></h1>
-      <p class="lead" data-i="lead">Sonora играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.</p>
+      <p class="lead" data-i="lead">Aurel играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.</p>
       <div class="cta">
         <a class="btn primary" id="heroMain" href="#platforms">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
@@ -60,7 +60,7 @@
       <h2 id="howTitle" data-i="how">Как это работает</h2>
       <div class="trio">
         <div class="panel"><span class="num">1</span><h3 data-i="s1">Скачайте</h3><p data-i="s1t">Выберите своё устройство и загрузите последнюю версию.</p></div>
-        <div class="panel"><span class="num">2</span><h3 data-i="s2">Установите</h3><p data-i="s2t">Поставьте Sonora на компьютер, телевизор, телефон или магнитолу.</p></div>
+        <div class="panel"><span class="num">2</span><h3 data-i="s2">Установите</h3><p data-i="s2t">Поставьте Aurel на компьютер, телевизор, телефон или магнитолу.</p></div>
         <div class="panel"><span class="num">3</span><h3 data-i="s3">Слушайте</h3><p data-i="s3t">Новые версии приходят сами, без повторной загрузки.</p></div>
       </div>
     </section>
@@ -84,11 +84,11 @@
   // Тексты страницы на трёх языках. Выбор хранится в sonora-lang — общий со страницей iPhone.
   var T = {
     ru: { releases: 'Релизы', eyebrow: 'Музыкальный плеер', h1a: 'Ваша музыка', h1b: 'на\u00a0каждом экране',
-      lead: 'Sonora играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.',
+      lead: 'Aurel играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.',
       pick: 'Выбрать платформу', other: 'Другие платформы', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Авто',
       plats: 'Платформы', fresh: 'Всегда самая свежая версия.', how: 'Как это работает',
       s1: 'Скачайте', s1t: 'Выберите своё устройство и загрузите последнюю версию.',
-      s2: 'Установите', s2t: 'Поставьте Sonora на компьютер, телевизор, телефон или магнитолу.',
+      s2: 'Установите', s2t: 'Поставьте Aurel на компьютер, телевизор, телефон или магнитолу.',
       s3: 'Слушайте', s3t: 'Новые версии приходят сами, без повторной загрузки.',
       rights: '© 2026 Фахриддинов Анвархон. Все права защищены.', history: 'История обновлений', allrel: 'Все релизы',
       dl: 'Скачать', open: 'Открыть', soon: 'Скоро', loading: 'Загружаем…', first: 'Готовим первый релиз', latest: 'Последняя версия',
@@ -96,11 +96,11 @@
       pc: ['Windows', 'Компьютер · Windows 10 и 11'], tizen: ['Samsung TV', 'Smart TV на Tizen'], 'android-tv': ['Android TV', 'Телевизоры и приставки'],
       android: ['Android', 'Смартфоны и планшеты'], ios: ['iPhone и iPad', 'iOS · бесплатный Apple ID'], car: ['Авто', 'Android-магнитолы'] },
     uz: { releases: 'Relizlar', eyebrow: 'Musiqa pleyeri', h1a: 'Musiqangiz', h1b: 'har\u00a0bir ekranda',
-      lead: 'Sonora kompyuter, televizor, telefon va mashinada ishlaydi. Bir marta yuklab oling — keyin ilova o‘zi yangilanadi.',
+      lead: 'Aurel kompyuter, televizor, telefon va mashinada ishlaydi. Bir marta yuklab oling — keyin ilova o‘zi yangilanadi.',
       pick: 'Platformani tanlash', other: 'Boshqa platformalar', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Avto',
       plats: 'Platformalar', fresh: 'Har doim eng so‘nggi versiya.', how: 'Qanday ishlaydi',
       s1: 'Yuklab oling', s1t: 'Qurilmangizni tanlang va so‘nggi versiyani yuklab oling.',
-      s2: 'O‘rnating', s2t: 'Sonora’ni kompyuter, televizor, telefon yoki magnitolaga o‘rnating.',
+      s2: 'O‘rnating', s2t: 'Aurel’ni kompyuter, televizor, telefon yoki magnitolaga o‘rnating.',
       s3: 'Tinglang', s3t: 'Yangi versiyalar o‘zi keladi, qayta yuklab olish shart emas.',
       rights: '© 2026 Fahriddinov Anvarxon. Barcha huquqlar himoyalangan.', history: 'Yangilanishlar tarixi', allrel: 'Barcha relizlar',
       dl: 'Yuklab olish', open: 'Ochish', soon: 'Tez orada', loading: 'Yuklanmoqda…', first: 'Birinchi reliz tayyorlanmoqda', latest: 'So‘nggi versiya',
@@ -108,11 +108,11 @@
       pc: ['Windows', 'Kompyuter · Windows 10 va 11'], tizen: ['Samsung TV', 'Tizen’dagi Smart TV'], 'android-tv': ['Android TV', 'Televizorlar va pristavkalar'],
       android: ['Android', 'Smartfon va planshetlar'], ios: ['iPhone va iPad', 'iOS · bepul Apple ID'], car: ['Avto', 'Android magnitolalar'] },
     en: { releases: 'Releases', eyebrow: 'Music player', h1a: 'Your music', h1b: 'on\u00a0every screen',
-      lead: 'Sonora plays on your computer, TV, phone and in the car. Download it once — the app keeps itself up to date.',
+      lead: 'Aurel plays on your computer, TV, phone and in the car. Download it once — the app keeps itself up to date.',
       pick: 'Choose a platform', other: 'Other platforms', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Car',
       plats: 'Platforms', fresh: 'Always the latest version.', how: 'How it works',
       s1: 'Download', s1t: 'Pick your device and get the latest version.',
-      s2: 'Install', s2t: 'Put Sonora on your computer, TV, phone or car head unit.',
+      s2: 'Install', s2t: 'Put Aurel on your computer, TV, phone or car head unit.',
       s3: 'Listen', s3t: 'New versions arrive on their own, no re-download needed.',
       rights: '© 2026 Fakhriddinov Anvarkhon. All rights reserved.', history: 'Update history', allrel: 'All releases',
       dl: 'Download', open: 'Open', soon: 'Soon', loading: 'Loading…', first: 'First release coming soon', latest: 'Latest version',
@@ -226,7 +226,7 @@
       a.appendChild(document.createTextNode(label));
       a.href = p.page || url;   // iOS: сначала страница установки, .ipa — там
       a.rel = 'noopener';
-      a.setAttribute('aria-label', label + ' Sonora — ' + tx[0] + ', v' + version);
+      a.setAttribute('aria-label', label + ' Aurel — ' + tx[0] + ', v' + version);
       foot.appendChild(a);
       if (p.id === mine) hero(p, p.page || url, version);
     } else {
