@@ -22,8 +22,9 @@
 <header class="topbar"><div class="wrap nav">
     <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="30" height="30">Sonora</a>
     <nav class="nav-r" aria-label="Ссылки">
+      <div class="seg langs" role="group" aria-label="Язык"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
       <a class="link" href="https://github.com/afenix950/Sonora/releases">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Релизы</span></a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-i="releases">Релизы</span></a>
       <a class="link" href="https://github.com/afenix950/Sonora">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a>
     </nav>
@@ -33,44 +34,44 @@
   <main>
     <section class="hero" style="margin-top:0">
       <img class="app-icon" src="assets/icon.svg" alt="" width="112" height="112">
-      <p class="eyebrow">Музыкальный плеер</p>
-      <h1>Ваша музыка <span class="grad">на&nbsp;каждом экране</span></h1>
-      <p class="lead">Sonora играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.</p>
+      <p class="eyebrow" data-i="eyebrow">Музыкальный плеер</p>
+      <h1><span data-i="h1a">Ваша музыка</span> <span class="grad" data-i="h1b">на&nbsp;каждом экране</span></h1>
+      <p class="lead" data-i="lead">Sonora играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.</p>
       <div class="cta">
         <a class="btn primary" id="heroMain" href="#platforms">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
           <span id="heroText">Выбрать платформу</span><span class="v" id="heroVer" hidden></span>
         </a>
-        <a class="btn" id="heroAlt" href="#platforms" hidden>Другие платформы</a>
+        <a class="btn" id="heroAlt" href="#platforms" hidden data-i="other">Другие платформы</a>
       </div>
-      <p class="small-print">Windows · Samsung TV · Android TV · Android · iPhone · Авто</p>
+      <p class="small-print" data-i="small">Windows · Samsung TV · Android TV · Android · iPhone · Авто</p>
     </section>
 
     <section id="platforms" aria-labelledby="platformsTitle">
       <div class="sec-head">
-        <h2 id="platformsTitle">Платформы</h2>
-        <p>Всегда самая свежая версия.</p>
+        <h2 id="platformsTitle" data-i="plats">Платформы</h2>
+        <p data-i="fresh">Всегда самая свежая версия.</p>
       </div>
       <div class="plats" id="list"></div>
       <noscript><p class="hint">Включите JavaScript, чтобы увидеть версии, или откройте <a href="https://github.com/afenix950/Sonora/releases"><b>релизы на GitHub</b></a>.</p></noscript>
     </section>
 
     <section class="narrow" aria-labelledby="howTitle">
-      <h2 id="howTitle">Как это работает</h2>
+      <h2 id="howTitle" data-i="how">Как это работает</h2>
       <div class="trio">
-        <div class="panel"><span class="num">1</span><h3>Скачайте</h3><p>Выберите своё устройство и загрузите последнюю версию.</p></div>
-        <div class="panel"><span class="num">2</span><h3>Установите</h3><p>Поставьте Sonora на компьютер, телевизор, телефон или магнитолу.</p></div>
-        <div class="panel"><span class="num">3</span><h3>Слушайте</h3><p>Новые версии приходят сами, без повторной загрузки.</p></div>
+        <div class="panel"><span class="num">1</span><h3 data-i="s1">Скачайте</h3><p data-i="s1t">Выберите своё устройство и загрузите последнюю версию.</p></div>
+        <div class="panel"><span class="num">2</span><h3 data-i="s2">Установите</h3><p data-i="s2t">Поставьте Sonora на компьютер, телевизор, телефон или магнитолу.</p></div>
+        <div class="panel"><span class="num">3</span><h3 data-i="s3">Слушайте</h3><p data-i="s3t">Новые версии приходят сами, без повторной загрузки.</p></div>
       </div>
     </section>
   </main>
 
   <footer>
     <div>Автор: Фахриддинов Анвархон · Сделано с помощью Claude AI
-      <small>© 2026 Фахриддинов Анвархон. Все права защищены.</small></div>
+      <small data-i="rights">© 2026 Фахриддинов Анвархон. Все права защищены.</small></div>
     <div class="foot-links">
-      <a class="link" href="https://github.com/afenix950/Sonora/blob/main/updates/HISTORY.md">История обновлений</a>
-      <a class="link" href="https://github.com/afenix950/Sonora/releases">Все релизы</a>
+      <a class="link" href="https://github.com/afenix950/Sonora/blob/main/updates/HISTORY.md" data-i="history">История обновлений</a>
+      <a class="link" href="https://github.com/afenix950/Sonora/releases" data-i="allrel">Все релизы</a>
     </div>
   </footer>
 </div>
@@ -80,6 +81,53 @@
   'use strict';
 
   // Строки списка. id совпадает с updates/<id>/latest.json (см. docs/ARCHITECTURE.md).
+  // Тексты страницы на трёх языках. Выбор хранится в sonora-lang — общий со страницей iPhone.
+  var T = {
+    ru: { releases: 'Релизы', eyebrow: 'Музыкальный плеер', h1a: 'Ваша музыка', h1b: 'на\u00a0каждом экране',
+      lead: 'Sonora играет на компьютере, телевизоре, телефоне и в машине. Скачайте один раз — дальше приложение обновляется само.',
+      pick: 'Выбрать платформу', other: 'Другие платформы', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Авто',
+      plats: 'Платформы', fresh: 'Всегда самая свежая версия.', how: 'Как это работает',
+      s1: 'Скачайте', s1t: 'Выберите своё устройство и загрузите последнюю версию.',
+      s2: 'Установите', s2t: 'Поставьте Sonora на компьютер, телевизор, телефон или магнитолу.',
+      s3: 'Слушайте', s3t: 'Новые версии приходят сами, без повторной загрузки.',
+      rights: '© 2026 Фахриддинов Анвархон. Все права защищены.', history: 'История обновлений', allrel: 'Все релизы',
+      dl: 'Скачать', open: 'Открыть', soon: 'Скоро', loading: 'Загружаем…', first: 'Готовим первый релиз', latest: 'Последняя версия',
+      you: 'Ваше устройство', dlFor: 'Скачать для ', instOn: 'Установить на ', locale: 'ru-RU', kb: 'КБ', mb: 'МБ',
+      pc: ['Windows', 'Компьютер · Windows 10 и 11'], tizen: ['Samsung TV', 'Smart TV на Tizen'], 'android-tv': ['Android TV', 'Телевизоры и приставки'],
+      android: ['Android', 'Смартфоны и планшеты'], ios: ['iPhone и iPad', 'iOS · бесплатный Apple ID'], car: ['Авто', 'Android-магнитолы'] },
+    uz: { releases: 'Relizlar', eyebrow: 'Musiqa pleyeri', h1a: 'Musiqangiz', h1b: 'har\u00a0bir ekranda',
+      lead: 'Sonora kompyuter, televizor, telefon va mashinada ishlaydi. Bir marta yuklab oling — keyin ilova o‘zi yangilanadi.',
+      pick: 'Platformani tanlash', other: 'Boshqa platformalar', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Avto',
+      plats: 'Platformalar', fresh: 'Har doim eng so‘nggi versiya.', how: 'Qanday ishlaydi',
+      s1: 'Yuklab oling', s1t: 'Qurilmangizni tanlang va so‘nggi versiyani yuklab oling.',
+      s2: 'O‘rnating', s2t: 'Sonora’ni kompyuter, televizor, telefon yoki magnitolaga o‘rnating.',
+      s3: 'Tinglang', s3t: 'Yangi versiyalar o‘zi keladi, qayta yuklab olish shart emas.',
+      rights: '© 2026 Fahriddinov Anvarxon. Barcha huquqlar himoyalangan.', history: 'Yangilanishlar tarixi', allrel: 'Barcha relizlar',
+      dl: 'Yuklab olish', open: 'Ochish', soon: 'Tez orada', loading: 'Yuklanmoqda…', first: 'Birinchi reliz tayyorlanmoqda', latest: 'So‘nggi versiya',
+      you: 'Sizning qurilmangiz', dlFor: 'Yuklab olish: ', instOn: 'O‘rnatish: ', locale: 'uz-UZ', kb: 'KB', mb: 'MB',
+      pc: ['Windows', 'Kompyuter · Windows 10 va 11'], tizen: ['Samsung TV', 'Tizen’dagi Smart TV'], 'android-tv': ['Android TV', 'Televizorlar va pristavkalar'],
+      android: ['Android', 'Smartfon va planshetlar'], ios: ['iPhone va iPad', 'iOS · bepul Apple ID'], car: ['Avto', 'Android magnitolalar'] },
+    en: { releases: 'Releases', eyebrow: 'Music player', h1a: 'Your music', h1b: 'on\u00a0every screen',
+      lead: 'Sonora plays on your computer, TV, phone and in the car. Download it once — the app keeps itself up to date.',
+      pick: 'Choose a platform', other: 'Other platforms', small: 'Windows · Samsung TV · Android TV · Android · iPhone · Car',
+      plats: 'Platforms', fresh: 'Always the latest version.', how: 'How it works',
+      s1: 'Download', s1t: 'Pick your device and get the latest version.',
+      s2: 'Install', s2t: 'Put Sonora on your computer, TV, phone or car head unit.',
+      s3: 'Listen', s3t: 'New versions arrive on their own, no re-download needed.',
+      rights: '© 2026 Fakhriddinov Anvarkhon. All rights reserved.', history: 'Update history', allrel: 'All releases',
+      dl: 'Download', open: 'Open', soon: 'Soon', loading: 'Loading…', first: 'First release coming soon', latest: 'Latest version',
+      you: 'Your device', dlFor: 'Download for ', instOn: 'Install on ', locale: 'en-US', kb: 'KB', mb: 'MB',
+      pc: ['Windows', 'Computer · Windows 10 and 11'], tizen: ['Samsung TV', 'Smart TV on Tizen'], 'android-tv': ['Android TV', 'TVs and set-top boxes'],
+      android: ['Android', 'Phones and tablets'], ios: ['iPhone and iPad', 'iOS · free Apple ID'], car: ['Car', 'Android head units'] }
+  };
+  var lang = (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (T[q]) return q;
+    try { var s = localStorage.getItem('sonora-lang'); if (T[s]) return s; } catch (e) {}
+    return 'ru';
+  })();
+  function t(k) { return T[lang][k] != null ? T[lang][k] : T.ru[k]; }
+
   var PLATFORMS = [
     { id: 'pc',         name: 'Windows',    sub: 'Компьютер · Windows 10 и 11',        icon: 'pc',    c: '#0a84ff', c2: '#0040dd' },
     { id: 'tizen',      name: 'Samsung TV', sub: 'Smart TV на Tizen',                  icon: 'tv',    c: '#5e5ce6', c2: '#3634a3' },
@@ -119,13 +167,14 @@
   }
   function fmtSize(b) {
     if (typeof b !== 'number' || !isFinite(b) || b <= 0) return '';
-    if (b < 1048576) return Math.round(b / 1024) + ' КБ';
-    return (b / 1048576).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' МБ';
+    if (b < 1048576) return Math.round(b / 1024) + ' ' + t('kb');
+    return (b / 1048576).toLocaleString(t('locale'), { maximumFractionDigits: 1 }) + ' ' + t('mb');
   }
   function fmtDate(s) {
     var d = new Date(s);
     if (!s || isNaN(d)) return '';
-    return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
+    if (lang === 'uz') return d.getDate() + '-' + ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][d.getMonth()] + ', ' + d.getFullYear();
+    return d.toLocaleDateString(t('locale'), { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
   }
 
   // Заметки к выпуску пишутся в Markdown: убираем разметку, оставляем первые пункты одной строкой.
@@ -147,78 +196,95 @@
   var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>';
   var GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 
-  // Карточка платформы: значок, бейджи, название, описание, заметки, дата и кнопка.
-  function build(p) {
-    var card = el('article', 'plat' + (p.id === mine ? ' mine' : ''));
-    card.style.setProperty('--c', p.c); card.style.setProperty('--c2', p.c2 || p.c);
+  // Состояние каждой платформы: null — ещё грузим, false — релиза нет, иначе { m, url }.
+  var state = {};
+
+  function card(p) {
+    var st = state[p.id], tx = t(p.id);
+    var c = el('article', 'plat' + (p.id === mine ? ' mine' : ''));
+    c.style.setProperty('--c', p.c); c.style.setProperty('--c2', p.c2 || p.c);
     var top = el('div', 'plat-top');
     var tile = el('span', 'tile'); tile.innerHTML = ICONS[p.icon]; tile.setAttribute('aria-hidden', 'true');
     var chips = el('div', 'chips');
-    var ver = el('span', 'chip'); ver.hidden = true; chips.appendChild(ver);
-    if (p.id === mine) chips.appendChild(el('span', 'chip you', 'Ваше устройство'));
     top.appendChild(tile); top.appendChild(chips);
-    var notes = el('p', 'notes'); notes.hidden = true;
-    var foot = el('div', 'plat-foot');
-    var meta = el('div', 'meta'); meta.innerHTML = '<b>Загружаем…</b>';
-    var btn = el('span', 'get off', '…');
-    foot.appendChild(meta); foot.appendChild(btn);
-    card.appendChild(top); card.appendChild(el('h3', '', p.name)); card.appendChild(el('p', 'sub', p.sub));
-    card.appendChild(notes); card.appendChild(foot);
-    list.appendChild(card);
-    return { card: card, foot: foot, ver: ver, meta: meta, notes: notes, btn: btn, p: p };
+    c.appendChild(top); c.appendChild(el('h3', '', tx[0])); c.appendChild(el('p', 'sub', tx[1]));
+    var foot = el('div', 'plat-foot'), meta = el('div', 'meta');
+    foot.appendChild(meta);
+    if (st && st.m) {
+      var m = st.m, url = st.url, version = String(m.version).replace(/^v/, '');
+      chips.appendChild(el('span', 'chip', 'v' + version));
+      var note = (m.notes_i18n && m.notes_i18n[lang]) || (lang === 'ru' && m.notes) || (m.notes_i18n && m.notes_i18n.ru) || m.notes;
+      note = typeof note === 'string' ? plain(note) : '';
+      if (note) c.appendChild(el('p', 'notes', note));
+      var file = fileName(m, url);
+      meta.appendChild(el('b', '', fmtDate(m.pub_date) || t('latest')));
+      meta.appendChild(document.createTextNode([file && file.split('.').pop().toUpperCase(), fmtSize(m.size)].filter(Boolean).join(' · ')));
+      meta.title = file;
+      var label = p.page ? t('open') : t('dl');
+      var a = el('a', 'get');
+      a.innerHTML = p.page ? GO : DL;
+      a.appendChild(document.createTextNode(label));
+      a.href = p.page || url;   // iOS: сначала страница установки, .ipa — там
+      a.rel = 'noopener';
+      a.setAttribute('aria-label', label + ' Sonora — ' + tx[0] + ', v' + version);
+      foot.appendChild(a);
+      if (p.id === mine) hero(p, p.page || url, version);
+    } else {
+      meta.appendChild(el('b', '', st === false ? t('first') : t('loading')));
+      var off = el('span', 'get off', st === false ? t('soon') : '…');
+      off.setAttribute('aria-disabled', 'true');
+      foot.appendChild(off);
+    }
+    if (p.id === mine) chips.appendChild(el('span', 'chip you', t('you')));
+    c.appendChild(foot);
+    return c;
   }
 
-  function setMeta(c, top, bottom) {
-    c.meta.textContent = '';
-    c.meta.appendChild(el('b', '', top));
-    if (bottom) c.meta.appendChild(document.createTextNode(bottom));
-  }
-
-  function ready(c, m, url) {
-    var p = c.p, version = String(m.version).replace(/^v/, '');
-    c.ver.textContent = 'v' + version; c.ver.hidden = false;
-    var note = (m.notes_i18n && m.notes_i18n.ru) || m.notes;
-    note = typeof note === 'string' ? plain(note) : '';
-    if (note) { c.notes.textContent = note; c.notes.hidden = false; }
-    var file = fileName(m, url);
-    setMeta(c, fmtDate(m.pub_date) || 'Последняя версия', [file && file.split('.').pop().toUpperCase(), fmtSize(m.size)].filter(Boolean).join(' · '));
-    c.meta.title = file;
-    var a = el('a', 'get');
-    a.innerHTML = p.page ? GO : DL;
-    a.appendChild(document.createTextNode(p.action || 'Скачать'));
-    a.href = p.page || url;   // iOS: сначала страница установки, .ipa — там
-    a.rel = 'noopener';
-    a.setAttribute('aria-label', (p.action || 'Скачать') + ' Sonora для ' + p.name + ', версия ' + version);
-    c.foot.replaceChild(a, c.btn);
-    if (p.id === mine) hero(p, p.page || url, version);
-  }
-
-  function soon(c) {
-    c.btn.textContent = 'Скоро';
-    c.btn.setAttribute('aria-disabled', 'true');
-    setMeta(c, 'Готовим первый релиз', '');
+  function render() {
+    list.textContent = '';
+    PLATFORMS.forEach(function (p) { list.appendChild(card(p)); });
   }
 
   function hero(p, url, version) {
     var a = document.getElementById('heroMain');
     a.href = url;
     a.rel = 'noopener';
-    document.getElementById('heroText').textContent = (p.page ? 'Установить на ' : 'Скачать для ') + p.name;
+    document.getElementById('heroText').textContent = (p.page ? t('instOn') : t('dlFor')) + t(p.id)[0];
     var v = document.getElementById('heroVer');
     v.textContent = 'v' + version; v.hidden = false;
     document.getElementById('heroAlt').hidden = false;
   }
 
+  // Перевод статичных текстов и подсветка выбранного языка.
+  function applyLang() {
+    document.documentElement.lang = lang;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i]'), function (e) { e.textContent = t(e.getAttribute('data-i')); });
+    document.getElementById('heroText').textContent = t('pick');
+    Array.prototype.forEach.call(document.querySelectorAll('.langs button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    render();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.langs button'), function (b) {
+    b.addEventListener('click', function () {
+      lang = b.getAttribute('data-lang');
+      try { localStorage.setItem('sonora-lang', lang); } catch (e) {}
+      applyLang();
+    });
+  });
+  applyLang();
+
   PLATFORMS.forEach(function (p) {
-    var c = build(p);
+    state[p.id] = null;
     fetch('updates/' + p.id + '/latest.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (m) {
         var url = m && typeof m === 'object' && (typeof m.version === 'string' || typeof m.version === 'number') ? pickUrl(m) : '';
         if (!url) throw new Error('no url');
-        ready(c, m, url);
+        state[p.id] = { m: m, url: url };
       })
-      .catch(function () { soon(c); });
+      .catch(function () { state[p.id] = false; })
+      .then(render);
   });
 })();
 </script>
