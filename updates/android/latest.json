@@ -1,16 +1,16 @@
 {
-  "version": "2.3.0",
-  "notes": "- Новый облик «Графит»: строгая графитовая палитра, стеклянные панели и мини-плеер, спокойный стальной акцент вместо красного.\n- Фон «Исполняется» приглушён до графита — обложка больше не перекрашивает интерфейс.",
-  "pub_date": "2026-12-19T19:35:20Z",
-  "url": "https://github.com/zyrvane/Aurel/releases/download/android-v2.3.0/Aurel-Mobile-2.3.0.apk",
-  "sha256": "7c13cc7c20e6d3c4da51cf1d04f28a210ac58ab84962d0f9cb622ec534989f66",
-  "size": 3717591,
-  "file": "Aurel-Mobile-2.3.0.apk",
-  "versionCode": 23,
+  "version": "2.3.1",
+  "notes": "- Обновления теперь приходят с нового адреса Aurel. Ничего делать не нужно: следующие версии придут сами.",
+  "pub_date": "2026-12-19T20:08:42Z",
+  "url": "https://github.com/zyrvane/Aurel/releases/download/android-v2.3.1/Aurel-Mobile-2.3.1.apk",
+  "sha256": "fb530ce7cbfd9bb2f49095bc6a01d2fad779d8a12a70961ef0ccb1321e1dbc81",
+  "size": 3717587,
+  "file": "Aurel-Mobile-2.3.1.apk",
+  "versionCode": 24,
   "minSdk": 24,
   "notes_i18n": {
-    "uz": "- Yangi «Grafit» koʻrinishi: qatʼiy grafit ranglar, shisha panellar va mini-pleyer, qizil oʻrniga sokin poʻlat rang.\n- «Ijro etilmoqda» foni grafitgacha xiralashtirildi — muqova endi interfeys rangini oʻzgartirmaydi.",
-    "ru": "- Новый облик «Графит»: строгая графитовая палитра, стеклянные панели и мини-плеер, спокойный стальной акцент вместо красного.\n- Фон «Исполняется» приглушён до графита — обложка больше не перекрашивает интерфейс.",
-    "en": "- New “Graphite” look: a calm graphite palette, glass panels and mini player, a quiet steel accent instead of red.\n- The Now Playing background is muted to graphite, so album art no longer recolours the interface."
+    "uz": "- Yangilanishlar endi Aurel'ning yangi manzilidan keladi. Hech narsa qilish shart emas: keyingi versiyalar oʻzi keladi.",
+    "ru": "- Обновления теперь приходят с нового адреса Aurel. Ничего делать не нужно: следующие версии придут сами.",
+    "en": "- Updates now come from Aurel's new address. Nothing to do: future versions arrive on their own."
   }
 }
