@@ -19,3 +19,4 @@
 - 2026-12-18 05:14 UTC · **tizen** 2.3.2 · [tizen-v2.3.2](https://github.com/afenix950/Sonora/releases/tag/tizen-v2.3.2)
 - 2026-12-19 09:26 UTC · **pc** 2.7.0 · [pc-v2.7.0](https://github.com/afenix950/Sonora/releases/tag/pc-v2.7.0)
 - 2026-12-19 18:51 UTC · **android** 2.2.0 · [android-v2.2.0](https://github.com/afenix950/Sonora/releases/tag/android-v2.2.0)
+- 2026-12-19 18:52 UTC · **android-tv** 2.2.0 · [android-tv-v2.2.0](https://github.com/afenix950/Sonora/releases/tag/android-tv-v2.2.0)
