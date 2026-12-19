@@ -1,0 +1,16 @@
+{
+  "version": "3.0.0",
+  "notes": "- Aurel теперь отдельное приложение со своим адресом обновлений. Установите его один раз с сайта afenix950.github.io/Aurel, прежнюю версию можно удалить.\n- Настройки и вход в Яндекс Музыку задаются заново.",
+  "pub_date": "2026-12-19T21:17:10Z",
+  "url": "https://github.com/afenix950/Aurel/releases/download/tv-v3.0.0/Aurel-TV-3.0.0.apk",
+  "sha256": "325ef7c5aec3a3e9d986e3d1bd7946dd24c83c8a9e108d2174c83116bd372ade",
+  "size": 3516891,
+  "file": "Aurel-TV-3.0.0.apk",
+  "versionCode": 30,
+  "minSdk": 24,
+  "notes_i18n": {
+    "uz": "- Aurel endi alohida ilova va yangilanishlari oʻz manzilidan keladi. Uni afenix950.github.io/Aurel saytidan bir marta oʻrnating, oldingi versiyani oʻchirish mumkin.\n- Sozlamalar va Yandex Musiqa’ga kirish qaytadan qilinadi.",
+    "ru": "- Aurel теперь отдельное приложение со своим адресом обновлений. Установите его один раз с сайта afenix950.github.io/Aurel, прежнюю версию можно удалить.\n- Настройки и вход в Яндекс Музыку задаются заново.",
+    "en": "- Aurel is now a separate app with its own update channel. Install it once from afenix950.github.io/Aurel; the previous version can be removed.\n- Settings and the Yandex Music sign-in are set up again."
+  }
+}

@@ -29,3 +29,4 @@
 - 2026-12-19 20:08 UTC · **android-tv** 2.3.1 · [android-tv-v2.3.1](https://github.com/afenix950/Aurel/releases/tag/android-tv-v2.3.1)
 - 2026-12-19 20:57 UTC · **pc** 2.8.0 · [pc-v2.8.0](https://github.com/afenix950/Aurel/releases/tag/pc-v2.8.0)
 - 2026-12-19 21:17 UTC · **auto** 3.0.0 · [auto-v3.0.0](https://github.com/afenix950/Aurel/releases/tag/auto-v3.0.0)
+- 2026-12-19 21:17 UTC · **tv** 3.0.0 · [tv-v3.0.0](https://github.com/afenix950/Aurel/releases/tag/tv-v3.0.0)
