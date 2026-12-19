@@ -1,11 +1,11 @@
 {
-  "version": "2.7.0",
-  "notes": "- **История в канале Discord** (Настройки → Discord → «История в канале Discord», по умолчанию выключено). «Недавняя активность» в профиле Discord бывает только у Spotify, поэтому Sonora публикует прослушанные песни карточками в канал на вашем сервере: название, исполнитель, альбом, обложка, ссылка на Яндекс Музыку / YouTube, время. Песня засчитывается после половины (или 4 минут) прослушивания, не раньше 30 секунд; повтор той же песни в течение 3 минут не публикуется.\n- Нужно один раз: в Discord — канал → «Настроить канал» → «Интеграции» → «Вебхуки» → «Новый вебхук» → «Копировать URL», вставить адрес в Sonora и нажать «Проверить». Адрес хранится только на компьютере и в поле показывается не целиком; в журнал не попадает.\n- Работает и при свёрнутом окне. Без интернета карточки ждут в очереди (до 7 дней) и уходят позже, в том числе после перезапуска.\n- Исправлено: при самом первом запуске (ещё без сохранённого языка) окно могло остаться пустым.",
-  "pub_date": "2026-12-19T09:25:47Z",
+  "version": "2.8.0",
+  "notes": "- **Новое имя — Aurel PC** (раньше Sonora PC). Новый значок — буква «ɑ», в боковой панели и в «О программе» — надпись «ɑυʀ૯ʟ». Установщик и значок в трее тоже обновлены.\n- **Облик «Графит»:** графитовая палитра и эффект стекла — полупрозрачные боковая панель, плеер, карточки и меню с размытием фона. Строгие заголовки разделов моноширинным шрифтом, активный пункт меню — контурная плашка с точкой. Новый акцент «Графит» (светлая сталь) стоит по умолчанию; на светлой теме он становится тёмной сталью. Мини-плеер и уведомления тоже в графите.\n- Это та же программа: ставится поверх, настройки, медиатека и вход в Яндекс Музыку сохраняются. Старые ярлыки «Sonora PC» заменяются на «Aurel PC».",
+  "pub_date": "2026-12-19T20:56:06Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDV5L01yQktZZTlnOG5IQ1grY2NvalFOOEhrNFljUDJaeFN5SFozTHdvTXpDQUxCVXEvcjFXMUQyN0JyQkxTdUxyeHdKVkVqUlFGT05RY09DM0RPTlFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjcyMzQ3CWZpbGU6U29ub3JhLVBDLTIuNy4wLVNldHVwLmV4ZQpmQ1ByVWtFMUVIV1p1a0xRSU9kQzFvamZESlRvV0lKQU5iUFIzK2lTL3RSTEtzaEhEOFBqTXo5MEdPSE4rZFFXYlAyb3h0MHlRRVdGYWxqQk9mNDVBUT09Cg==",
-      "url": "https://github.com/afenix950/Sonora/releases/download/pc-v2.7.0/Sonora-PC-2.7.0-Setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDV4a1hpS1BwaHVHa2lteWdTMjJ5OTZFQTMrVjJxL1NJcVhBMTBrZmJjcXgvZGRaS3hhMHJ6SW5RbGRLd0xtVkYrZ3ZpeHpvbzl1bnMrbVNKdTZmR3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzEzNzY1CWZpbGU6QXVyZWwtUEMtMi44LjAtU2V0dXAuZXhlCmVWS1JxOWlvM2RnWDdhNTZaRjExMHV2V3lidXo5ZHdHYU1TeHpJQkhvaHdXRGlzc1htOEpTb3ZtQmdJZFlaeXRRby9ta1o4eE1jQnJqL0FnWXBuY0JBPT0K",
+      "url": "https://github.com/afenix950/Aurel/releases/download/pc-v2.8.0/Aurel-PC-2.8.0-Setup.exe"
     }
   }
 }
