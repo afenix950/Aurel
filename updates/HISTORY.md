@@ -18,3 +18,4 @@
 - 2026-12-18 05:01 UTC · **tizen** 2.3.1 · [tizen-v2.3.1](https://github.com/zyrvane/Aurel/releases/tag/tizen-v2.3.1)
 - 2026-12-18 05:14 UTC · **tizen** 2.3.2 · [tizen-v2.3.2](https://github.com/zyrvane/Aurel/releases/tag/tizen-v2.3.2)
 - 2026-12-19 09:26 UTC · **pc** 2.7.0 · [pc-v2.7.0](https://github.com/zyrvane/Aurel/releases/tag/pc-v2.7.0)
+- 2026-12-19 18:51 UTC · **android** 2.2.0 · [android-v2.2.0](https://github.com/zyrvane/Aurel/releases/tag/android-v2.2.0)
