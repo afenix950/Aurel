@@ -1,0 +1,11 @@
+{
+  "version": "3.1.0",
+  "notes": "- Шрифт интерфейса — Noto Sans, тот же, что у надписи «ɑυʀ૯ʟ» (вместо Inter); лицензия OFL — `ui/fonts/OFL.txt`.\r\n- Заголовки страниц — лёгким начертанием, как надпись Aurel.\r\n- Картинки установщика тоже рисуются шрифтом Noto Sans.",
+  "pub_date": "2026-12-24T18:10:20Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDQxMUVUbjlxRjF5QzdueFJ4ajhJMXJGVVo4emttOXJuM1dWUG4xYTk5Ym9KaWJDbENzM0FPMFp2eU9MMktTblYzSlF4cDMwWEhKeXR0aXV3Q3NtYWdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTM1ODE4CWZpbGU6QXVyZWwtUEMtMy4xLjAtU2V0dXAuZXhlCm83Q3ptOTROdGdvRjEvbHpiOWdCTmRDZ1RYdzBmOC9qa1lEeElBZlk1VHNyak5JSlBVY21KcnJ4TGZFVUlGbVNTSzhaVXRXTU9xQmpjTGtDcWVobURRPT0K",
+      "url": "https://github.com/zyrvane/Aurel/releases/download/pc-v3.1.0/Aurel-PC-3.1.0-Setup.exe"
+    }
+  }
+}
