@@ -1,11 +1,11 @@
 {
-  "version": "3.0.0",
-  "notes": "- **Aurel PC целиком:** новое имя программы, папки установки, папки данных и записей Windows. Обновление само переносит медиатеку, плейлисты, настройки и вход в Яндекс Музыку, а прежнюю программу и её ярлыки удаляет.\n- Будильник на телевизоре Samsung работает с приложением Aurel для ТВ 3.0.",
-  "pub_date": "2026-12-19T21:23:39Z",
+  "version": "3.1.0",
+  "notes": "- Шрифт интерфейса — Noto Sans, тот же, что у надписи «ɑυʀ૯ʟ» (вместо Inter); лицензия OFL — `ui/fonts/OFL.txt`.\n- Заголовки страниц — лёгким начертанием, как надпись Aurel.\n- Картинки установщика тоже рисуются шрифтом Noto Sans.",
+  "pub_date": "2026-12-24T18:10:20Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDJoWFFxdWJta2YyVmNHNUMraUU2aUJlWXk4b1lOTVQ1R0l4ajdxZmNTUERxSFRJNjFjcE5QZEtjdFV5eFhPSlFkUWpMK25UelRxVll1ZWI0bTYxb1FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzE1NDE3CWZpbGU6QXVyZWwtUEMtMy4wLjAtU2V0dXAuZXhlCk1jYjJEZ0dPRFVHL3lOYVFzWGVzNEVBRTR3ZDVmcXBPQTBEekFLdzhxWXErdEhBenV4NmN3Y0VzeVMyU0tkcUsrcGVSV2lJYkFON1huZ0IzclplRUNBPT0K",
-      "url": "https://github.com/zyrvane/Aurel/releases/download/pc-v3.0.0/Aurel-PC-3.0.0-Setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTemV6RThEK29VbDQxMUVUbjlxRjF5QzdueFJ4ajhJMXJGVVo4emttOXJuM1dWUG4xYTk5Ym9KaWJDbENzM0FPMFp2eU9MMktTblYzSlF4cDMwWEhKeXR0aXV3Q3NtYWdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTM1ODE4CWZpbGU6QXVyZWwtUEMtMy4xLjAtU2V0dXAuZXhlCm83Q3ptOTROdGdvRjEvbHpiOWdCTmRDZ1RYdzBmOC9qa1lEeElBZlk1VHNyak5JSlBVY21KcnJ4TGZFVUlGbVNTSzhaVXRXTU9xQmpjTGtDcWVobURRPT0K",
+      "url": "https://github.com/zyrvane/Aurel/releases/download/pc-v3.1.0/Aurel-PC-3.1.0-Setup.exe"
     }
   }
 }
