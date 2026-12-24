@@ -1,16 +1,16 @@
 {
-  "version": "3.1.0",
-  "notes": "- Свой дизайн Aurel вместо копии Apple Music: нижняя панель с «капсулой» под значком, ровный мини-плеер, свои переключатели и кнопки.\n- «Играет»: обложка не уменьшается на паузе, вместо «ручки» — стрелка «Свернуть», кнопка «Играть» — круг стального цвета.\n- Шрифт Noto Sans, как у надписи «ɑυʀ૯ʟ»; крупные заголовки — лёгким начертанием.",
-  "pub_date": "2026-12-24T18:01:06Z",
-  "url": "https://github.com/zyrvane/Aurel/releases/download/mobile-v3.1.0/Aurel-Mobile-3.1.0.apk",
-  "sha256": "e1cd18d3ceefc7ece9718a1757d093286fba08b9c1addc4a7d78153bf684cfde",
+  "version": "3.1.1",
+  "notes": "- Обновления снова приходят после смены адреса на GitHub (afenix950 → zyrvane).\n- Всё, что появилось в 3.1.0: новый облик и шрифт Noto Sans.",
+  "pub_date": "2026-12-24T18:12:14Z",
+  "url": "https://github.com/zyrvane/Aurel/releases/download/mobile-v3.1.1/Aurel-Mobile-3.1.1.apk",
+  "sha256": "e24eaeb1af5b7815d74914245da486fbed1513004b69fcbb70ff2d1b3df90626",
   "size": 3429115,
-  "file": "Aurel-Mobile-3.1.0.apk",
-  "versionCode": 31,
+  "file": "Aurel-Mobile-3.1.1.apk",
+  "versionCode": 32,
   "minSdk": 24,
   "notes_i18n": {
-    "ru": "- Свой дизайн Aurel вместо копии Apple Music: нижняя панель с «капсулой» под значком, ровный мини-плеер, свои переключатели и кнопки.\n- «Играет»: обложка не уменьшается на паузе, вместо «ручки» — стрелка «Свернуть», кнопка «Играть» — круг стального цвета.\n- Шрифт Noto Sans, как у надписи «ɑυʀ૯ʟ»; крупные заголовки — лёгким начертанием.",
-    "uz": "- Apple Music nusxasi oʻrniga Aurel’ning oʻz dizayni: pastki panelda belgi ostida «kapsula», tekis mini-pleer, oʻz almashtirgich va tugmalari.\n- «Ijro etilmoqda»: pauzada muqova kichraymaydi, «tutqich» oʻrniga «Yigʻish» strelkasi, «Ijro» tugmasi — poʻlat rangli doira.\n- Noto Sans shrifti, «ɑυʀ૯ʟ» yozuvidagidek; katta sarlavhalar — ingichka.",
-    "en": "- Aurel's own design instead of an Apple Music copy: bottom bar with a pill under the icon, flat mini player, own switches and buttons.\n- Now Playing: the cover no longer shrinks on pause, a \"Collapse\" arrow replaces the handle, the Play button is a steel circle.\n- Noto Sans font, as in the «ɑυʀ૯ʟ» wordmark; large headings in a light weight."
+    "ru": "- Обновления снова приходят после смены адреса на GitHub (afenix950 → zyrvane).\n- Всё, что появилось в 3.1.0: новый облик и шрифт Noto Sans.",
+    "uz": "- GitHub manzili oʻzgargandan keyin (afenix950 → zyrvane) yangilanishlar yana keladi.\n- 3.1.0 dagi barcha yangiliklar: yangi koʻrinish va Noto Sans shrifti.",
+    "en": "- Updates arrive again after the GitHub address change (afenix950 → zyrvane).\n- Everything from 3.1.0: the new look and the Noto Sans font."
   }
 }
