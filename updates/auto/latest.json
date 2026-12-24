@@ -1,16 +1,16 @@
 {
-  "version": "3.1.0",
-  "notes": "- Новый облик магнитолы: ровный графит без стекла и «дышащего» фона — интерфейс легче и быстрее на слабых магнитолах.\n- Шрифт Noto Sans, как у надписи «ɑυʀ૯ʟ»; крупные заголовки — лёгким начертанием.\n- Кнопка «Играть» — круг стального цвета; свои переключатели, ползунки и кнопки вместо iOS-стиля.",
-  "pub_date": "2026-12-24T18:01:00Z",
-  "url": "https://github.com/zyrvane/Aurel/releases/download/auto-v3.1.0/Aurel-Car-3.1.0.apk",
-  "sha256": "e84f230f0aef74200b0ead44e9cf8aa5504246c27dd945244588021245025f98",
-  "size": 3412751,
-  "file": "Aurel-Car-3.1.0.apk",
-  "versionCode": 31,
+  "version": "3.1.1",
+  "notes": "- Обновления снова приходят после смены адреса на GitHub (afenix950 → zyrvane).\n- Всё, что появилось в 3.1.0: новый облик и шрифт Noto Sans.",
+  "pub_date": "2026-12-24T18:12:08Z",
+  "url": "https://github.com/zyrvane/Aurel/releases/download/auto-v3.1.1/Aurel-Car-3.1.1.apk",
+  "sha256": "2d2bf67cf69be33599f7bbd78874e3eb6e6aba8a53e6b0cc5c4ef7363b050056",
+  "size": 3412747,
+  "file": "Aurel-Car-3.1.1.apk",
+  "versionCode": 32,
   "minSdk": 24,
   "notes_i18n": {
-    "ru": "- Новый облик магнитолы: ровный графит без стекла и «дышащего» фона — интерфейс легче и быстрее на слабых магнитолах.\n- Шрифт Noto Sans, как у надписи «ɑυʀ૯ʟ»; крупные заголовки — лёгким начертанием.\n- Кнопка «Играть» — круг стального цвета; свои переключатели, ползунки и кнопки вместо iOS-стиля.",
-    "uz": "- Magnitolaning yangi koʻrinishi: shishasiz va «nafas oluvchi» fonsiz tekis grafit — kuchsiz magnitolalarda yengil va tez.\n- Noto Sans shrifti, «ɑυʀ૯ʟ» yozuvidagidek; katta sarlavhalar — ingichka.\n- «Ijro» tugmasi — poʻlat rangli doira; iOS uslubi oʻrniga oʻz almashtirgichlari, slayderlari va tugmalari.",
-    "en": "- New head-unit look: flat graphite, no glass or \"breathing\" background — lighter and faster on weak head units.\n- Noto Sans font, as in the «ɑυʀ૯ʟ» wordmark; large headings in a light weight.\n- The Play button is a steel circle; own switches, sliders and buttons instead of the iOS style."
+    "ru": "- Обновления снова приходят после смены адреса на GitHub (afenix950 → zyrvane).\n- Всё, что появилось в 3.1.0: новый облик и шрифт Noto Sans.",
+    "uz": "- GitHub manzili oʻzgargandan keyin (afenix950 → zyrvane) yangilanishlar yana keladi.\n- 3.1.0 dagi barcha yangiliklar: yangi koʻrinish va Noto Sans shrifti.",
+    "en": "- Updates arrive again after the GitHub address change (afenix950 → zyrvane).\n- Everything from 3.1.0: the new look and the Noto Sans font."
   }
 }
