@@ -1,16 +1,16 @@
 {
-  "version": "3.1.0",
-  "notes": "- Свой стиль вместо Apple TV: фокус — стальная рамка или заливка акцентом вместо белой.\n- Шрифт Noto Sans, как у надписи «ɑυʀ૯ʟ»; крупные заголовки — лёгким начертанием.",
-  "pub_date": "2026-12-24T18:01:09Z",
-  "url": "https://github.com/zyrvane/Aurel/releases/download/tv-v3.1.0/Aurel-TV-3.1.0.apk",
-  "sha256": "985ccd131209e7ae261ea5c6c9e02d837c36d4c5489319e1c65482febfd2b637",
-  "size": 3225699,
-  "file": "Aurel-TV-3.1.0.apk",
-  "versionCode": 31,
+  "version": "3.1.1",
+  "notes": "- Обновления снова приходят после смены адреса на GitHub (afenix950 → zyrvane).\n- Всё, что появилось в 3.1.0: новый облик и шрифт Noto Sans.",
+  "pub_date": "2026-12-24T18:12:25Z",
+  "url": "https://github.com/zyrvane/Aurel/releases/download/tv-v3.1.1/Aurel-TV-3.1.1.apk",
+  "sha256": "e875c440caebf63960672a42668f1d87dfe566311bf2a815e2ed2fbc03252826",
+  "size": 3225695,
+  "file": "Aurel-TV-3.1.1.apk",
+  "versionCode": 32,
   "minSdk": 24,
   "notes_i18n": {
-    "ru": "- Свой стиль вместо Apple TV: фокус — стальная рамка или заливка акцентом вместо белой.\n- Шрифт Noto Sans, как у надписи «ɑυʀ૯ʟ»; крупные заголовки — лёгким начертанием.",
-    "uz": "- Apple TV oʻrniga oʻz uslubi: fokus — oq emas, poʻlat ramka yoki aksent rangidagi fon.\n- Noto Sans shrifti, «ɑυʀ૯ʟ» yozuvidagidek; katta sarlavhalar — ingichka.",
-    "en": "- Own style instead of Apple TV: focus is a steel ring or accent fill instead of white.\n- Noto Sans font, as in the «ɑυʀ૯ʟ» wordmark; large headings in a light weight."
+    "ru": "- Обновления снова приходят после смены адреса на GitHub (afenix950 → zyrvane).\n- Всё, что появилось в 3.1.0: новый облик и шрифт Noto Sans.",
+    "uz": "- GitHub manzili oʻzgargandan keyin (afenix950 → zyrvane) yangilanishlar yana keladi.\n- 3.1.0 dagi barcha yangiliklar: yangi koʻrinish va Noto Sans shrifti.",
+    "en": "- Updates arrive again after the GitHub address change (afenix950 → zyrvane).\n- Everything from 3.1.0: the new look and the Noto Sans font."
   }
 }
