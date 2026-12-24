@@ -1,3 +1,9 @@
+/* Шрифт Noto Sans — как у надписи «ɑυʀ૯ʟ» (лицензия: assets/fonts/OFL.txt) */
+@font-face { font-family: "Aurel Sans"; src: url("fonts/NotoSans-light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Aurel Sans"; src: url("fonts/NotoSans-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Aurel Sans"; src: url("fonts/NotoSans-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Aurel Sans"; src: url("fonts/NotoSans-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
 /* Aurel — общий стиль сайта · облик «Графит»: графитовая палитра, стекло, стальной акцент.
    Тема светлая или тёмная — автоматически, как в системе (без переключателей).
    Все эффекты статичные: градиенты, стекло, свечение. Вечных анимаций нет, веб-шрифтов нет.
@@ -21,8 +27,8 @@
   --scroll: rgba(255, 255, 255, .22);
   --surface: var(--fill); --surface-2: var(--fill-2);
   --r: 20px; --r-lg: 26px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", system-ui, sans-serif;
-  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+  --font: "Aurel Sans", "Segoe UI", Roboto, system-ui, sans-serif;
+  --display: "Aurel Sans", "Segoe UI", Roboto, system-ui, sans-serif;
 }
 /* ── светлая тема: включается сама, если так настроена система ── */
 @media (prefers-color-scheme: light) {
@@ -96,7 +102,7 @@ img, svg { display: block; }
 .hero .app-icon { width: 112px; height: 112px; margin: 0 auto 24px; border-radius: 25px;
   box-shadow: 0 24px 60px -16px rgba(195, 202, 213, .38), 0 0 120px -10px rgba(195, 202, 213, .20); }
 .eyebrow { font-size: 14px; font-weight: 600; color: var(--accent); }
-h1 { font: 700 clamp(40px, 7vw, 66px)/1.05 var(--display); letter-spacing: -.03em; margin: 8px 0 14px; text-wrap: balance; }
+h1 { font: 300 clamp(40px, 7vw, 66px)/1.08 var(--display); letter-spacing: 0; margin: 8px 0 14px; text-wrap: balance; }
 .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--text-2); max-width: 600px; margin: 0 auto; text-wrap: pretty; }
 .grad { background: linear-gradient(95deg, #d7dce4 0%, var(--accent) 45%, #8e96a3 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -127,7 +133,7 @@ h1 { font: 700 clamp(40px, 7vw, 66px)/1.05 var(--display); letter-spacing: -.03e
 
 /* ── разделы ── */
 section { margin-top: 56px; }
-h2 { font: 700 clamp(26px, 3.6vw, 34px)/1.15 var(--display); letter-spacing: -.02em; }
+h2 { font: 400 clamp(26px, 3.6vw, 34px)/1.15 var(--display); letter-spacing: 0; }
 .sec-sub { color: var(--text-2); margin-top: 6px; max-width: 640px; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
 .sec-head p { color: var(--text-2); font-size: 15px; }
