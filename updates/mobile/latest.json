@@ -1,16 +1,16 @@
 {
-  "version": "3.0.0",
-  "notes": "- Aurel теперь отдельное приложение со своим адресом обновлений. Установите его один раз с сайта zyrvane.github.io/Aurel, прежнюю версию можно удалить.\n- Настройки и вход в Яндекс Музыку задаются заново.",
-  "pub_date": "2026-12-19T21:17:08Z",
-  "url": "https://github.com/zyrvane/Aurel/releases/download/mobile-v3.0.0/Aurel-Mobile-3.0.0.apk",
-  "sha256": "7d9c67dc564da0fcf4172a693dd0b3821967c80e029bff886c3e0e01dc19fbfa",
-  "size": 3717583,
-  "file": "Aurel-Mobile-3.0.0.apk",
-  "versionCode": 30,
+  "version": "3.1.0",
+  "notes": "- Свой дизайн Aurel вместо копии Apple Music: нижняя панель с «капсулой» под значком, ровный мини-плеер, свои переключатели и кнопки.\n- «Играет»: обложка не уменьшается на паузе, вместо «ручки» — стрелка «Свернуть», кнопка «Играть» — круг стального цвета.\n- Шрифт Noto Sans, как у надписи «ɑυʀ૯ʟ»; крупные заголовки — лёгким начертанием.",
+  "pub_date": "2026-12-24T18:01:06Z",
+  "url": "https://github.com/zyrvane/Aurel/releases/download/mobile-v3.1.0/Aurel-Mobile-3.1.0.apk",
+  "sha256": "e1cd18d3ceefc7ece9718a1757d093286fba08b9c1addc4a7d78153bf684cfde",
+  "size": 3429115,
+  "file": "Aurel-Mobile-3.1.0.apk",
+  "versionCode": 31,
   "minSdk": 24,
   "notes_i18n": {
-    "uz": "- Aurel endi alohida ilova va yangilanishlari oʻz manzilidan keladi. Uni zyrvane.github.io/Aurel saytidan bir marta oʻrnating, oldingi versiyani oʻchirish mumkin.\n- Sozlamalar va Yandex Musiqa’ga kirish qaytadan qilinadi.",
-    "ru": "- Aurel теперь отдельное приложение со своим адресом обновлений. Установите его один раз с сайта zyrvane.github.io/Aurel, прежнюю версию можно удалить.\n- Настройки и вход в Яндекс Музыку задаются заново.",
-    "en": "- Aurel is now a separate app with its own update channel. Install it once from zyrvane.github.io/Aurel; the previous version can be removed.\n- Settings and the Yandex Music sign-in are set up again."
+    "ru": "- Свой дизайн Aurel вместо копии Apple Music: нижняя панель с «капсулой» под значком, ровный мини-плеер, свои переключатели и кнопки.\n- «Играет»: обложка не уменьшается на паузе, вместо «ручки» — стрелка «Свернуть», кнопка «Играть» — круг стального цвета.\n- Шрифт Noto Sans, как у надписи «ɑυʀ૯ʟ»; крупные заголовки — лёгким начертанием.",
+    "uz": "- Apple Music nusxasi oʻrniga Aurel’ning oʻz dizayni: pastki panelda belgi ostida «kapsula», tekis mini-pleer, oʻz almashtirgich va tugmalari.\n- «Ijro etilmoqda»: pauzada muqova kichraymaydi, «tutqich» oʻrniga «Yigʻish» strelkasi, «Ijro» tugmasi — poʻlat rangli doira.\n- Noto Sans shrifti, «ɑυʀ૯ʟ» yozuvidagidek; katta sarlavhalar — ingichka.",
+    "en": "- Aurel's own design instead of an Apple Music copy: bottom bar with a pill under the icon, flat mini player, own switches and buttons.\n- Now Playing: the cover no longer shrinks on pause, a \"Collapse\" arrow replaces the handle, the Play button is a steel circle.\n- Noto Sans font, as in the «ɑυʀ૯ʟ» wordmark; large headings in a light weight."
   }
 }

@@ -33,3 +33,4 @@
 - 2026-12-19 21:17 UTC · **mobile** 3.0.0 · [mobile-v3.0.0](https://github.com/zyrvane/Aurel/releases/tag/mobile-v3.0.0)
 - 2026-12-19 21:25 UTC · **pc** 3.0.0 · [pc-v3.0.0](https://github.com/zyrvane/Aurel/releases/tag/pc-v3.0.0)
 - 2026-12-24 18:01 UTC · **auto** 3.1.0 · [auto-v3.1.0](https://github.com/zyrvane/Aurel/releases/tag/auto-v3.1.0)
+- 2026-12-24 18:01 UTC · **mobile** 3.1.0 · [mobile-v3.1.0](https://github.com/zyrvane/Aurel/releases/tag/mobile-v3.1.0)
